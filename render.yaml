@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: waen
+    runtime: static
+    repo: https://github.com/Behzad-br/waen
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
