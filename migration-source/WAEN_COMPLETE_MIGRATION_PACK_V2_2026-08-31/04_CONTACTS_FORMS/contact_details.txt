@@ -1,0 +1,9 @@
+Email
+info@waen.com.au
+
+Hours currently published
+Mon-Fri: 9:00 AM - 5:00 PM
+Sat-Sun: 10:00 AM - 6:00 PM
+
+Important:
+Different pages expose different phone/address combinations. The new website should keep one centrally managed contact matrix and reuse it everywhere.

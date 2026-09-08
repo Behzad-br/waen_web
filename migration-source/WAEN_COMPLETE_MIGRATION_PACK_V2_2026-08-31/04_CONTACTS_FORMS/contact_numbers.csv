@@ -1,0 +1,10 @@
+﻿LABEL,PHONE,FOUND_ON,ACTION
+General information,+92 309 5500 000,Header/footer/contact,"KEEP, confirm canonical formatting"
+General information,0309 55 00 000,Footer,Same number in local format
+Head of Academics,0325 5550 989,Footer / EOI,KEEP if current
+Chief Executive Officer,03000 4500 60,EOI / FAQ footer,VERIFY — unusual formatting
+Managing Director,0333 8240 128,EOI / FAQ footer,VERIFY
+Islamabad,+92 309 5500 000,Contact page,KEEP if office/city routing is current
+Lahore,+92 333 8240 128,Contact page,KEEP if current
+Gujranwala,+92 300 0450 060,Contact page,KEEP if current
+Old / alternate,+92 425 305968,Programs / older service pages,VERIFY OR RETIRE

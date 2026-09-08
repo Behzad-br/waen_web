@@ -1,0 +1,31 @@
+﻿ASSET,URL,USE,ACTION
+WAEN logo,https://waen.com.au/wp-content/uploads/2025/05/WAEN-logo-web.png,HEADER / BRAND,KEEP
+WAEN full logo,https://waen.com.au/wp-content/uploads/2025/05/WAEN-logo-full-1.png,BRAND,KEEP / VERIFY
+CEO Zahoor Elahi,https://waen.com.au/wp-content/uploads/elementor/thumbs/Zahoor-Bhai-scaled-r6rh3cidwxm0tz7l5mxqxaw33u6lkv0rouuox2pj5e.png,TEAM,KEEP
+Saleem Shaheen,https://waen.com.au/wp-content/uploads/2024/09/saleem.jpg,TEAM,KEEP
+Gulsana Mansha,https://waen.com.au/wp-content/uploads/2025/05/Gulsana-Mansha.jpg,TEAM,KEEP
+Homepage hero/student,https://waen.com.au/wp-content/uploads/2024/07/school-child-1.webp,HOME HERO/ABOUT,KEEP if licensed
+Homepage hero/student,https://waen.com.au/wp-content/uploads/2024/07/school-iAG.webp,HOME HERO/ABOUT,KEEP if licensed
+Homepage hero/student,https://waen.com.au/wp-content/uploads/2024/07/ss.webp,HOME HERO/ABOUT,KEEP if licensed
+Services tab/icon,https://waen.com.au/wp-content/uploads/2023/06/tab-1.png,HOME SERVICES,VERIFY
+Curriculum Support image,https://waen.com.au/wp-content/uploads/2024/07/ser1.webp,HOME SERVICE,KEEP if relevant
+Language Learning image,https://waen.com.au/wp-content/uploads/2024/07/ser2.webp,HOME SERVICE,KEEP if relevant
+Educational Partnerships image,https://waen.com.au/wp-content/uploads/2024/07/ser3.webp,HOME SERVICE,KEEP if relevant
+Cultural Exchange image,https://waen.com.au/wp-content/uploads/2024/07/er4.webp,HOME SERVICE,KEEP if relevant
+Comprehensive Curriculum image,https://waen.com.au/wp-content/uploads/2024/07/happy-kids-elementary-school-2_11zon-1.jpg,HOME BENEFIT,KEEP if licensed
+1100 schools / network image,https://waen.com.au/wp-content/uploads/2024/07/aa_11zon.png,HOME BENEFIT/SCSA,KEEP if relevant
+Equivalent certifications image,https://waen.com.au/wp-content/uploads/2024/07/two-schoolgirls-working-together-assignment-classroom-1.jpg,HOME BENEFIT,KEEP if licensed
+Recognized universities image,https://waen.com.au/wp-content/uploads/2024/07/services2_11zon.jpg,HOME BENEFIT,KEEP if licensed
+SCSA section image,https://waen.com.au/wp-content/uploads/2024/07/service1_11zon.jpg,HOME SCSA,KEEP if relevant
+Testimonial image 1,https://waen.com.au/wp-content/uploads/2023/05/team6.png,TESTIMONIAL,VERIFY
+Testimonial image 2,https://waen.com.au/wp-content/uploads/2023/05/port6.png,TESTIMONIAL,VERIFY
+Testimonial image 3,https://waen.com.au/wp-content/uploads/2023/05/team5.png,TESTIMONIAL,VERIFY
+Blog image,https://waen.com.au/wp-content/uploads/2023/05/blg1.jpg,BLOG LEGACY,RETIRE unless reused
+Blog image,https://waen.com.au/wp-content/uploads/2023/05/blg2.jpg,BLOG LEGACY,RETIRE unless reused
+K-2 curriculum graphic,https://waen.com.au/wp-content/uploads/2024/09/kingdergarten-image-530x420.png,CURRICULUM,KEEP / VERIFY
+WACE graphic,https://waen.com.au/wp-content/uploads/2024/09/wace.png,CURRICULUM,KEEP
+WAM table,https://waen.com.au/wp-content/uploads/2024/09/wam-table.png,CURRICULUM,KEEP
+International education overview,https://waen.com.au/wp-content/uploads/2024/09/Internation-Education-Overview-Revision.png,CURRICULUM,KEEP / VERIFY
+International education timeline,https://waen.com.au/wp-content/uploads/2024/09/InternationalEdTimelineGraphic.jpg,SCSA/HISTORY,KEEP / VERIFY
+About image,https://waen.com.au/wp-content/uploads/2023/06/about-2.jpg,ABOUT / LEGACY,VERIFY
+CTA image,https://waen.com.au/wp-content/uploads/2023/05/cta-m2.png,CTA / TEMPLATE,VERIFY
