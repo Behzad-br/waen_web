@@ -12,6 +12,7 @@ import {
 import { Link, useLocation } from "react-router-dom";
 import { nav, preloadAssets } from "../data/content";
 import { gsap, ScrollTrigger, useGSAP } from "../lib/motion";
+import "./Navigation.css";
 
 type SoundContextValue = {
   enabled: boolean;
@@ -146,33 +147,7 @@ export function SoundProvider({ children }: PropsWithChildren) {
   );
 
   useEffect(() => {
-    const track = new Audio(BACKGROUND_TRACK);
-    track.loop = true;
-    track.preload = "auto";
-    track.volume = 0.45;
-    trackRef.current = track;
-
-    const unlock = () => {
-      void track.play().catch(() => undefined);
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-    };
-
-    void track.play().catch(() => {
-      window.addEventListener("pointerdown", unlock);
-      window.addEventListener("keydown", unlock);
-    });
-
-    return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-      track.pause();
-      track.src = "";
-      trackRef.current = null;
-      if (audioRef.current) {
-        void audioRef.current.close();
-      }
-    };
+    // Music completely disabled as requested.
   }, []);
 
   const value = useMemo(
@@ -366,19 +341,8 @@ export function EntryGate() {
           >
             Enter experience
           </button>
-          <button
-            type="button"
-            onClick={() => enter(true)}
-            disabled={!ready}
-            data-cursor="LISTEN"
-          >
-            Enter with sound
-          </button>
         </div>
       </div>
-      <p className="entry-caption">
-        Sound is optional and can be changed at any time.
-      </p>
     </div>
   );
 }
@@ -414,174 +378,339 @@ function SoundToggle() {
 export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
-  const navRef = useRef<HTMLElement | null>(null);
   const { playUi } = useSound();
-
-  useEffect(() => {
-    document.body.classList.toggle("menu-open", menuOpen);
-    return () => document.body.classList.remove("menu-open");
-  }, [menuOpen]);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
 
-  useGSAP(
-    () => {
-      if (!menuOpen || !navRef.current) return;
-      const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".main-nav.is-open .nav-rail > *", {
-          y: 18,
-          opacity: 0,
-          stagger: 0.06,
-          duration: 0.55,
-          ease: "power2.out",
-        });
-      });
-      return () => media.revert();
-    },
-    { dependencies: [menuOpen], revertOnUpdate: true },
-  );
+  // Close menu on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const isActive = (item: any) => {
+    if (item.href) {
+      if (item.href === "/") {
+        return location.pathname === "/";
+      }
+      if (
+        (item.label === "ABOUT" || item.href === "/what-is-waen/") &&
+        (location.pathname.startsWith("/what-is-scsa") || location.pathname.startsWith("/scsa"))
+      ) {
+        return true;
+      }
+      return location.pathname.startsWith(item.href);
+    }
+    return false;
+  };
+
+  const handleLinkClick = (item: any) => {
+    playUi("open");
+    setMenuOpen(false);
+    if (item.label === "ABOUT" || item.href === "/what-is-waen/") {
+      window.dispatchEvent(new CustomEvent("resetAboutHome"));
+      if (window.location.hash) {
+        window.history.replaceState(null, "", "/what-is-waen/");
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  };
 
   return (
-    <header className="site-header">
-      <Link
-        to="/"
-        className="brand"
-        aria-label="WAEN home"
-        data-cursor="OPEN"
-        onClick={() => playUi("open")}
-      >
-        <span className="brand-crest-wrap" aria-hidden="true">
-          <img
-            className="brand-crest"
-            src="/assets/waen-logo.png"
-            alt=""
-          />
-        </span>
-        <span className="brand-lockup">
-          <span>Western Australia</span>
-          <span>Education Network</span>
-          <strong>WAEN Pakistan</strong>
-        </span>
-      </Link>
-
-      <nav
-        id="primary-navigation"
-        ref={navRef}
-        className={`main-nav ${menuOpen ? "is-open" : ""}`}
-        aria-label="Primary navigation"
-      >
-        <div className="nav-rail">
-          {nav.map((item) =>
-            item.items ? (
-              <details
-                className="nav-group"
-                key={item.label}
-                onToggle={(event) => {
-                  if (!event.currentTarget.open) return;
-                  document
-                    .querySelectorAll<HTMLDetailsElement>(".nav-group")
-                    .forEach((group) => {
-                      if (group !== event.currentTarget) group.open = false;
-                    });
-                }}
-              >
-                <summary data-cursor="OPEN">{item.label}</summary>
-                <div className="nav-panel">
-                  <span className="nav-panel-index" aria-hidden="true">
-                    {String(nav.indexOf(item) + 1).padStart(2, "0")}
-                  </span>
-                  <p>Explore {item.label.toLowerCase()}</p>
-                  <div>
-                    {item.items.map((child) => (
-                      <Link
-                        to={child.href}
-                        key={child.href}
-                        onClick={() => {
-                          setMenuOpen(false);
-                          playUi("open");
-                        }}
-                        data-cursor="OPEN"
-                      >
-                        {child.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </details>
-            ) : (
-              <Link
-                to={item.href ?? "/"}
-                key={item.label}
-                className={
-                  location.pathname === item.href ? "is-active" : undefined
-                }
-                onClick={() => {
-                  setMenuOpen(false);
-                  playUi("open");
-                }}
-                data-cursor="OPEN"
-              >
-                {item.label}
-              </Link>
-            ),
-          )}
-        </div>
-        <div className="nav-mobile-contact">
-          <span>Start a conversation</span>
-          <a href="mailto:info@waen.com.au">info@waen.com.au</a>
-          <Link to="/contact-us/" onClick={() => setMenuOpen(false)}>
-            Enquire now
+    <>
+      <header className="site-header custom-floating-header">
+        {/* Left: Logo */}
+        <div className="nav-logo-box">
+          <Link
+            to="/"
+            aria-label="WAEN home"
+            onClick={() => {
+              playUi("open");
+              setMenuOpen(false);
+            }}
+            style={{ display: "flex", alignItems: "center" }}
+          >
+            <img
+              src="/assets/waen-logo-full.png"
+              alt="WAEN"
+              className="nav-logo-img"
+            />
           </Link>
         </div>
-      </nav>
 
-      <div className="header-actions">
-        <Link
-          className="header-enquire header-enquire--ghost"
-          to="/eoi-form/"
-          data-cursor="ENTER"
-          onClick={() => {
-            setMenuOpen(false);
-            playUi("open");
-          }}
-        >
-          Register
-        </Link>
-        <Link
-          className="header-enquire"
-          to="/contact-us/"
-          data-cursor="ENTER"
-          onClick={() => {
-            setMenuOpen(false);
-            playUi("open");
-          }}
-        >
-          Enquire
-        </Link>
-        <SoundToggle />
+        {/* Center: Desktop Navigation */}
+        <nav className="nav-links-desktop" aria-label="Primary navigation">
+          {nav.map((item) => {
+            const isCurrentlyActive = isActive(item);
+
+            return (
+              <div key={item.label} style={{ position: "relative" }}>
+                <Link
+                  to={item.href ?? "/"}
+                  onClick={() => handleLinkClick(item)}
+                  className="nav-link-item"
+                  style={{
+                    color: isCurrentlyActive ? "#4a2b86" : "#333333",
+                    backgroundColor: isCurrentlyActive ? "rgba(139, 92, 246, 0.08)" : "transparent",
+                    boxShadow: isCurrentlyActive ? "0 0 16px 2px rgba(139, 92, 246, 0.16)" : "none",
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!isCurrentlyActive) e.currentTarget.style.color = "#4a2b86";
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isCurrentlyActive) e.currentTarget.style.color = "#222222";
+                  }}
+                >
+                  {item.label}
+                </Link>
+              </div>
+            );
+          })}
+        </nav>
+
+        {/* Right: nurturing generations - Beautiful Font + Bubbles Design */}
+        <div className="nav-badge-box">
+          {/* Ambient Flash/Glow */}
+          <div
+            style={{
+              position: "absolute",
+              top: "50%",
+              right: "20px",
+              transform: "translateY(-50%)",
+              width: "120px",
+              height: "50px",
+              background: "radial-gradient(ellipse, rgba(168, 85, 247, 0.3) 0%, transparent 70%)",
+              filter: "blur(10px)",
+              animation: "flashGlow 3s ease-in-out infinite",
+              zIndex: 0,
+              pointerEvents: "none",
+            }}
+          />
+
+          {/* Floating Bubbles */}
+          <div
+            style={{
+              position: "absolute",
+              right: "60px",
+              bottom: "-10px",
+              width: "10px",
+              height: "10px",
+              borderRadius: "50%",
+              background: "rgba(192, 132, 252, 0.3)",
+              border: "1px solid rgba(168, 85, 247, 0.5)",
+              animation: "floatBubble 4s ease-in infinite",
+              zIndex: 0,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              right: "30px",
+              bottom: "-15px",
+              width: "7px",
+              height: "7px",
+              borderRadius: "50%",
+              background: "rgba(147, 51, 234, 0.2)",
+              border: "1px solid rgba(147, 51, 234, 0.4)",
+              animation: "floatBubble 5s ease-in infinite 1.5s",
+              zIndex: 0,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              right: "85px",
+              bottom: "-5px",
+              width: "12px",
+              height: "12px",
+              borderRadius: "50%",
+              background: "rgba(216, 180, 254, 0.15)",
+              border: "1px solid rgba(192, 132, 252, 0.3)",
+              animation: "floatBubble 6s ease-in infinite 0.7s",
+              zIndex: 0,
+            }}
+          />
+
+          {/* The Beautiful Text Container */}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              lineHeight: 1,
+              fontFamily: '"Nunito Sans", "Inter", system-ui, sans-serif',
+              paddingBottom: "2px",
+              zIndex: 1,
+            }}
+          >
+            <span
+              style={{
+                color: "#222222",
+                fontSize: "1.25rem",
+                fontWeight: 900,
+                letterSpacing: "0.01em",
+                marginBottom: "2px",
+                textTransform: "lowercase",
+                textShadow: "0 1px 2px rgba(255,255,255,0.8)",
+              }}
+            >
+              nurturing
+            </span>
+
+            <div style={{ display: "flex", alignItems: "baseline" }}>
+              <span
+                style={{
+                  color: "#7e22ce",
+                  fontSize: "1.45rem",
+                  fontWeight: 900,
+                  letterSpacing: "-0.02em",
+                  textShadow: "0 2px 6px rgba(126, 34, 206, 0.2)",
+                  lineHeight: 0.9,
+                  paddingBottom: "3px",
+                }}
+              >
+                generations
+              </span>
+
+              {/* Minimal pulsing dot */}
+              <div
+                style={{
+                  width: "7px",
+                  height: "7px",
+                  borderRadius: "50%",
+                  backgroundColor: "#a855f7",
+                  marginLeft: "6px",
+                  animation: "softPulse 2.5s ease-in-out infinite",
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Round Hamburger Button for Tablet & Mobile (<= 1180px) */}
         <button
-          className="menu-toggle"
           type="button"
+          className={`nav-hamburger-btn ${menuOpen ? "is-open" : ""}`}
+          onClick={() => {
+            playUi("open");
+            setMenuOpen((prev) => !prev);
+          }}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
-          aria-controls="primary-navigation"
-          onClick={() => setMenuOpen((value) => !value)}
-          data-cursor="OPEN"
         >
-          <span>{menuOpen ? "Close" : "Menu"}</span>
-          <i aria-hidden="true" />
+          <span className="nav-hamburger-bar" />
+          <span className="nav-hamburger-bar" />
+          <span className="nav-hamburger-bar" />
         </button>
-      </div>
-    </header>
+      </header>
+
+      {/* Mobile Backdrop */}
+      {menuOpen && (
+        <div
+          className="nav-mobile-backdrop"
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Floating Rounded Mobile Menu */}
+      {menuOpen && (
+        <div className="nav-mobile-drawer" role="dialog" aria-label="Mobile Navigation">
+          <nav style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+            {nav.map((item) => {
+              const isCurrentlyActive = isActive(item);
+              return (
+                <Link
+                  key={item.label}
+                  to={item.href ?? "/"}
+                  onClick={() => handleLinkClick(item)}
+                  className={`nav-mobile-link ${isCurrentlyActive ? "is-active" : ""}`}
+                >
+                  <span>{item.label}</span>
+                  <span
+                    style={{
+                      fontSize: "1.1rem",
+                      fontWeight: 900,
+                      color: isCurrentlyActive ? "#7e22ce" : "#999999",
+                    }}
+                  >
+                    ›
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Mobile Footer with nurturing generations */}
+          <div className="nav-mobile-footer">
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                lineHeight: 1,
+              }}
+            >
+              <span
+                style={{
+                  color: "#222222",
+                  fontSize: "1.05rem",
+                  fontWeight: 900,
+                  textTransform: "lowercase",
+                }}
+              >
+                nurturing
+              </span>
+              <div style={{ display: "flex", alignItems: "baseline", marginTop: "3px" }}>
+                <span
+                  style={{
+                    color: "#7e22ce",
+                    fontSize: "1.25rem",
+                    fontWeight: 900,
+                    letterSpacing: "-0.02em",
+                  }}
+                >
+                  generations
+                </span>
+                <div
+                  style={{
+                    width: "6px",
+                    height: "6px",
+                    borderRadius: "50%",
+                    backgroundColor: "#a855f7",
+                    marginLeft: "5px",
+                    animation: "softPulse 2.5s ease-in-out infinite",
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
 export function FloatingDock() {
   return (
     <nav className="float-dock" aria-label="Quick actions">
-      <Link to="/what-is-waen/">What is WAEN</Link>
+      <Link
+        to="/what-is-waen/"
+        onClick={() => {
+          window.dispatchEvent(new CustomEvent("resetAboutHome"));
+          if (window.location.hash) {
+            window.history.replaceState(null, "", "/what-is-waen/");
+          }
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }}
+      >
+        What is WAEN
+      </Link>
       <Link to="/eoi-form/">EOI</Link>
       <Link to="/contact-us/">Contact</Link>
     </nav>
@@ -871,69 +1000,26 @@ export function MagneticField() {
 
 export function RouteTransition() {
   const location = useLocation();
-  const overlayRef = useRef<HTMLDivElement | null>(null);
 
-  useGSAP(
-    () => {
-      history.scrollRestoration = "manual";
-      ScrollTrigger.clearScrollMemory("manual");
-      window.scrollTo({ top: 0, behavior: "auto" });
-      const resetFrame = window.requestAnimationFrame(() => {
-        window.scrollTo({ top: 0, behavior: "auto" });
-      });
-      const resetTimer = window.setTimeout(() => {
-        window.scrollTo({ top: 0, behavior: "auto" });
-      }, 120);
-      if (!overlayRef.current) return;
-      const media = gsap.matchMedia();
-      const safetyTimer = window.setTimeout(() => {
-        if (overlayRef.current) {
-          gsap.set(overlayRef.current, {
-            visibility: "hidden",
-            clipPath: "inset(0 0 0 100%)",
-          });
-        }
-      }, 1400);
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap
-          .timeline({
-            onComplete: () => {
-              ScrollTrigger.refresh();
-            },
-          })
-          .set(overlayRef.current, { visibility: "visible" })
-          .fromTo(
-            overlayRef.current,
-            { clipPath: "inset(0 100% 0 0)" },
-            {
-              clipPath: "inset(0 0% 0 0)",
-              duration: 0.38,
-              ease: "waen-snap",
-            },
-          )
-          .to(overlayRef.current, {
-            clipPath: "inset(0 0 0 100%)",
-            duration: 0.62,
-            ease: "waen-flow",
-          })
-          .set(overlayRef.current, { visibility: "hidden" });
-      });
-      return () => {
-        window.cancelAnimationFrame(resetFrame);
-        window.clearTimeout(resetTimer);
-        window.clearTimeout(safetyTimer);
-        media.revert();
-      };
-    },
-    { dependencies: [location.pathname], revertOnUpdate: true },
-  );
+  useEffect(() => {
+    history.scrollRestoration = "manual";
+    ScrollTrigger.clearScrollMemory("manual");
+    window.scrollTo({ top: 0, behavior: "instant" });
+    const resetFrame = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+    const resetTimer = window.setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      ScrollTrigger.refresh();
+    }, 50);
 
-  return (
-    <div className="route-transition" ref={overlayRef} aria-hidden="true">
-      <span />
-      <b>WAEN</b>
-    </div>
-  );
+    return () => {
+      window.cancelAnimationFrame(resetFrame);
+      window.clearTimeout(resetTimer);
+    };
+  }, [location.pathname]);
+
+  return null;
 }
 
 export function ScrollMeter() {

@@ -60,6 +60,86 @@ body.world-on .world-nav {
 
 .world-nav-cta {
   border-radius: 999px;
+  border-color: var(--world-gold);
+  color: var(--world-gold);
+  transition: all 0.3s ease;
+}
+
+.world-nav-cta:hover {
+  background: var(--world-gold);
+  color: var(--world-navy);
+}
+
+.world-nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.world-nav-desktop-group {
+  position: relative;
+}
+
+.world-nav-desktop-link {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.world-nav-desktop-link:hover,
+.world-nav-desktop-link.is-active {
+  color: var(--world-gold);
+}
+
+.world-nav-desktop-sub {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 14rem;
+  background: var(--world-navy);
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+.world-nav-desktop-sub.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.world-nav-desktop-sub a {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.world-nav-desktop-sub a:hover {
+  color: var(--world-gold);
+}
+
+@media (min-width: 981px) {
+  .world-nav-toggle {
+    display: none;
+  }
+  .world-menu {
+    display: none !important;
+  }
 }
 
 .world-menu {
@@ -529,6 +609,10 @@ body.world-on .world-nav {
 
   .world-stage {
     width: 100%;
+  }
+
+  .world-nav-desktop {
+    display: none;
   }
 
   .world-nav-cta {

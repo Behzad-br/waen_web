@@ -61,40 +61,62 @@ export interface TeamMember {
 }
 
 export const nav: NavGroup[] = [
-  { label: "Home", href: "/" },
+  { label: "HOME", href: "/" },
   {
-    label: "About",
+    label: "ABOUT",
+    href: "/what-is-waen/",
     items: [
-      { label: "What is WAEN", href: "/what-is-waen/" },
-      { label: "What is SCSA", href: "/what-is-scsa/" },
-      { label: "Our Team", href: "/our-team/" },
+      { label: "About WAEN", href: "/what-is-waen/" },
+      { label: "SCSA International", href: "/what-is-scsa/" },
+      { label: "Leadership", href: "/our-team/" },
     ],
   },
   {
-    label: "Curriculum",
+    label: "WA CURRICULUM",
+    href: "/curriculum/",
     items: [
-      { label: "Kindergarten–Year 2", href: "/kindergarten/" },
-      { label: "K–10", href: "/k-10/" },
-      { label: "WACE International", href: "/wace/" },
-      { label: "WAM International", href: "/wam/" },
+      { label: "Curriculum Overview", href: "/curriculum/" },
+      { label: "Kindergarten–Year 10", href: "/kindergarten/" },
+      { label: "8 Learning Areas", href: "/curriculum/#learning-areas" },
+      { label: "Teaching & Assessment", href: "/teaching-assessment/" },
     ],
   },
   {
-    label: "Services",
+    label: "PATHWAYS",
+    href: "/pathways/",
+  },
+  {
+    label: "WACE",
+    href: "/wace/",
     items: [
-      { label: "Future Study", href: "/future-study/" },
-      { label: "Curriculum Support", href: "/curriculum-support/" },
-      { label: "Language Learning", href: "/language-learning/" },
-      {
-        label: "Educational Partnerships",
-        href: "/educational-partnerships/",
-      },
-      { label: "Cultural Exchange", href: "/cultural-exchange/" },
+      { label: "What is WACE?", href: "/wace/" },
+      { label: "Years 11–12", href: "/wace/" },
+      { label: "University Pathways", href: "/future-study/" },
+      { label: "Recognition", href: "/certification-and-recognition-in-pakistan/" },
     ],
   },
-  { label: "Support", href: "/support/" },
-  { label: "EOI", href: "/eoi-form/" },
-  { label: "Contact", href: "/contact-us/" },
+  {
+    label: "OPPORTUNITIES",
+    href: "/opportunities/",
+    items: [
+      { label: "Opportunities Overview", href: "/opportunities/" },
+      { label: "For Parents", href: "/opportunities/parents/" },
+      { label: "For Students", href: "/opportunities/students/" },
+      { label: "Frequently Asked Questions", href: "/opportunities/faqs/" },
+      { label: "IBCC Equivalence Details", href: "/certification-and-recognition-in-pakistan/" },
+    ],
+  },
+  {
+    label: "FOR SCHOOLS",
+    href: "/for-schools/",
+    items: [
+      { label: "Become a WA Curriculum School", href: "/for-schools/" },
+      { label: "Implementation Support", href: "/curriculum-support/" },
+      { label: "Teacher Readiness", href: "/support/" },
+      { label: "Expression of Interest", href: "/eoi-form/" },
+    ],
+  },
+  { label: "CONTACT", href: "/contact-us/" },
 ];
 
 export const contact = {

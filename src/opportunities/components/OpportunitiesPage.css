@@ -1,0 +1,203 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   WAEN OPPORTUNITIES — MASTER UNIFIED PAGE STYLES
+   Exact Home Page Theme: Luxury Glassmorphism, Aurora Glows, & Brand Purple
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.opp-page {
+  --waen-purple: #7c3aed;
+  --waen-purple-deep: #4c1d95;
+  --waen-purple-light: #a855f7;
+  --waen-text-dark: #180d2b;
+  --waen-text-muted: #5e5272;
+  --waen-border-light: rgba(226, 210, 252, 0.85);
+
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 15% 5%, #eee2ff 0%, transparent 34%),
+              radial-gradient(ellipse at 85% 15%, #f3e8ff 0%, transparent 32%),
+              radial-gradient(ellipse at 50% 50%, #faf5ff 0%, transparent 50%),
+              radial-gradient(ellipse at 20% 85%, #f5edff 0%, transparent 35%),
+              linear-gradient(180deg, #faf7ff 0%, #ffffff 30%, #faf8ff 70%, #f6efff 100%);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--waen-text-dark);
+  min-height: 100vh;
+}
+
+/* Ambient Background Light Orbs */
+.opp-ambient-glow-1 {
+  position: absolute;
+  top: 60px;
+  left: -100px;
+  width: 520px;
+  height: 280px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(216, 180, 254, 0.12));
+  filter: blur(65px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.opp-ambient-glow-2 {
+  position: absolute;
+  top: 900px;
+  right: -80px;
+  width: 560px;
+  height: 320px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.3), rgba(233, 213, 255, 0.12));
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.opp-ambient-glow-3 {
+  position: absolute;
+  top: 2200px;
+  left: -120px;
+  width: 580px;
+  height: 350px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(192, 132, 252, 0.1));
+  filter: blur(75px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Shimmer Titles */
+.opp-shine-blk {
+  background-image: linear-gradient(110deg, #111827 0%, #374151 28%, #111827 44%, #4b5563 48.5%, #9ca3af 50%, #4b5563 51.5%, #111827 56%, #374151 80%, #111827 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: oppShine 4.5s linear infinite;
+  display: inline-block;
+  font-weight: 900;
+}
+
+.opp-shine-pur {
+  background-image: linear-gradient(110deg, #6421a8 0%, #6421a8 44%, #8a35ce 48.5%, #c084fc 50%, #8a35ce 51.5%, #6421a8 56%, #6421a8 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: oppShine 4.5s linear infinite;
+  display: inline-block;
+  font-weight: 900;
+}
+
+@keyframes oppShine {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* Floating Glass Cards */
+.opp-glass-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1.5px solid rgba(226, 210, 252, 0.85);
+  border-radius: 24px;
+  box-shadow: 
+    0 16px 45px -12px rgba(107, 70, 193, 0.12),
+    0 6px 16px -6px rgba(17, 24, 39, 0.05),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease;
+}
+
+.opp-glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 85, 247, 0.75);
+  box-shadow: 
+    0 26px 65px -15px rgba(124, 58, 237, 0.22),
+    0 12px 24px -8px rgba(17, 24, 39, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 1);
+}
+
+/* Dark Purple Brand Glassmorphic CTA Card */
+.opp-dark-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1f0b3d 0%, #2e1055 50%, #0f0420 100%);
+  border: 1.5px solid rgba(192, 132, 252, 0.35);
+  border-radius: 28px;
+  box-shadow: 
+    0 28px 70px -15px rgba(31, 11, 61, 0.6),
+    inset 0 1px 2px rgba(216, 180, 254, 0.25);
+  color: #ffffff;
+}
+
+.opp-dark-card::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Numbered Step Badge */
+.opp-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #7c3aed 0%, #581c87 100%);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+  flex-shrink: 0;
+}
+
+/* Floating Navigation Dock */
+.opp-floating-dock {
+  position: sticky;
+  top: 92px;
+  z-index: 30;
+  width: min(100% - 32px, 1050px);
+  margin: 0 auto;
+  border-radius: 26px;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.65) 100%);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1.5px solid rgba(226, 210, 252, 0.9);
+  box-shadow: 
+    0 18px 45px -12px rgba(124, 58, 237, 0.18),
+    0 4px 12px rgba(17, 24, 39, 0.04),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+/* Accordion Smooth Expand */
+.opp-accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  opacity: 0;
+}
+
+.opp-accordion-content.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.opp-accordion-inner {
+  overflow: hidden;
+}

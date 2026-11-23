@@ -25,6 +25,18 @@ import {
 } from "./components/Systems";
 import { pageBySlug, pages, redirectMap } from "./data/content";
 import { SmoothScroll } from "./lib/smooth";
+import WaenAboutApp from "./about/App";
+import CurriculumPage from "./curriculum/pages/CurriculumPage";
+import Skiper39 from "./components/Skiper39";
+import OpportunitiesPortfolioPage from "./opportunities/components/OpportunitiesPortfolioPage";
+import ParentsPage from "./opportunities/components/ParentsPage";
+import StudentsPage from "./opportunities/components/StudentsPage";
+import FAQsPage from "./opportunities/components/FAQsPage";
+import ForSchoolsPage from "./components/ForSchoolsPage";
+import EducationPathwaysPage from "./components/pathways/EducationPathwaysPage";
+import ScsaJourneyPage from "./components/scsa/ScsaJourneyPage";
+import AboutHeader from "./components/AboutHeader";
+import WacePage from "./components/WacePage";
 
 function RoyalShell() {
   const location = useLocation();
@@ -94,6 +106,54 @@ function RouteMetadata() {
         "Prepare a school expression of interest for Western Australian curriculum pathways with WAEN.",
       canonical: "https://waen.com.au/eoi-form/",
     },
+    "curriculum": {
+      title: "Western Australian Curriculum · WAEN",
+      description:
+        "Explore the Western Australian Curriculum: K-12 learning areas, WACE pathways, AUSMAT, ATAR standards, and official IBCC equivalence in Pakistan.",
+      canonical: "https://waen.com.au/curriculum/",
+    },
+    "opportunities": {
+      title: "Opportunities · Western Australian Education Network",
+      description:
+        "Explore academic opportunities, university pathways in Pakistan and abroad, WACE streams, and IBCC equivalence.",
+      canonical: "https://waen.com.au/opportunities/",
+    },
+    "opportunitiesparents": {
+      title: "Opportunities For Parents · WAEN",
+      description:
+        "Guide for parents on senior secondary pathways, IBCC equivalence, and global higher education choices.",
+      canonical: "https://waen.com.au/opportunities/parents/",
+    },
+    "opportunitiesstudents": {
+      title: "Opportunities For Students · WAEN",
+      description:
+        "Explore WACE subject streams, Pakistani university admissions, ATAR rankings, and international scholarships.",
+      canonical: "https://waen.com.au/opportunities/students/",
+    },
+    "opportunitiesfaqs": {
+      title: "Opportunities FAQs · WAEN",
+      description:
+        "Frequently asked questions on WACE recognition, IBCC equivalence, ATAR, and university admissions.",
+      canonical: "https://waen.com.au/opportunities/faqs/",
+    },
+    "wace": {
+      title: "WACE & AUSMAT · Western Australia Education Network",
+      description:
+        "Recognized Qualifications. Specialised Pathways. Global Opportunities. Explore WACE and AUSMAT pathways, assessment, and IBCC equivalence.",
+      canonical: "https://waen.com.au/wace/",
+    },
+    "ausmat": {
+      title: "AUSMAT · Western Australia Education Network",
+      description:
+        "Australian Matriculation (AUSMAT) accelerated one-year Year 12 pathway to WACE.",
+      canonical: "https://waen.com.au/wace/#ausmat",
+    },
+    "wam": {
+      title: "AUSMAT · Western Australia Education Network",
+      description:
+        "Australian Matriculation (AUSMAT) accelerated one-year Year 12 pathway to WACE.",
+      canonical: "https://waen.com.au/wace/#ausmat",
+    },
   };
   const special = specialMetadata[slug];
 
@@ -103,11 +163,45 @@ function RouteMetadata() {
   return <Metadata page={pageBySlug[contentSlug]} />;
 }
 
+function ConditionalAboutHeader() {
+  const location = useLocation();
+  const isAboutSection =
+    location.pathname.startsWith("/what-is-waen") ||
+    location.pathname.startsWith("/about") ||
+    location.pathname.startsWith("/what-is-scsa") ||
+    location.pathname.startsWith("/scsa") ||
+    location.pathname.startsWith("/our-team") ||
+    location.pathname.startsWith("/team");
+
+  if (!isAboutSection) return null;
+  return <AboutHeader />;
+}
+
+function ConditionalFooter() {
+  const location = useLocation();
+  const isExcluded =
+    location.pathname.startsWith("/what-is-waen") ||
+    location.pathname.startsWith("/about") ||
+    location.pathname.startsWith("/pathways") ||
+    location.pathname.startsWith("/education-pathways") ||
+    location.pathname.startsWith("/for-schools") ||
+    location.pathname.startsWith("/wace") ||
+    location.pathname.startsWith("/ausmat") ||
+    location.pathname.startsWith("/wam") ||
+    location.pathname.startsWith("/opportunities");
+  if (isExcluded) return null;
+  return <SiteFooter />;
+}
+
 function AppRoutes() {
   const contentPages = pages.filter(
     (page) =>
       page.slug !== "our-team" &&
-      page.slug !== "certification-and-recognition-in-pakistan",
+      page.slug !== "certification-and-recognition-in-pakistan" &&
+      page.slug !== "what-is-waen" &&
+      page.slug !== "what-is-scsa" &&
+      page.slug !== "wace" &&
+      page.slug !== "wam",
   );
   const certificationPage =
     pageBySlug["certification-and-recognition-in-pakistan"];
@@ -115,6 +209,40 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path="/what-is-waen/" element={<WaenAboutApp />} />
+      <Route path="/what-is-waen" element={<WaenAboutApp />} />
+      <Route path="/about/" element={<WaenAboutApp />} />
+      <Route path="/about" element={<WaenAboutApp />} />
+      <Route path="/what-is-scsa/" element={<ScsaJourneyPage />} />
+      <Route path="/what-is-scsa" element={<ScsaJourneyPage />} />
+      <Route path="/scsa/" element={<ScsaJourneyPage />} />
+      <Route path="/scsa" element={<ScsaJourneyPage />} />
+      <Route path="/curriculum/" element={<CurriculumPage />} />
+      <Route path="/curriculum" element={<CurriculumPage />} />
+      <Route path="/wace" element={<WacePage />} />
+      <Route path="/wace/" element={<WacePage />} />
+      <Route path="/ausmat" element={<WacePage />} />
+      <Route path="/ausmat/" element={<WacePage />} />
+      <Route path="/wam" element={<WacePage />} />
+      <Route path="/wam/" element={<WacePage />} />
+      <Route path="/opportunities" element={<OpportunitiesPortfolioPage />} />
+      <Route path="/opportunities/" element={<OpportunitiesPortfolioPage />} />
+      <Route path="/opportunities/parents/" element={<OpportunitiesPortfolioPage />} />
+      <Route path="/opportunities/parents" element={<OpportunitiesPortfolioPage />} />
+      <Route path="/opportunities/students/" element={<OpportunitiesPortfolioPage />} />
+      <Route path="/opportunities/students" element={<OpportunitiesPortfolioPage />} />
+      <Route path="/opportunities/faqs/" element={<OpportunitiesPortfolioPage />} />
+      <Route path="/opportunities/faqs" element={<OpportunitiesPortfolioPage />} />
+      <Route path="/for-schools/" element={<ForSchoolsPage />} />
+      <Route path="/for-schools" element={<ForSchoolsPage />} />
+      <Route path="/pathways/" element={<EducationPathwaysPage />} />
+      <Route path="/pathways" element={<EducationPathwaysPage />} />
+      <Route path="/education-pathways/" element={<EducationPathwaysPage />} />
+      <Route path="/education-pathways" element={<EducationPathwaysPage />} />
+      <Route path="/crowd" element={<Skiper39 />} />
+      <Route path="/crowd/" element={<Skiper39 />} />
+      <Route path="/community" element={<Skiper39 />} />
+      <Route path="/community/" element={<Skiper39 />} />
       {contentPages.map((page) => (
         <Route
           path={`/${page.slug}/`}
@@ -123,6 +251,9 @@ function AppRoutes() {
         />
       ))}
       <Route path="/our-team/" element={<TeamPage />} />
+      <Route path="/our-team" element={<Navigate to="/our-team/" replace />} />
+      <Route path="/team/" element={<Navigate to="/our-team/" replace />} />
+      <Route path="/team" element={<Navigate to="/our-team/" replace />} />
       <Route
         path="/faqs/certification-and-recognition-in-pakistan/"
         element={<ContentPage page={certificationPage} />}
@@ -157,13 +288,14 @@ export default function App() {
         <RoyalShell />
         <CursorRing />
         <Navigation />
+        <ConditionalAboutHeader />
         <MagneticField />
         <RouteTransition />
         <ScrollMeter />
         <RouteAnnouncer />
         <RouteMetadata />
         <AppRoutes />
-        <SiteFooter />
+        <ConditionalFooter />
       </SmoothScroll>
     </SoundProvider>
   );

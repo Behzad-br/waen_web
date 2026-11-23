@@ -9,3 +9,15 @@ dist
 .claude
 *.DS_Store
 Thumbs.db
+*.zip
+*.mp4
+*.bak
+*.bak.*
+*.docx
+1/
+waen/
+migration_pack/
+migration-source/
+curriculum_extracted/
+waen_scroll_extracted/
+extract_docx.ps1

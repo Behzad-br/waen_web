@@ -1,0 +1,969 @@
+:root {
+  --waen-purple: #5B3490;
+  --violet: #7E22CE;
+  --electric: #9333EA;
+  --lavender: #C084FC;
+  --gold: #DFBE7A;
+  --plum: #471960;
+  --paper: #FAF8FF;
+  --ink: #181B2B;
+  --muted: #6D6177;
+}
+
+.ibcc-scroll-section {
+  height: 320svh;
+  position: relative;
+  background: #FAF8FF;
+  isolation: isolate;
+}
+
+.ibcc-sticky-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  max-height: 100svh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCF9FF 46%, #F8F1FD 100%);
+  isolation: isolate;
+  box-sizing: border-box;
+}
+
+.ibcc-sticky-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .5;
+  background: radial-gradient(ellipse 50% 33% at 50% 78%, rgba(192, 132, 252, .12), transparent 85%);
+  pointer-events: none;
+}
+
+.ibcc-sticky-stage .glow {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(34px);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.ibcc-sticky-stage .glow-left {
+  left: -14%;
+  bottom: -35%;
+  height: 62vw;
+  width: 62vw;
+  background: radial-gradient(circle, rgba(192, 132, 252, .21), rgba(126, 34, 206, .03) 65%, transparent 80%);
+}
+
+.ibcc-sticky-stage .glow-right {
+  right: -16%;
+  top: 0;
+  height: 45vw;
+  width: 45vw;
+  background: radial-gradient(circle, rgba(223, 190, 122, .14), transparent 75%);
+}
+
+.ibcc-inner {
+  position: relative;
+  width: min(1170px, calc(100% - 68px));
+  height: 100%;
+  max-height: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(124px, 15vh, 142px);
+  padding-bottom: clamp(12px, 2vh, 20px);
+  padding-inline: 0;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.ibcc-dot-bg {
+  background-image: radial-gradient(rgba(125, 75, 215, 0.22) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+}
+
+.ibcc-heading {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 1060px;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.waen-shine-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 3px 3px rgba(91, 52, 144, 0.22)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.waen-shine-blk,
+.waen-shine-pur {
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: waenShine 4.5s linear infinite;
+  display: inline-block;
+}
+
+.waen-shine-blk {
+  background-image: linear-gradient(110deg, #111827 0%, #374151 28%, #111827 44%, #4b5563 48.5%, #9ca3af 50%, #4b5563 51.5%, #111827 56%, #374151 80%, #111827 100%) !important;
+}
+
+.waen-shine-pur {
+  background-image: linear-gradient(110deg, #5b3490 0%, #5b3490 44%, #7d52b8 48.5%, #b79be0 50%, #7d52b8 51.5%, #5b3490 56%, #5b3490 100%) !important;
+}
+
+@keyframes waenShine {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.ibcc-title-custom {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(24px, 2.7vw, 36px);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  font-weight: 900;
+  margin: 0 0 4px 0;
+  text-align: center;
+}
+
+.ibcc-title-dark {
+  /* Styled via .waen-shine-blk */
+}
+
+.ibcc-title-purple {
+  /* Styled via .waen-shine-pur */
+}
+
+.ibcc-intro-card-wrap {
+  width: 100%;
+  max-width: 980px;
+}
+
+.bridge-showcase {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  min-height: 155px;
+  max-height: 220px;
+  height: clamp(155px, 22vh, 215px);
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.bridge-aura {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 6%;
+  height: 28%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(192, 132, 252, .18), transparent 75%);
+  filter: blur(16px);
+}
+
+.bridge-illustration {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  transform: translateY(-1%) rotateX(5deg);
+  filter: drop-shadow(0 13px 10px rgba(110, 48, 143, .09));
+  opacity: 1;
+  transition: opacity .12s linear;
+  will-change: opacity;
+}
+
+.bridge-structure {
+  opacity: 1;
+}
+
+.bridge-spindles {
+  opacity: .8;
+  transition: opacity .1s linear;
+}
+
+.flag-station {
+  position: absolute;
+  z-index: 5;
+  width: clamp(80px, 8.8vw, 115px);
+  top: clamp(25%, 31%, 37%);
+  filter: drop-shadow(0 12px 14px rgba(72, 25, 96, .18));
+  transform: none;
+  opacity: 1;
+  will-change: transform, opacity;
+}
+
+.flag-station.australia {
+  right: calc(85.65% + 10px);
+  left: auto;
+}
+
+.flag-station.pakistan {
+  left: calc(85.65% + 10px);
+  right: auto;
+  transform: none;
+}
+
+/* ══════════════════════════════════════════════════════════
+   3D FLOATING LEVITATION & REALISTIC FABRIC WAVING
+   ══════════════════════════════════════════════════════════ */
+
+.flag-floating-wrap {
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Levitating Floating Movements (out-of-phase for organic realism) */
+.flag-float-au {
+  animation: flagFloatAu 4.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.flag-float-pk {
+  animation: flagFloatPk 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation-delay: -2.1s;
+}
+
+@keyframes flagFloatAu {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.75deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.25deg);
+  }
+}
+
+@keyframes flagFloatPk {
+  0%, 100% {
+    transform: translateY(-2px) rotate(1deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(-1.25deg);
+  }
+}
+
+/* Enhanced Flag Frame with 3D Depth & Pearlescent Glow */
+.flag-frame {
+  padding: 7px;
+  background: linear-gradient(145deg, #ffffff, #f7f1fc);
+  border: 1.5px solid rgba(192, 132, 252, 0.45);
+  border-radius: 13px;
+  box-shadow: 
+    0 14px 28px rgba(91, 52, 144, 0.12),
+    0 4px 10px rgba(91, 52, 144, 0.06),
+    inset 0 1px 0 #ffffff;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.flag-station:hover .flag-frame {
+  transform: scale(1.05) translateY(-2px);
+  border-color: rgba(147, 51, 234, 0.7);
+  box-shadow: 
+    0 20px 36px rgba(91, 52, 144, 0.2),
+    0 6px 14px rgba(192, 132, 252, 0.3),
+    inset 0 1px 0 #ffffff;
+}
+
+/* Flag Cloth Container */
+.flag-cloth {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 120 / 78;
+  border-radius: 6px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 3px 8px rgba(0, 0, 0, 0.1);
+  will-change: transform;
+}
+
+.flag-cloth svg {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #ffffff99;
+  display: block;
+}
+
+/* Waving Physics for Australia Flag (Anchored at hoist left, fluttering rightward) */
+.flag-waving-au {
+  transform-origin: 0% 50%;
+  animation: flagWaveAu 3.6s ease-in-out infinite;
+}
+
+@keyframes flagWaveAu {
+  0% {
+    transform: perspective(450px) rotateY(0deg) skewY(0deg) scaleY(1);
+  }
+  25% {
+    transform: perspective(450px) rotateY(6deg) skewY(2.2deg) scaleY(0.98);
+  }
+  50% {
+    transform: perspective(450px) rotateY(-4.5deg) skewY(-2deg) scaleY(1.02);
+  }
+  75% {
+    transform: perspective(450px) rotateY(5deg) skewY(1.5deg) scaleY(0.985);
+  }
+  100% {
+    transform: perspective(450px) rotateY(0deg) skewY(0deg) scaleY(1);
+  }
+}
+
+/* Waving Physics for Pakistan Flag (Anchored at hoist left, fluttering rightward) */
+.flag-waving-pk {
+  transform-origin: 0% 50%;
+  animation: flagWavePk 3.9s ease-in-out infinite;
+  animation-delay: -1.5s;
+}
+
+@keyframes flagWavePk {
+  0% {
+    transform: perspective(450px) rotateY(0deg) skewY(0deg) scaleY(1);
+  }
+  25% {
+    transform: perspective(450px) rotateY(5.2deg) skewY(2deg) scaleY(0.982);
+  }
+  50% {
+    transform: perspective(450px) rotateY(-4deg) skewY(-1.8deg) scaleY(1.018);
+  }
+  75% {
+    transform: perspective(450px) rotateY(4.2deg) skewY(1.4deg) scaleY(0.988);
+  }
+  100% {
+    transform: perspective(450px) rotateY(0deg) skewY(0deg) scaleY(1);
+  }
+}
+
+/* Silky Sheen Sweep - Simulates Wind Catching Satin Fabric Folds */
+.flag-sheen-wave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  mix-blend-mode: overlay;
+  background: linear-gradient(
+    102deg,
+    rgba(255, 255, 255, 0) 10%,
+    rgba(255, 255, 255, 0.48) 28%,
+    rgba(0, 0, 0, 0.28) 42%,
+    rgba(255, 255, 255, 0.55) 58%,
+    rgba(0, 0, 0, 0.25) 72%,
+    rgba(255, 255, 255, 0.42) 86%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 260% 100%;
+  animation: flagSheenMove 3.6s cubic-bezier(0.4, 0.1, 0.6, 0.9) infinite;
+  opacity: 0.9;
+}
+
+@keyframes flagSheenMove {
+  0% {
+    background-position: 0% 0;
+  }
+  50% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Secondary Micro-Ripple for Depth & Texture */
+.flag-cloth-ripple {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  mix-blend-mode: soft-light;
+  background: repeating-linear-gradient(
+    96deg,
+    rgba(255, 255, 255, 0.1) 0px,
+    rgba(0, 0, 0, 0.15) 12px,
+    rgba(255, 255, 255, 0.18) 24px,
+    rgba(0, 0, 0, 0.1) 36px
+  );
+  background-size: 200% 100%;
+  animation: flagRippleMove 2.8s linear infinite;
+  opacity: 0.65;
+}
+
+@keyframes flagRippleMove {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 100% 0;
+  }
+}
+
+/* Plinth Ground Shadow with Synchronized Breathing */
+.flag-plinth {
+  width: 75%;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(110, 48, 143, .16);
+  filter: blur(6px);
+  margin: 13px auto 0;
+}
+
+.flag-plinth-au {
+  animation: plinthBreatheAu 4.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.flag-plinth-pk {
+  animation: plinthBreathePk 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation-delay: -2.1s;
+}
+
+@keyframes plinthBreatheAu {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.45;
+    filter: blur(5px);
+  }
+  50% {
+    transform: scaleX(0.78) scaleY(0.65);
+    opacity: 0.18;
+    filter: blur(8px);
+  }
+}
+
+@keyframes plinthBreathePk {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.45;
+    filter: blur(5px);
+  }
+  50% {
+    transform: scaleX(0.78) scaleY(0.65);
+    opacity: 0.18;
+    filter: blur(8px);
+  }
+}
+
+.ibcc-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1030px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 4;
+}
+
+.ibcc-card {
+  position: relative;
+  min-height: auto;
+  padding: clamp(10px, 1.3vh, 14px) clamp(16px, 1.8vw, 22px);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .97), rgba(252, 249, 255, .94));
+  border: 1.5px solid rgba(192, 132, 252, .32);
+  border-radius: 18px;
+  box-shadow: 0 14px 28px rgba(91, 52, 144, .08), 0 2px 8px rgba(0, 0, 0, .03);
+  backdrop-filter: blur(12px);
+  transform: none;
+  opacity: 1;
+  will-change: transform, opacity;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.ibcc-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(91, 52, 144, .55);
+  box-shadow: 0 18px 36px rgba(91, 52, 144, .14), 0 4px 12px rgba(192, 132, 252, .2);
+}
+
+.ibcc-card::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(91, 52, 144, 0.45), transparent);
+  opacity: .7;
+}
+
+.card-eyebrow {
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .14em;
+  color: #5B3490;
+  margin: 0;
+}
+
+.card-big {
+  font-size: clamp(28px, 2.7vw, 40px);
+  letter-spacing: -.05em;
+  line-height: 1.05;
+  font-weight: 900;
+  color: #5B3490;
+  margin-top: 2px;
+}
+
+.card-subtitle {
+  font-size: clamp(12px, 1vw, 14px);
+  color: #181B2B;
+  font-weight: 750;
+  line-height: 1.2;
+  margin: 2px 0 0;
+}
+
+.card-body {
+  color: #4B5563;
+  margin-top: 4px;
+  margin-bottom: 0;
+  line-height: 1.38;
+  font-size: clamp(11px, .82vw, 12.5px);
+  max-width: 355px;
+}
+
+.ibcc-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: clamp(4px, 0.8vh, 8px);
+  opacity: 1;
+  transform: none;
+  will-change: transform, opacity;
+}
+
+.ibcc-disclaimer {
+  font-size: clamp(10.5px, .82vw, 12px);
+  font-style: italic;
+  font-weight: 600;
+  text-align: center;
+  color: #5B3490;
+  opacity: 0.88;
+  margin: 0;
+}
+
+.ibcc-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 9px 26px;
+  border-radius: 999px;
+  background: #5B3490;
+  border: 1.5px solid rgba(192, 132, 252, 0.45);
+  color: #ffffff !important;
+  font-weight: 800;
+  letter-spacing: .065em;
+  font-size: clamp(10px, .8vw, 11.5px);
+  box-shadow: 0 10px 24px rgba(91, 52, 144, 0.32), 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ibcc-cta:hover {
+  transform: translateY(-2px);
+  background: #4C1D95;
+  border-color: rgba(192, 132, 252, 0.7);
+  box-shadow: 0 14px 32px rgba(91, 52, 144, 0.42), 0 4px 10px rgba(126, 34, 206, 0.25);
+  color: #ffffff !important;
+}
+
+.ibcc-cta:focus-visible {
+  outline: 3px solid rgba(192, 132, 252, 0.8);
+  outline-offset: 4px;
+}
+
+.ibcc-cta span {
+  font-size: 15px;
+  line-height: 1;
+  display: inline-block;
+  transition: transform 0.25s ease;
+  color: #ffffff !important;
+}
+
+.ibcc-cta:hover span {
+  transform: translate(2px, -2px);
+}
+
+.ibcc-scroll-cue {
+  position: absolute;
+  z-index: 6;
+  right: 24px;
+  bottom: 30px;
+  width: 22px;
+  height: 35px;
+  border: 1.5px solid rgba(110, 48, 143, .32);
+  border-radius: 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 7px;
+  transition: opacity .4s;
+  pointer-events: none;
+}
+
+.cue-wheel {
+  display: block;
+  width: 3px;
+  height: 8px;
+  background: var(--waen-purple);
+  border-radius: 5px;
+  animation: ibccWheel 1.3s infinite ease-in-out;
+}
+
+@keyframes ibccWheel {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+/* Scrubbing JS State */
+.js-ibcc .ibcc-heading {
+  transform: translateY(var(--headerY, 0px));
+  transition: transform 0.22s ease-out;
+}
+
+.js-ibcc .bridge-showcase {
+  opacity: var(--bridgeOpacity, 0);
+  transform: translateY(var(--bridgeY, 32px));
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-ibcc .bridge-illustration {
+  opacity: var(--bridgeOpacity, 0);
+}
+
+.js-ibcc .flag-station {
+  opacity: var(--flagOpacity, 0);
+}
+
+.js-ibcc .flag-station.australia {
+  transform: translateY(var(--flagY, 38px)) rotateY(-9deg) scale(var(--flagScale, .84));
+}
+
+.js-ibcc .flag-station.pakistan {
+  transform: translateY(var(--flagY, 38px)) rotateY(9deg) scale(var(--flagScale, .84));
+}
+
+.js-ibcc .ibcc-card.card-ssc {
+  opacity: var(--card1Opacity, 0);
+  transform: translateY(var(--card1Y, 50px)) scale(var(--card1Scale, .95));
+}
+
+.js-ibcc .ibcc-card.card-hssc {
+  opacity: var(--card2Opacity, 0);
+  transform: translateY(var(--card2Y, 50px)) scale(var(--card2Scale, .95));
+}
+
+.js-ibcc .ibcc-bottom {
+  opacity: var(--bottomOpacity, 0);
+  transform: translateY(var(--bottomY, 14px));
+}
+
+.js-ibcc .ibcc-scroll-cue {
+  opacity: var(--cueOpacity, 1);
+}
+
+@media(max-height: 720px) and (min-width: 801px) {
+  .ibcc-heading h2,
+  .ibcc-title-custom {
+    font-size: clamp(22px, 2.5vw, 29px);
+    margin-bottom: 4px;
+    margin-top: 0;
+  }
+  .ibcc-inner {
+    padding-top: clamp(118px, 14.5vh, 132px);
+    padding-bottom: 8px;
+  }
+  .bridge-showcase {
+    min-height: 145px;
+    max-height: 185px;
+    height: clamp(145px, 21vh, 185px);
+  }
+  .flag-station {
+    width: clamp(72px, 7.8vw, 98px);
+    top: clamp(23%, 29%, 35%);
+  }
+  .flag-station.australia {
+    right: calc(85.65% + 8px);
+    left: auto;
+  }
+  .flag-station.pakistan {
+    left: calc(85.65% + 8px);
+    right: auto;
+  }
+  .ibcc-card {
+    min-height: auto;
+    padding: 8px 16px;
+    border-radius: 16px;
+  }
+  .card-big {
+    font-size: clamp(24px, 2.2vw, 32px);
+    margin-top: 1px;
+  }
+  .card-subtitle {
+    font-size: 11.5px;
+    margin-top: 1px;
+  }
+  .card-body {
+    font-size: 10.5px;
+    margin-top: 2px;
+    line-height: 1.32;
+  }
+  .ibcc-bottom {
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .ibcc-cta {
+    min-height: 35px;
+    padding: 7px 20px;
+    font-size: 10px;
+  }
+}
+
+@media(max-width: 800px) {
+  .ibcc-inner {
+    width: min(94%, 650px);
+  }
+  .ibcc-heading h2 {
+    font-size: clamp(30px, 4.5vw, 43px);
+  }
+  .bridge-showcase {
+    margin-left: -4%;
+    margin-right: -4%;
+  }
+  .flag-station {
+    width: 105px;
+  }
+  .flag-station.australia { right: calc(85.65% + 6px); left: auto; }
+  .flag-station.pakistan { left: calc(85.65% + 6px); right: auto; }
+  .ibcc-cards {
+    gap: 14px;
+  }
+  .ibcc-card {
+    padding: 15px 15px;
+    min-height: 170px;
+  }
+  .card-body {
+    font-size: 12px;
+  }
+}
+
+@media(max-width: 620px) {
+  .ibcc-scroll-section {
+    height: auto;
+  }
+  .ibcc-sticky-stage {
+    position: relative;
+    min-height: 0;
+    height: auto;
+    overflow: hidden;
+  }
+  .ibcc-inner {
+    width: calc(100% - 34px);
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 45px 0 60px;
+  }
+  .ibcc-heading h2,
+  .ibcc-title-custom {
+    font-size: clamp(26px, 6.8vw, 36px);
+    margin-top: 10px;
+    margin-bottom: 12px;
+    line-height: 1.14;
+    letter-spacing: -.04em;
+  }
+  .ibcc-lead-card {
+    padding: 14px 18px;
+    border-radius: 16px;
+    max-width: 95%;
+  }
+  .ibcc-lead-text {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .ibcc-lead {
+    font-size: 13px;
+    max-width: 350px;
+    margin-top: 16px;
+  }
+  .ibcc-eyebrow {
+    font-size: 10px;
+    gap: 8px;
+  }
+  .ibcc-eyebrow i {
+    width: 20px;
+  }
+  .bridge-showcase {
+    height: 235px;
+    margin: 12px -8% 0;
+  }
+  .bridge-illustration {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+  }
+  .flag-station {
+    top: 40%;
+    width: clamp(72px, 20vw, 100px);
+  }
+  .flag-station.australia {
+    left: 4%;
+  }
+  .flag-station.pakistan {
+    right: 4%;
+  }
+  .flag-frame {
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .flag-frame svg {
+    border-radius: 3px;
+  }
+  .ibcc-cards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 440px;
+    margin-top: 5px;
+  }
+  .ibcc-card {
+    min-height: 154px;
+    padding: 20px 17px;
+  }
+  .card-big {
+    font-size: 48px;
+  }
+  .card-body {
+    max-width: 305px;
+    font-size: 12.5px;
+  }
+  .ibcc-bottom {
+    gap: 17px;
+    margin-top: 28px;
+  }
+  .ibcc-disclaimer {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .ibcc-scroll-cue {
+    display: none;
+  }
+  .js-ibcc .bridge-showcase {
+    opacity: var(--bridgeOpacity, 0);
+    transform: translateY(var(--bridgeY, 20px));
+  }
+  .js-ibcc .bridge-illustration {
+    opacity: var(--bridgeOpacity, 0);
+  }
+  .js-ibcc .flag-station {
+    opacity: var(--flagOpacity, 0);
+  }
+  .js-ibcc .flag-station.australia {
+    transform: translateY(var(--flagY, 25px)) scale(var(--flagScale, .88));
+  }
+  .js-ibcc .flag-station.pakistan {
+    transform: translateY(var(--flagY, 25px)) scale(var(--flagScale, .88));
+  }
+  .js-ibcc .ibcc-card.card-ssc,
+  .js-ibcc .ibcc-card.card-hssc {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .js-ibcc .ibcc-card.card-ssc.mobile-visible,
+  .js-ibcc .ibcc-card.card-hssc.mobile-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .js-ibcc .ibcc-bottom {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .js-ibcc .ibcc-bottom.mobile-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .ibcc-scroll-section {
+    height: auto !important;
+  }
+  .ibcc-sticky-stage {
+    position: relative !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  .ibcc-inner {
+    min-height: 760px;
+    padding: 44px 0;
+  }
+  .js-ibcc .bridge-showcase,
+  .js-ibcc .bridge-illustration {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .js-ibcc .flag-station {
+    opacity: 1 !important;
+  }
+  .js-ibcc .flag-station.australia,
+  .js-ibcc .flag-station.pakistan {
+    transform: none !important;
+  }
+  .flag-floating-wrap,
+  .flag-cloth,
+  .flag-sheen-wave,
+  .flag-cloth-ripple,
+  .flag-plinth {
+    animation: none !important;
+    transform: none !important;
+  }
+  .js-ibcc .ibcc-card.card-ssc,
+  .js-ibcc .ibcc-card.card-hssc {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .js-ibcc .ibcc-bottom {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ibcc-scroll-cue {
+    display: none;
+  }
+  .cue-wheel {
+    animation: none;
+  }
+}
+

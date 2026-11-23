@@ -13,9 +13,11 @@ import {
   type PageRecord,
   services,
   team,
+  curriculumStages,
 } from "../data/content";
 import { gsap, useGSAP } from "../lib/motion";
 import { useSound } from "./Systems";
+import CinematicTeamPage from "./team/CinematicTeamPage";
 
 function ArrowIcon() {
   return (
@@ -40,6 +42,31 @@ const pageFilms: Record<string, string> = {
   support: "/assets/network-schools.png",
   "our-team": "/assets/atmosphere-hall.png",
 };
+
+const pathStars = [
+  { side: "left", x: "3.2%", y: "4%" },
+  { side: "right", x: "3.8%", y: "6%" },
+  { side: "left", x: "6.5%", y: "11%" },
+  { side: "right", x: "5%", y: "13%" },
+  { side: "left", x: "2.8%", y: "19%" },
+  { side: "right", x: "7%", y: "21%" },
+  { side: "left", x: "5.4%", y: "28%" },
+  { side: "right", x: "3.4%", y: "30%" },
+  { side: "left", x: "3%", y: "37%" },
+  { side: "right", x: "6.2%", y: "39%" },
+  { side: "left", x: "7%", y: "46%" },
+  { side: "right", x: "2.6%", y: "48%" },
+  { side: "left", x: "3.6%", y: "55%" },
+  { side: "right", x: "5.8%", y: "58%" },
+  { side: "left", x: "6%", y: "66%" },
+  { side: "right", x: "3.2%", y: "68%" },
+  { side: "left", x: "2.5%", y: "75%" },
+  { side: "right", x: "6.6%", y: "78%" },
+  { side: "left", x: "5%", y: "85%" },
+  { side: "right", x: "4%", y: "87%" },
+  { side: "left", x: "3.4%", y: "93%" },
+  { side: "right", x: "5.4%", y: "95%" },
+];
 
 function PageHero({ page }: { page: PageRecord }) {
   const film =
@@ -335,6 +362,111 @@ export function ContentPage({ page }: { page: PageRecord }) {
         ))}
       </div>
 
+      {page.slug === 'k-10' && (
+        <section className="story-path" id="curriculum">
+          <style>
+            {`
+              .story-path { background: #ffffff !important; padding: 120px 0; }
+              .story-path-head h2 { color: #1e293b !important; }
+              .story-path-head .royal-kicker { color: #624890 !important; }
+              .story-path-card { background: #ffffff !important; border: 1px solid #e2e8f0 !important; box-shadow: 0 10px 30px rgba(0,0,0,0.05) !important; color: #475569 !important; }
+              .story-path-card h3 { color: #1e293b !important; }
+              .story-path-card b { color: #624890 !important; }
+              .story-path-card strong { color: #64748b !important; }
+              .story-path-node { background: #ffffff !important; color: #1e293b !important; border-color: #cbd5e1 !important; }
+              .story-path-line { border-color: #e2e8f0 !important; }
+              .story-path-branch { border-color: #e2e8f0 !important; }
+              .story-path-dust i { background: #cbd5e1 !important; }
+              .story-path-sky svg { fill: #cbd5e1 !important; opacity: 0.5; }
+              .story-path-serpent path { stroke: #e2e8f0 !important; }
+              .story-path-aura { display: none !important; }
+            `}
+          </style>
+          <i className="story-path-aura" aria-hidden="true" />
+          <div className="story-path-dust" aria-hidden="true">
+            {pathStars.map((star, index) => (
+              <i
+                key={`${star.side}-${star.y}`}
+                className={index % 4 === 0 ? "is-spark" : undefined}
+                style={
+                  star.side === "left"
+                    ? { left: star.x, top: star.y }
+                    : { right: star.x, top: star.y }
+                }
+              />
+            ))}
+          </div>
+          <div className="story-path-sky" aria-hidden="true">
+            <span className="story-path-glyph is-book">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 5.5h7.2A3.3 3.3 0 0 1 14.5 8.8V20H7.2A3.2 3.2 0 0 0 4 23.2V5.5Z" />
+                <path d="M20 5.5h-7.2A3.3 3.3 0 0 0 9.5 8.8V20h7.3A3.2 3.2 0 0 1 20 23.2V5.5Z" />
+              </svg>
+            </span>
+            <span className="story-path-glyph is-star">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3.2 14.4 9h6.3l-5.1 3.8 1.9 6.1L12 15.7 6.5 18.9l1.9-6.1L3.3 9h6.3Z" />
+              </svg>
+            </span>
+            <span className="story-path-glyph is-globe">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.2" />
+                <path d="M3.8 12h16.4M12 3.8c2.6 2.7 2.6 13.7 0 16.4M12 3.8c-2.6 2.7-2.6 13.7 0 16.4" />
+              </svg>
+            </span>
+            <span className="story-path-glyph is-compass">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.2" />
+                <path d="M12 5.2v2.4M12 16.4v2.4M5.2 12h2.4M16.4 12h2.4M12 7.6 14.8 16 12 13.4 9.2 16Z" />
+              </svg>
+            </span>
+            <span className="story-path-glyph is-lamp">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 10.2a4 4 0 1 1 8 0c0 2.1-1.6 3.2-2.1 4.2h-3.8C9.6 13.4 8 12.3 8 10.2Z" />
+                <path d="M10.2 16.4h3.6V18a1.8 1.8 0 0 1-3.6 0Z" />
+              </svg>
+            </span>
+          </div>
+          <div className="story-path-head">
+            <p className="royal-kicker">Curriculum pathway</p>
+            <h2>From first years to further study</h2>
+          </div>
+          <div className="story-path-rail">
+            <svg className="story-path-serpent" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M50 0 C 34 10, 34 18, 50 26 C 66 34, 66 42, 50 50 C 34 58, 34 66, 50 74 C 66 82, 66 90, 50 100" />
+            </svg>
+            <i className="story-path-line" aria-hidden="true" />
+            <i className="story-path-bead" aria-hidden="true" />
+            {curriculumStages.map((stage, index) => (
+              <Link
+                className={`story-path-stop ${index % 2 === 0 ? "is-left" : "is-right"}`}
+                to={stage.href}
+                key={stage.id}
+                style={{ ["--stop-colour" as string]: stage.colour }}
+                aria-label={`${stage.years} ${stage.label}. ${stage.title}`}
+              >
+                <i className="story-path-branch" aria-hidden="true" />
+                <span className="story-path-node">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <article className="story-path-card">
+                  <div className="story-path-media">
+                    <img src={stage.image} alt="" />
+                  </div>
+                  <div className="story-path-copy" data-years={stage.years}>
+                    <b>{stage.years}</b>
+                    <strong>{stage.label}</strong>
+                    <h3>{stage.title}</h3>
+                    <p>{stage.summary}</p>
+                    <em>Open pathway</em>
+                  </div>
+                </article>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {isService && <ServiceEnquiry service={page.shortTitle} />}
       {page.related && <RelatedPages paths={page.related} />}
       <PageCta title={page.shortTitle} />
@@ -343,49 +475,9 @@ export function ContentPage({ page }: { page: PageRecord }) {
 }
 
 export function TeamPage() {
-  const page = pageBySlug["our-team"];
-  const pageRef = useRef<HTMLElement | null>(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".team-profile",
-        { opacity: 0 },
-        {
-          opacity: 1,
-          stagger: 0.12,
-          duration: 0.7,
-          delay: 0.2,
-          ease: "waen-flow",
-        },
-      );
-    },
-    { scope: pageRef },
-  );
-
   return (
-    <main id="main-content" className="royal-page" ref={pageRef}>
-      <PageHero page={page} />
-      <section className="team-page section-pad" aria-label="WAEN leadership">
-        {team.map((person, index) => (
-          <article className="team-profile is-float" key={person.name} data-cursor="VIEW">
-            <div className="team-profile-image">
-              <img src={person.image} alt={person.name} />
-              <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-            </div>
-            <div>
-              <p className="eyebrow">{person.role}</p>
-              <h2>{person.name}</h2>
-              <p>{person.bio}</p>
-              <a href={`mailto:${contact.email}`} data-cursor="OPEN">
-                Contact through WAEN <ArrowIcon />
-              </a>
-            </div>
-          </article>
-        ))}
-      </section>
-      {page.related && <RelatedPages paths={page.related} />}
-      <PageCta title="the leadership team" />
+    <main id="main-content" className="royal-page ct-page-main">
+      <CinematicTeamPage />
     </main>
   );
 }
@@ -886,65 +978,10 @@ export function NotFoundPage() {
 }
 
 export function SiteFooter({ children }: PropsWithChildren) {
-  return (
-    <footer className="site-footer">
-      {children}
-      <div className="footer-top">
-        <Link to="/" className="footer-brand" aria-label="WAEN home">
-          <span className="brand-crest-wrap" aria-hidden="true">
-            <img
-              className="brand-crest"
-              src="/assets/waen-logo.png"
-              alt=""
-            />
-          </span>
-          <span className="brand-lockup">
-            <span>Western Australia</span>
-            <span>Education Network</span>
-            <strong>WAEN Pakistan</strong>
-          </span>
-        </Link>
-        <p>
-          Western Australian curriculum pathways, educator support and
-          cross-cultural learning.
-        </p>
-        <a href={`mailto:${contact.email}`} data-cursor="OPEN">
-          {contact.email}
-        </a>
-      </div>
-      <div className="footer-navigation">
-        {nav
-          .filter((item) => item.items)
-          .map((group) => (
-            <div key={group.label}>
-              <p>{group.label}</p>
-              {group.items?.map((item) => (
-                <Link to={item.href} key={item.href} data-cursor="OPEN">
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          ))}
-        <div>
-          <p>Start</p>
-          <Link to="/eoi-form/">Expression of interest</Link>
-          <Link to="/support/">School support</Link>
-          <Link to="/contact-us/">Contact WAEN</Link>
-        </div>
-      </div>
-      <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} WAEN</span>
-        <span>Western Australian Education Network</span>
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          data-cursor="OPEN"
-        >
-          Back to top ↑
-        </button>
-      </div>
-    </footer>
-  );
+  if (children) {
+    return <>{children}</>;
+  }
+  return null;
 }
 
 export function Metadata({

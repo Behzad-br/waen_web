@@ -1,0 +1,294 @@
+/* WAEN Curriculum Cinematic 3D Stylesheet */
+
+:root {
+  --waen-primary-purple: #7952c7;
+  --waen-dark-purple: #432a73;
+  --waen-deep-plum: #151022;
+  --waen-plum-subtle: #1c152e;
+  --waen-lavender: #ede5fa;
+  --waen-lavender-light: #f5f0fc;
+  --waen-page-bg: #faf9fd;
+  --waen-primary-text: #21182f;
+  --waen-muted-text: #605274;
+  --waen-gold: #dfbe7a;
+  --waen-gold-glow: rgba(223, 190, 122, 0.35);
+  --waen-card-border: rgba(121, 82, 199, 0.12);
+  --waen-card-bg: rgba(255, 255, 255, 0.88);
+}
+
+.curriculum-root {
+  background-color: var(--waen-page-bg);
+  color: var(--waen-primary-text);
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+}
+
+/* Glassmorphic Panel Utility */
+.waen-glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(121, 82, 199, 0.14);
+  box-shadow: 0 10px 32px -8px rgba(67, 42, 115, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.waen-glass-dark {
+  background: rgba(21, 16, 34, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(223, 190, 122, 0.2);
+  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(121, 82, 199, 0.15);
+}
+
+/* Section Transitions & Cinematic Lighting */
+.cinematic-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 0;
+}
+
+/* 3D Cylindrical Gallery Styles */
+.cylinder-scene {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  width: 100%;
+  height: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.cylinder-ring {
+  position: relative;
+  width: 320px;
+  height: 440px;
+  transform-style: preserve-3d;
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+.cylinder-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 440px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(121, 82, 199, 0.18);
+  box-shadow: 0 14px 40px -10px rgba(67, 42, 115, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.cylinder-card.is-active {
+  border-color: #7952c7;
+  box-shadow: 0 20px 50px -10px rgba(121, 82, 199, 0.35), 0 0 30px rgba(121, 82, 199, 0.2);
+}
+
+/* 3D Academic Bookshelf Styles */
+.bookshelf-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  width: 100%;
+  position: relative;
+}
+
+.bookshelf-rack {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 28px;
+  transform-style: preserve-3d;
+  padding: 40px 20px 20px 20px;
+}
+
+.bookshelf-plank {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  right: 5%;
+  height: 24px;
+  background: linear-gradient(180deg, #432a73 0%, #2a194a 100%);
+  border-radius: 6px;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3), inset 0 2px 0 rgba(223, 190, 122, 0.5);
+  transform: translateZ(-20px);
+}
+
+.book-item-3d {
+  position: relative;
+  width: 80px;
+  height: 380px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.book-spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 380px;
+  border-radius: 8px 3px 3px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 10px;
+  box-shadow: -4px 0 10px rgba(0, 0, 0, 0.25), inset 3px 0 6px rgba(255, 255, 255, 0.2), inset -3px 0 6px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(223, 190, 122, 0.3);
+}
+
+.book-spine-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #faf9fd;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Branching Pathway Trunk Styles */
+.branching-pathway-svg {
+  filter: drop-shadow(0 0 12px rgba(121, 82, 199, 0.25));
+}
+
+/* 50/50 Split Assessment Circle */
+.assessment-split-container {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.split-arc {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Floating Animation Keyframes */
+@keyframes waenFloatSoft {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.animate-waen-float {
+  animation: waenFloatSoft 6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.08);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+/* Custom Scrollbar for Drawer / Tables */
+.waen-custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.waen-custom-scroll::-webkit-scrollbar-track {
+  background: rgba(121, 82, 199, 0.05);
+  border-radius: 999px;
+}
+
+.waen-custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(121, 82, 199, 0.3);
+  border-radius: 999px;
+}
+
+.waen-custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(121, 82, 199, 0.6);
+}
+
+/* Mobile Responsiveness Overrides */
+@media (max-width: 1024px) {
+  .cylinder-scene {
+    height: 520px;
+    perspective: 1000px;
+  }
+  .cylinder-ring {
+    width: 280px;
+    height: 400px;
+  }
+  .cylinder-card {
+    width: 280px;
+    height: 400px;
+  }
+  .book-item-3d {
+    width: 64px;
+    height: 330px;
+  }
+  .book-spine {
+    width: 64px;
+    height: 330px;
+    padding: 16px 8px;
+  }
+  .book-spine-text {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .cylinder-scene {
+    display: none; /* Mobile switches to responsive swipe cards */
+  }
+  .bookshelf-rack {
+    gap: 12px;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 24px;
+  }
+  .book-item-3d {
+    width: 54px;
+    height: 270px;
+    flex-shrink: 0;
+  }
+  .book-spine {
+    width: 54px;
+    height: 270px;
+    padding: 12px 6px;
+  }
+  .book-spine-text {
+    font-size: 0.75rem;
+  }
+}
+
+/* Accessibility Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .cylinder-ring,
+  .book-item-3d,
+  .animate-waen-float,
+  .animate-pulse-glow {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

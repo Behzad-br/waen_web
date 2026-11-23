@@ -1,0 +1,176 @@
+/* Colour theme only: all layout, geometry and animation rules remain intact. */
+:root{--paper:#faf8ff;--white:#fffaff;--navy:#60308f;--ink:#3b2251;--muted:#7f6b90;--gold:#9652cf;--gold-light:#c4a1e5;--line:#e6d9f0;--education-ink:#faf8ff;--education-gold:#9550cb;--education-white:#3a214f;--education-header:110px !important}
+::selection{background:#e1c8f7;color:#542574}
+.site-header,.custom-floating-header{display:none !important;visibility:hidden !important;opacity:0 !important;pointer-events:none !important;height:0 !important;min-height:0 !important;padding:0 !important;margin:0 !important}
+.education-tools,.motion-toggle,.education-scroll-hint,.education-eyebrow,.education-distance{display:none !important;visibility:hidden !important;opacity:0 !important;pointer-events:none !important}
+.brand-word{color:#723c9d}.brand-name{border-color:#d8c3e8;color:#866296}
+.desktop-nav>a{color:#7d5e8d}.desktop-nav>a:hover{color:#9251c1}.desktop-nav>a:after{background:#a261d2}
+.header-cta{background:linear-gradient(110deg,#a064e8,#7136a6);border-color:#9352c6;color:#ffffff}.header-cta:hover{background:linear-gradient(110deg,#ad75ed,#8043b5)}
+.menu-toggle>span{background:#75429a}.mobile-nav:not([hidden]){background:#fcf9ff;color:#734591;border-bottom-color:#e2d0ee}.mobile-nav>a{border-bottom-color:#e8dcee}.mobile-nav>a>span{color:#a36ac5}
+.reading-progress{background:linear-gradient(90deg,#be88ee,#8145b6)}
+.education-journey,.education-pin{background:#faf8ff;color:#3a214f}
+.education-shade{background:linear-gradient(90deg,#faf8ffeb 0%,#faf8ffd9 20%,#faf8ff66 38%,transparent 60%),linear-gradient(0deg,#faf8ffcc 0%,transparent 19%)}
+.education-copy{width:42% !important;max-width:580px !important;top:48% !important;z-index:5 !important}
+.waen-shine-title-wrap{position:relative !important;display:inline-block !important;filter:none !important;font-family:'Inter','Plus Jakarta Sans',system-ui,-apple-system,sans-serif !important;letter-spacing:-0.035em !important;font-weight:900 !important}
+.education-panel h2{font-family:'Inter','Plus Jakarta Sans',system-ui,-apple-system,sans-serif !important;font-size:clamp(48px,5.2vw,80px) !important;font-weight:900 !important;line-height:1.05 !important;letter-spacing:-0.035em !important;color:#111827 !important;margin:0 0 20px 0 !important;filter:none !important;text-shadow:none !important}
+.education-panel h2 em{font-family:inherit !important;font-style:normal !important;font-weight:900 !important;color:#7e22ce !important;filter:none !important;text-shadow:none !important}
+.waen-shine-blk,.waen-shine-pur{background-size:250% 100% !important;-webkit-background-clip:text !important;background-clip:text !important;-webkit-text-fill-color:transparent !important;color:transparent !important;animation:waenShine 4.5s linear infinite !important;display:inline-block !important;font-weight:900 !important;letter-spacing:-0.035em !important}
+.waen-shine-blk{background-image:linear-gradient(110deg,#111827 0%,#374151 28%,#111827 44%,#4b5563 48.5%,#9ca3af 50%,#4b5563 51.5%,#111827 56%,#374151 80%,#111827 100%) !important;margin-right:0.22em !important;filter:drop-shadow(0 2px 3px rgba(17,24,39,0.16)) !important}
+.waen-shine-pur{background-image:linear-gradient(110deg,#6b21a8 0%,#7e22ce 35%,#9333ea 48.5%,#d8b4fe 50%,#9333ea 51.5%,#7e22ce 65%,#6b21a8 100%) !important;filter:none !important;text-shadow:none !important}
+@keyframes waenShine{0%{background-position:150% 0}100%{background-position:-100% 0}}
+.education-subtitle{font-family:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif !important;font-size:13.5px !important;font-weight:800 !important;letter-spacing:0.16em !important;text-transform:uppercase !important;line-height:1.5 !important;color:#7e22ce !important;margin:0 0 22px 0 !important;display:flex !important;align-items:center !important;gap:12px !important;max-width:540px !important}
+.education-subtitle::before{content:'' !important;width:26px !important;height:2.5px !important;background:linear-gradient(90deg,#9333ea,#c084fc) !important;border-radius:2px !important;display:inline-block !important;flex-shrink:0 !important}
+.education-panel p.education-body{font-family:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif !important;font-size:clamp(16px,1.25vw,19.5px) !important;line-height:1.8 !important;font-weight:450 !important;color:#382451 !important;max-width:540px !important;text-shadow:none !important;letter-spacing:-0.01em !important;margin:0 !important}
+.education-tag{color:#b394c5}
+.view-overview{display:none !important;}.education-tools>a,.education-tools .motion-toggle{color:#aa87bd}.education-tools>a span{color:#a16bc5}.education-tools .pause-icon{color:#ac7fc8;border-color:#d7bfe6}
+.education-scroll-hint{color:#a979c4}.education-object-label,.education-distance{color:#b199bf}.education-distance strong{color:#aa6dce}
+.education-nav button{color:#ad94bb}.education-nav b{color:#b391c9}.education-nav button:after{background:#bda2ce66}.education-nav button[aria-current="step"],.education-nav button:hover{color:#7e469f}.education-nav button[aria-current="step"] b{color:#9651c2}.education-nav button[aria-current="step"]:after{background:linear-gradient(90deg,#b47ae4,#8e4fc1)}
+.education-nav .education-stop{background:#faf8ff;border-color:#d2b7e2}.education-nav button[aria-current="step"] .education-stop{border-color:#b987dc;background:#aa67d7;box-shadow:0 0 0 5px #aa67d70d}
+.education-fallback,#education-fallback-image{display:none !important;visibility:hidden !important;opacity:0 !important;pointer-events:none !important}
+.source-closing{background:linear-gradient(180deg,#faf8ff 0%,#f4ecfb 50%,#ede1f7 100%) !important;padding:48px 6vw 72px !important;margin-top:-30px !important;text-align:center !important;position:relative !important;overflow:hidden !important;z-index:10 !important}
+
+/* Ambient Celestial Orbit Ring */
+.closing-orbit-ring{position:absolute !important;width:860px !important;height:400px !important;left:50% !important;top:44% !important;transform:translate(-50%,-50%) rotate(-10deg) !important;border:1.5px dashed rgba(168,85,247,0.22) !important;border-radius:50% !important;pointer-events:none !important;z-index:1 !important;animation:spinOrbit 55s linear infinite !important}
+.orbit-sat{position:absolute !important;width:8px !important;height:8px !important;border-radius:50% !important;box-shadow:0 0 12px currentColor !important}
+.sat-1{top:8% !important;left:18% !important;background:#a855f7 !important;color:#a855f7 !important;box-shadow:0 0 12px #a855f7 !important}
+.sat-2{bottom:12% !important;right:20% !important;background:#7e22ce !important;color:#7e22ce !important;box-shadow:0 0 12px #7e22ce !important}
+@keyframes spinOrbit{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+/* Floating 3D Artifacts: Book and Scroll */
+.floating-artifact{position:absolute !important;pointer-events:none !important;z-index:3 !important;transition:transform 0.4s ease-out !important}
+.artifact-ambient-glow{position:absolute !important;inset:-20% !important;border-radius:50% !important;background:radial-gradient(circle,rgba(205,180,232,0.55) 0%,rgba(147,51,234,0.18) 55%,transparent 75%) !important;filter:blur(18px) !important;opacity:0.75 !important}
+.floating-artifact svg{width:100% !important;height:100% !important;position:relative !important;z-index:2 !important}
+.art-book-left{top:15% !important;left:5.5% !important;width:76px !important;height:60px !important;filter:drop-shadow(0 14px 26px rgba(110,48,143,0.22)) !important;animation:floatBook 6.5s ease-in-out infinite !important}
+.art-scroll-right{top:14% !important;right:5.5% !important;width:72px !important;height:58px !important;filter:drop-shadow(0 14px 26px rgba(110,48,143,0.22)) !important;animation:floatScroll 7.2s ease-in-out infinite 0.6s !important}
+@keyframes floatBook{0%,100%{transform:translateY(0px) rotate(-8deg) scale(1)}50%{transform:translateY(-18px) rotate(-2deg) scale(1.05)}}
+@keyframes floatScroll{0%,100%{transform:translateY(0px) rotate(10deg) scale(1)}50%{transform:translateY(-20px) rotate(4deg) scale(1.06)}}
+
+/* Glowing Bokeh Bubble Orbs */
+.floating-orb{position:absolute !important;border-radius:50% !important;pointer-events:none !important;z-index:1 !important}
+.orb-1{top:10% !important;left:13% !important;width:24px !important;height:24px !important;background:radial-gradient(circle,rgba(168,85,247,0.5) 0%,transparent 75%) !important;filter:blur(6px) !important;animation:floatOrb 6.2s ease-in-out infinite !important}
+.orb-2{top:36% !important;right:14% !important;width:28px !important;height:28px !important;background:radial-gradient(circle,rgba(168,85,247,0.45) 0%,transparent 75%) !important;filter:blur(7px) !important;animation:floatOrb 7.5s ease-in-out infinite 1.2s !important}
+.orb-3{bottom:14% !important;left:28% !important;width:20px !important;height:20px !important;background:radial-gradient(circle,rgba(147,51,234,0.45) 0%,transparent 75%) !important;filter:blur(5px) !important;animation:floatOrb 5.8s ease-in-out infinite 0.7s !important}
+.orb-4{bottom:26% !important;right:28% !important;width:26px !important;height:26px !important;background:radial-gradient(circle,rgba(192,132,252,0.45) 0%,transparent 75%) !important;filter:blur(6px) !important;animation:floatOrb 8s ease-in-out infinite 2s !important}
+@keyframes floatOrb{0%,100%{transform:translate(0,0);opacity:0.5}50%{transform:translate(8px,-15px);opacity:0.85}}
+.floating-btn-primary{animation:floatPillPrimary 4.5s ease-in-out infinite !important}
+.floating-btn-secondary{animation:floatPillSecondary 4.5s ease-in-out infinite 0.6s !important}
+@keyframes floatPillPrimary{0%,100%{transform:translateY(0px)}50%{transform:translateY(-4px)}}
+@keyframes floatPillSecondary{0%,100%{transform:translateY(0px)}50%{transform:translateY(-3px)}}
+/* Redesigned Closing SCSA Showcase Card */
+.scsa-closing-card {
+  position: relative !important;
+  z-index: 10 !important;
+  max-width: 860px !important;
+  margin: 0 auto !important;
+  padding: clamp(32px, 4.5vw, 48px) clamp(24px, 4vw, 44px) !important;
+  border-radius: 28px !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(251, 247, 254, 0.88) 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  box-shadow: 0 24px 60px -15px rgba(91, 52, 144, 0.18),
+              0 6px 24px -6px rgba(0, 0, 0, 0.04),
+              inset 0 2px 3px rgba(255, 255, 255, 0.95),
+              inset 0 -1.5px 2px rgba(91, 52, 144, 0.08) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.scsa-closing-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 28px 68px -15px rgba(91, 52, 144, 0.22),
+              0 8px 28px -6px rgba(0, 0, 0, 0.06),
+              inset 0 2px 3px rgba(255, 255, 255, 0.95) !important;
+}
+
+.scsa-closing-logo-wrap {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 20px !important;
+}
+
+.scsa-closing-logo-glow {
+  position: absolute !important;
+  inset: -15px -30px !important;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.28) 0%, rgba(91, 52, 144, 0.08) 55%, transparent 75%) !important;
+  filter: blur(20px) !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+.scsa-closing-logo-img {
+  position: relative !important;
+  z-index: 1 !important;
+  height: clamp(52px, 6vw, 76px) !important;
+  width: auto !important;
+  max-width: 320px !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 4px 14px rgba(91, 52, 144, 0.16)) !important;
+  transition: transform 0.3s ease !important;
+}
+
+.scsa-closing-logo-img:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+}
+
+.scsa-closing-heading {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: clamp(26px, 3.4vw, 42px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.18 !important;
+  margin: 0 0 12px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.scsa-closing-tagline {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: clamp(13.5px, 1.1vw, 15.5px) !important;
+  line-height: 1.6 !important;
+  color: #4b3e5b !important;
+  max-width: 620px !important;
+  margin: 0 auto 24px !important;
+  font-weight: 500 !important;
+}
+.closing-cta-group{display:flex !important;align-items:center !important;justify-content:center !important;gap:20px !important;flex-wrap:wrap !important;margin:24px auto 0 !important;max-width:620px !important;position:relative !important;z-index:10 !important}
+.floating-cta-btn{display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:12px !important;padding:16px 36px !important;border-radius:50px !important;font-family:'Nunito Sans','Plus Jakarta Sans',system-ui,sans-serif !important;font-size:15px !important;font-weight:800 !important;letter-spacing:0.04em !important;text-decoration:none !important;transition:all 0.3s cubic-bezier(0.2,0.8,0.2,1) !important;cursor:pointer !important;white-space:nowrap !important}
+.floating-btn-primary{background:linear-gradient(135deg,#7e22ce 0%,#9333ea 50%,#6b21a8 100%) !important;color:#ffffff !important;border:1.5px solid rgba(255,255,255,0.35) !important;box-shadow:0 10px 25px rgba(126,34,206,0.38),0 4px 10px rgba(126,34,206,0.22) !important}
+.floating-btn-primary:hover{transform:translateY(-4px) scale(1.03) !important;background:linear-gradient(135deg,#8b5cf6 0%,#a855f7 50%,#7e22ce 100%) !important;box-shadow:0 16px 38px rgba(126,34,206,0.48),0 6px 14px rgba(126,34,206,0.3) !important;color:#ffffff !important}
+.floating-btn-secondary{background:#ffffff !important;color:#6b21a8 !important;border:2px solid rgba(147,51,234,0.35) !important;box-shadow:0 8px 22px rgba(147,51,234,0.14),inset 0 0 0 1px rgba(255,255,255,0.8) !important}
+.floating-btn-secondary:hover{transform:translateY(-4px) scale(1.03) !important;background:#faf5ff !important;border-color:#7e22ce !important;color:#581c87 !important;box-shadow:0 14px 32px rgba(147,51,234,0.24) !important}
+.floating-cta-btn svg{transition:transform 0.25s ease !important}
+.floating-btn-primary:hover svg{transform:translateX(4px) !important}
+.floating-btn-secondary:hover svg{transform:translate(2px,-2px) !important}
+.back-to-top,.source-closing .back-to-top{display:none !important;visibility:hidden !important;opacity:0 !important;pointer-events:none !important}
+.education-fallback-static .education-panel{border-bottom-color:#dfcfe9}
+button:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible{outline-color:#b173dc}
+@media(max-width:1100px){
+  .education-copy{width:46% !important;max-width:480px !important}
+  .education-panel h2{font-size:clamp(40px,4.8vw,58px) !important}
+  .education-subtitle{font-size:12px !important;letter-spacing:0.13em !important}
+  .education-panel p.education-body{font-size:15px !important;line-height:1.75 !important}
+}
+@media(max-width:650px){
+  .education-shade{background:linear-gradient(180deg,#faf8fff5 0%,#faf8ffd9 16%,transparent 35%,transparent 57%,#faf8ffd9 77%,#faf8ff 100%)}
+  .education-copy{inset:20px 20px 95px !important;width:auto !important;max-width:none !important;top:20px !important}
+  .education-panel h2{font-size:clamp(32px,8.5vw,44px) !important;line-height:1.1 !important;margin-bottom:12px !important}
+  .education-subtitle{font-size:11px !important;letter-spacing:0.1em !important;margin-bottom:12px !important}
+  .education-subtitle::before{width:16px !important;height:2px !important}
+  .education-panel p.education-body{font-size:14px !important;line-height:1.65 !important;max-width:100% !important;position:relative !important}
+  .closing-cta-group{flex-direction:column !important;gap:14px !important;width:100% !important;padding:0 15px !important}
+  .floating-cta-btn{width:100% !important;padding:14px 20px !important;font-size:14px !important}
+  .art-book-left{width:50px !important;height:40px !important;left:2% !important;top:15% !important}
+  .art-scroll-right{width:46px !important;height:38px !important;right:2% !important;top:14% !important}
+  .closing-orbit-ring{width:96% !important;height:280px !important}
+  .orb-1,.orb-2{display:none !important}
+}

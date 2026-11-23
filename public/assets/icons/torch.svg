@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <g fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <!-- flame -->
+    <path d="M256 60 C 300 110 332 140 332 190 C 332 232 300 258 270 258 C 290 230 276 204 256 184 C 236 204 222 230 242 258 C 212 258 180 232 180 190 C 180 150 214 124 232 96 C 240 118 248 124 256 130 C 262 108 256 84 256 60 Z"/>
+    <!-- cup -->
+    <path d="M150 278 L362 278 C 356 320 330 346 296 352 L216 352 C 182 346 156 320 150 278 Z"/>
+    <!-- rim -->
+    <rect x="136" y="266" width="240" height="22" rx="11"/>
+    <!-- handle -->
+    <path d="M226 352 L214 440 L298 440 L286 352 Z"/>
+    <!-- base -->
+    <rect x="190" y="440" width="132" height="26" rx="13"/>
+  </g>
+  <g stroke="#7c3aed" stroke-width="8" stroke-linecap="round" opacity="0.5">
+    <path d="M178 306 C 196 326 216 336 236 340"/>
+    <path d="M242 380 L246 420"/>
+  </g>
+</svg>
