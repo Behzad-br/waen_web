@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Globe, ShieldCheck, Users, ArrowLeft } from "lucide-react";
+import { Globe, ShieldCheck, Users } from "lucide-react";
 
 interface TabItem {
   id: string;
@@ -71,25 +71,7 @@ export default function AboutHeader() {
 
   return (
     <header className="sticky top-[86px] z-30 w-full border-b border-purple-100/70 bg-white/90 backdrop-blur-xl transition-all duration-300">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        {/* Left: Back / Context */}
-        <div className="flex items-center gap-3">
-          <Link
-            to="/"
-            className="flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-purple-700 transition-colors"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Back to Home</span>
-          </Link>
-          <div className="h-4 w-px bg-purple-200" />
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-[#6b38fb] shadow-[0_0_8px_#6b38fb]" />
-            <span className="text-xs font-black uppercase tracking-widest text-[#24133f]">
-              ABOUT WAEN
-            </span>
-          </div>
-        </div>
-
+      <div className="mx-auto flex max-w-7xl items-center justify-center px-4 py-3 sm:px-6 lg:px-8">
         {/* Center: The 3 Main About Pages Pills */}
         <nav
           className="flex items-center gap-1.5 rounded-full border border-purple-200/80 bg-purple-50/70 p-1 shadow-inner"
