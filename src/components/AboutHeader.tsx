@@ -14,7 +14,7 @@ const TABS: TabItem[] = [
   {
     id: "waen",
     label: "Explore WAEN",
-    path: "/what-is-waen/",
+    path: "/what-is-waen/#/explore-waen",
     icon: Globe,
     tag: "01 Network",
   },
@@ -38,19 +38,21 @@ export default function AboutHeader() {
   const location = useLocation();
 
   const isCurrent = (path: string) => {
-    if (path === "/what-is-waen/") {
+    if (path.includes("explore-waen")) {
+      const hash = window.location.hash || location.hash;
       return (
-        location.pathname.startsWith("/what-is-waen") ||
-        location.pathname.startsWith("/about")
+        (location.pathname.startsWith("/what-is-waen") ||
+          location.pathname.startsWith("/about")) &&
+        (hash === "#/explore-waen" || hash === "#explore-waen")
       );
     }
-    if (path === "/what-is-scsa/") {
+    if (path.includes("what-is-scsa")) {
       return (
         location.pathname.startsWith("/what-is-scsa") ||
         location.pathname.startsWith("/scsa")
       );
     }
-    if (path === "/our-team/") {
+    if (path.includes("our-team")) {
       return (
         location.pathname.startsWith("/our-team") ||
         location.pathname.startsWith("/team")
@@ -60,11 +62,8 @@ export default function AboutHeader() {
   };
 
   const handleTabClick = (path: string) => {
-    if (path === "/what-is-waen/") {
-      window.dispatchEvent(new CustomEvent("resetAboutHome"));
-      if (window.location.hash) {
-        window.history.replaceState(null, "", "/what-is-waen/");
-      }
+    if (path.includes("explore-waen")) {
+      window.location.hash = "#/explore-waen";
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };

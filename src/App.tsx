@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   Navigate,
   Route,
@@ -165,16 +165,42 @@ function RouteMetadata() {
 
 function ConditionalAboutHeader() {
   const location = useLocation();
-  const isAboutSection =
-    location.pathname.startsWith("/what-is-waen") ||
-    location.pathname.startsWith("/about") ||
+  const [hash, setHash] = useState(() => window.location.hash);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setHash(window.location.hash);
+    };
+    window.addEventListener("hashchange", onHashChange);
+    window.addEventListener("popstate", onHashChange);
+    window.addEventListener("resetAboutHome", onHashChange);
+    return () => {
+      window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("popstate", onHashChange);
+      window.removeEventListener("resetAboutHome", onHashChange);
+    };
+  }, []);
+
+  const currentHash = location.hash || hash;
+
+  const isScsa =
     location.pathname.startsWith("/what-is-scsa") ||
-    location.pathname.startsWith("/scsa") ||
+    location.pathname.startsWith("/scsa");
+
+  const isTeam =
     location.pathname.startsWith("/our-team") ||
     location.pathname.startsWith("/team");
 
-  if (!isAboutSection) return null;
-  return <AboutHeader />;
+  const isWaenExplore =
+    (location.pathname.startsWith("/what-is-waen") ||
+      location.pathname.startsWith("/about")) &&
+    (currentHash === "#/explore-waen" || currentHash === "#explore-waen");
+
+  if (isScsa || isTeam || isWaenExplore) {
+    return <AboutHeader />;
+  }
+
+  return null;
 }
 
 function ConditionalFooter() {
