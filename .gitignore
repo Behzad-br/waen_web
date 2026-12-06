@@ -24,3 +24,5 @@ extract_docx.ps1
 
 .vercel
 .env*
+
+WhatsApp Video*.mp4
