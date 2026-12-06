@@ -1,5 +1,5 @@
 ﻿/* Self-contained footer styles: they do not depend on any page's CSS, so the footer looks the same everywhere. */
-.waen-footer {
+.waen-sitefooter {
   position: relative;
   z-index: 10;
   clear: both;
@@ -11,8 +11,8 @@
   border-top: 1px solid #1f1f1f;
   font-family: "Inter", system-ui, sans-serif;
 }
-.waen-footer *, .waen-footer *::before, .waen-footer *::after { box-sizing: border-box; }
-.waen-footer__top {
+.waen-sitefooter *, .waen-sitefooter *::before, .waen-sitefooter *::after { box-sizing: border-box; }
+.waen-sitefooter__top {
   max-width: 1440px;
   margin: 0 auto;
   padding: 56px 80px;
@@ -22,7 +22,7 @@
   flex-wrap: wrap;
   gap: 28px;
 }
-.waen-footer__logo {
+.waen-sitefooter__logo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -34,10 +34,10 @@
   text-decoration: none;
   transition: transform 0.2s, box-shadow 0.2s;
 }
-.waen-footer__logo:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6); }
-.waen-footer__logo img { display: block; height: 44px; width: auto; max-width: 200px; object-fit: contain; }
-.waen-footer__social { display: flex; align-items: center; gap: 14px; }
-.waen-footer__social a {
+.waen-sitefooter__logo:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6); }
+.waen-sitefooter__logo img { display: block; height: 44px; width: auto; max-width: 200px; object-fit: contain; }
+.waen-sitefooter__social { display: flex; align-items: center; gap: 14px; }
+.waen-sitefooter__social a {
   width: 44px;
   height: 44px;
   display: flex;
@@ -50,16 +50,16 @@
   text-decoration: none;
   transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
-.waen-footer__social a:hover {
+.waen-sitefooter__social a:hover {
   background: #7c3aed;
   border-color: #7c3aed;
   color: #fff;
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(124, 58, 237, 0.4);
 }
-.waen-footer__social svg { width: 20px; height: 20px; display: block; }
-.waen-footer__bottom { background: #070707; border-top: 1px solid #1a1a1a; padding: 20px 80px; }
-.waen-footer__bottom p {
+.waen-sitefooter__social svg { width: 20px; height: 20px; display: block; }
+.waen-sitefooter__bottom { background: #070707; border-top: 1px solid #1a1a1a; padding: 20px 80px; }
+.waen-sitefooter__bottom p {
   max-width: 1440px;
   margin: 0 auto;
   text-align: center;
@@ -69,14 +69,14 @@
   color: #737373;
 }
 @media (max-width: 1023px) {
-  .waen-footer__top { padding: 48px 48px; }
-  .waen-footer__bottom { padding: 20px 48px; }
+  .waen-sitefooter__top { padding: 48px 48px; }
+  .waen-sitefooter__bottom { padding: 20px 48px; }
 }
 @media (max-width: 639px) {
-  .waen-footer__top { padding: 40px 24px; justify-content: center; }
-  .waen-footer__bottom { padding: 18px 24px; }
+  .waen-sitefooter__top { padding: 40px 24px; justify-content: center; }
+  .waen-sitefooter__bottom { padding: 18px 24px; }
 }
 
 /* The whole credit line uses one size and one colour. */
-.waen-footer__bottom p, .waen-footer__bottom p * { font-family: inherit !important; font-size: 12px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #8a8a8a !important; text-decoration: none !important; letter-spacing: 0 !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
-.waen-footer__bottom a.waen-footer__designer:hover { color: #fff !important; text-decoration: underline !important; }
+.waen-sitefooter__bottom p, .waen-sitefooter__bottom p * { font-family: inherit !important; font-size: 12px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #8a8a8a !important; text-decoration: none !important; letter-spacing: 0 !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+.waen-sitefooter__bottom a.waen-sitefooter__designer:hover { color: #fff !important; text-decoration: underline !important; }

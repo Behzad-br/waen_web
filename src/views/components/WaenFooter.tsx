@@ -15,13 +15,13 @@ export default function WaenFooter() {
   };
 
   return (
-    <footer className="waen-footer">
-      <div className="waen-footer__top">
+    <footer className="waen-sitefooter">
+      <div className="waen-sitefooter__top">
         {/* Left: White Logo Card with Official WAEN Logo */}
         <Link
           to="/"
           onClick={scrollToTop}
-          className="waen-footer__logo"
+          className="waen-sitefooter__logo"
           aria-label="WAEN Home"
         >
           {!imgError ? (
@@ -49,7 +49,7 @@ export default function WaenFooter() {
         </Link>
 
         {/* Right: Social Media Icon Buttons */}
-        <div className="waen-footer__social" aria-label="Social media links">
+        <div className="waen-sitefooter__social" aria-label="Social media links">
           <a
             href="https://facebook.com"
             target="_blank"
@@ -100,14 +100,14 @@ export default function WaenFooter() {
       </div>
 
       {/* Bottom Sub-Bar: Copyright Info */}
-      <div className="waen-footer__bottom">
+      <div className="waen-sitefooter__bottom">
         <div>
           <p>
             WAEN Copyright 2026. Designed by{" "}
             {DESIGNER_LINKEDIN_URL ? (
-              <a className="waen-footer__designer" href={DESIGNER_LINKEDIN_URL} target="_blank" rel="noopener noreferrer">Behzad Rehan</a>
+              <a className="waen-sitefooter__designer" href={DESIGNER_LINKEDIN_URL} target="_blank" rel="noopener noreferrer">Behzad Rehan</a>
             ) : (
-              <span className="waen-footer__designer">Behzad Rehan</span>
+              <span className="waen-sitefooter__designer">Behzad Rehan</span>
             )}.
           </p>
         </div>
