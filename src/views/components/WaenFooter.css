@@ -76,3 +76,6 @@
   .waen-footer__top { padding: 40px 24px; justify-content: center; }
   .waen-footer__bottom { padding: 18px 24px; }
 }
+
+.waen-footer__designer { color: #c4b5fd; font-weight: 700; text-decoration: none; }
+a.waen-footer__designer:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
