@@ -228,7 +228,7 @@ function AppRoutes() {
     pageBySlug["certification-and-recognition-in-pakistan"];
 
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<div style={{ minHeight: "100vh", background: "#fff" }} aria-hidden="true" />}>
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/what-is-waen/" element={<WaenAboutApp />} />
@@ -302,6 +302,7 @@ function AppRoutes() {
       ))}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
+      <ConditionalFooter />
     </Suspense>
   );
 }
@@ -320,7 +321,6 @@ export default function App() {
         <RouteAnnouncer />
         <RouteMetadata />
         <AppRoutes />
-        <ConditionalFooter />
         <Suspense fallback={null}><SiteChat /></Suspense>
       </SmoothScroll>
     </SoundProvider>
