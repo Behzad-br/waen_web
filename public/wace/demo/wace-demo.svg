@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="WACE demo certificate, sample only">
+  <rect width="800" height="600" fill="#ffffff"/>
+  <rect x="18" y="18" width="764" height="564" rx="14" fill="none" stroke="#5b3490" stroke-width="6"/>
+  <rect x="34" y="34" width="732" height="532" rx="8" fill="none" stroke="#b38b4d" stroke-width="2"/>
+  <path d="M34 34h130L34 164zM766 566H636l130-130z" fill="#f1eafb"/>
+  <g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">
+    <rect x="320" y="66" width="160" height="38" rx="19" fill="#5b3490"/>
+    <text x="400" y="91" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="4" fill="#fff">DEMO</text>
+    <text x="400" y="174" font-size="58" font-weight="700" fill="#2e1b4d">WACE</text>
+    <text x="400" y="214" font-family="Arial, sans-serif" font-size="17" letter-spacing="2" fill="#6b5a86">WESTERN AUSTRALIAN CERTIFICATE OF EDUCATION</text>
+    <text x="400" y="278" font-size="19" font-style="italic" fill="#5a5568">This sample is presented to</text>
+    <text x="400" y="340" font-size="42" fill="#5b3490">Student Name</text>
+    <path d="M220 362h360" stroke="#b38b4d" stroke-width="2"/>
+    <text x="400" y="404" font-family="Arial, sans-serif" font-size="16" fill="#5a5568">Illustration only. Not an official document.</text>
+    <text x="180" y="505" font-family="Arial, sans-serif" font-size="14" fill="#8a8398">Date: 00 / 00 / 0000</text>
+    <text x="620" y="505" font-family="Arial, sans-serif" font-size="14" fill="#8a8398">Reference: SAMPLE-000</text>
+  </g>
+  <g transform="translate(400 482)">
+    <path d="M-20 24l-14 52 20-11 14 17 6-54zM20 24l14 52-20-11-14 17-6-54z" fill="#b38b4d"/>
+    <circle r="40" fill="#5b3490"/><circle r="31" fill="none" stroke="#f2d9a6" stroke-width="2" stroke-dasharray="4 5"/>
+    <path d="M0-17l5 11 12 1-9 8 3 12L0 9l-11 6 3-12-9-8 12-1z" fill="#f2d9a6"/>
+  </g>
+  <text x="400" y="330" transform="rotate(-24 400 300)" text-anchor="middle" font-family="Arial, sans-serif" font-size="120" font-weight="900" letter-spacing="14" fill="#5b3490" opacity="0.11">SAMPLE</text>
+</svg>

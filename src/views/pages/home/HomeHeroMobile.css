@@ -1,0 +1,50 @@
+/* Phones: the wide skyline picture is mostly empty in the middle, so its two cities
+   are shown larger, side by side, along the bottom of the hero. */
+.hero-skyline { display: none; }
+
+@media (max-width: 767px) {
+  .royal-home .story-hero.hero-animated-bg {
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    padding: 112px 18px calc(51vw + 24px) !important;
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 48%, #f4f1fc 100%) !important;
+    justify-content: center !important;
+  }
+  .hero-skyline {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: block;
+    width: 100%;
+    height: 51vw;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 42%, #000 92%, transparent 100%);
+  }
+  .hero-skyline i {
+    position: absolute;
+    bottom: 0;
+    width: 58%;
+    height: 100%;
+    background-image: url("/waen-hero-bg-expanded.jpg");
+    background-repeat: no-repeat;
+    background-size: 275% auto;
+  }
+  .hero-skyline i:first-child {
+    left: 0;
+    background-position: left bottom;
+    -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+  }
+  .hero-skyline i:last-child {
+    right: 0;
+    background-position: right bottom;
+    -webkit-mask-image: linear-gradient(270deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(270deg, #000 72%, transparent 100%);
+  }
+  .royal-home .hero-content { margin-top: 0 !important; }
+  .royal-home .hero-content > p span { display: inline-block; white-space: nowrap; }
+  .royal-home .hero-pill { max-width: 100%; margin-bottom: 1.6rem !important; padding: 10px 18px !important; }
+  .royal-home .hero-pill span { font-size: 0.68rem !important; letter-spacing: 0.08em !important; line-height: 1.5; }
+  .royal-home .hero-glow-btn { min-width: 0; padding: 16px 34px; font-size: 1.05rem; white-space: nowrap; }
+}

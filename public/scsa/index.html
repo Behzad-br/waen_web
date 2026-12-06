@@ -1,164 +1,344 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf8ff"><meta name="description" content="THE AUTHORITY BEHIND WESTERN AUSTRALIAN EDUCATION"><title>SCHOOL CURRICULUM AND STANDARDS AUTHORITY (SCSA)</title><link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="./fonts.css"><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./education.css"><link rel="stylesheet" href="./theme.css"><script src="./app.js" defer></script></head>
-<body><a class="skip-link" href="#main">Skip to content</a><div class="reading-progress" aria-hidden="true"></div>
-<header class="site-header custom-floating-header" id="top" style="display: none !important;">
-  <!-- Left: WAEN Logo -->
-  <div style="flex: 0 0 auto; display: flex; align-items: center; border-right: 1px solid rgba(0,0,0,0.06); padding-right: 16px;">
-    <a href="/" target="_top" aria-label="WAEN home" style="display: flex; align-items: center;">
-      <img src="/assets/waen-logo-full.png" alt="WAEN" style="height: 50px; object-fit: contain;" />
-    </a>
-  </div>
-  
-  <!-- Center: Navigation -->
-  <nav style="display: flex; gap: 4px; align-items: center; justify-content: center; flex: 1 1 auto; padding: 0 10px;">
-    <a href="/" target="_top" style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">HOME</a>
-    <a href="/what-is-waen/" target="_top" style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">ABOUT</a>
-    <a href="/curriculum/" target="_top" style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">WA CURRICULUM</a>
-    <a href="/pathways/" target="_top" style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">PATHWAYS</a>
-    <a href="/wace/" target="_top" style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">WACE</a>
-    <a href="/opportunities/parents/" target="_top" style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">OPPORTUNITIES</a>
-    <a href="/for-schools/" target="_top" style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">FOR SCHOOLS</a>
-    <a href="/contact-us/" target="_top" style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">CONTACT</a>
-  </nav>
+<html lang="en">
 
-  <!-- Right: nurturing generations -->
-  <div style="flex: 0 0 auto; display: flex; justify-content: flex-end; position: relative; overflow: hidden; border-bottom-right-radius: 50px; border-top-right-radius: 50px; padding-right: 20px; padding-left: 22px; align-items: center; border-left: 1px solid rgba(0,0,0,0.06); min-height: 52px;">
-    <div style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1; font-family: 'Nunito Sans', 'Inter', system-ui, sans-serif; padding-bottom: 2px; z-index: 1;">
-      <span style="color: #222222; font-size: 1.25rem; font-weight: 900; letter-spacing: 0.01em; margin-bottom: 2px; text-transform: lowercase;">nurturing</span>
-      <div style="display: flex; align-items: baseline;">
-        <span style="color: #7e22ce; font-size: 1.45rem; font-weight: 900; letter-spacing: -0.02em; line-height: 0.9; padding-bottom: 3px;">generations</span>
-        <div style="width: 7px; height: 7px; border-radius: 50%; background-color: #a855f7; margin-left: 6px;"></div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8ff">
+  <meta name="description" content="THE AUTHORITY BEHIND WESTERN AUSTRALIAN CURRICULUM">
+  <title>SCHOOL CURRICULUM AND STANDARDS AUTHORITY (SCSA)</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./education.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./hero.css">
+  <script src="./hero.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+
+<body><a class="skip-link" href="#main">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header custom-floating-header" id="top" style="display: none !important;">
+    <!-- Left: WAEN Logo -->
+    <div
+      style="flex: 0 0 auto; display: flex; align-items: center; border-right: 1px solid rgba(0,0,0,0.06); padding-right: 16px;">
+      <a href="/" target="_top" aria-label="WAEN home" style="display: flex; align-items: center;">
+        <img src="/assets/waen-logo-full.png" alt="WAEN" style="height: 50px; object-fit: contain;" />
+      </a>
+    </div>
+
+    <!-- Center: Navigation -->
+    <nav
+      style="display: flex; gap: 4px; align-items: center; justify-content: center; flex: 1 1 auto; padding: 0 10px;">
+      <a href="/" target="_top"
+        style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">HOME</a>
+      <a href="/what-is-waen/" target="_top"
+        style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">ABOUT</a>
+      <a href="/curriculum/" target="_top"
+        style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">WA
+        CURRICULUM</a>
+      <a href="/pathways/" target="_top"
+        style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">PATHWAYS</a>
+      <a href="/wace/" target="_top"
+        style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">WACE</a>
+      <a href="/opportunities/parents/" target="_top"
+        style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">OPPORTUNITIES</a>
+      <a href="/for-schools/" target="_top"
+        style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">FOR
+        SCHOOLS</a>
+      <a href="/contact-us/" target="_top"
+        style="text-decoration: none; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em; color: #333333; padding: 8px 12px; border-radius: 30px; display: inline-block; text-align: center; white-space: nowrap; transition: all 0.2s ease;">CONTACT</a>
+    </nav>
+
+    <!-- Right: nurturing generations -->
+    <div
+      style="flex: 0 0 auto; display: flex; justify-content: flex-end; position: relative; overflow: hidden; border-bottom-right-radius: 50px; border-top-right-radius: 50px; padding-right: 20px; padding-left: 22px; align-items: center; border-left: 1px solid rgba(0,0,0,0.06); min-height: 52px;">
+      <div
+        style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1; font-family: 'Nunito Sans', 'Inter', system-ui, sans-serif; padding-bottom: 2px; z-index: 1;">
+        <span
+          style="color: #222222; font-size: 1.25rem; font-weight: 900; letter-spacing: 0.01em; margin-bottom: 2px; text-transform: lowercase;">nurturing</span>
+        <div style="display: flex; align-items: baseline;">
+          <span
+            style="color: #7e22ce; font-size: 1.45rem; font-weight: 900; letter-spacing: -0.02em; line-height: 0.9; padding-bottom: 3px;">generations</span>
+          <div style="width: 7px; height: 7px; border-radius: 50%; background-color: #a855f7; margin-left: 6px;"></div>
+        </div>
       </div>
     </div>
-  </div>
-</header>
-<main id="main"><h1 class="sr-only">SCHOOL CURRICULUM AND STANDARDS AUTHORITY (SCSA)</h1><section class="education-journey education-fallback-static" id="education-journey" aria-label="SCHOOL CURRICULUM AND STANDARDS AUTHORITY (SCSA)"><div class="education-pin"><div class="education-scene" role="img" aria-label="Illustrative three-dimensional education objects"><svg class="education-fallback" viewBox="0 0 1536 1024" aria-hidden="true" preserveAspectRatio="xMidYMid meet" style="display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;"><image id="education-fallback-image" href="" width="0" height="0"/></svg><canvas id="education-canvas" aria-hidden="true"></canvas></div><div class="education-shade" aria-hidden="true"></div><div class="education-copy"><article id="who-we-are" class="education-panel" data-education-panel="0" aria-labelledby="education-title-0"><h2 id="education-title-0" class="waen-shine-title-wrap"><span class="waen-shine-blk">Who</span> <span class="waen-shine-pur">We Are</span></h2><p class="education-subtitle">THE AUTHORITY BEHIND WESTERN AUSTRALIAN EDUCATION</p><p class="education-body">The School Curriculum and Standards Authority (SCSA) is a statutory authority of the Government of Western Australia, responsible for curriculum, assessment, standards and certification of student achievement from Kindergarten to Year 12.</p></article>
-<article id="government-authority" class="education-panel" data-education-panel="1" aria-labelledby="education-title-1"><h2 id="education-title-1" class="waen-shine-title-wrap"><span class="waen-shine-blk">Government</span> <span class="waen-shine-pur">Authority</span></h2><p class="education-body">Established under Western Australian legislation, SCSA provides a publicly accountable framework for curriculum standards, assessment and certification. It is a government authority, not a private curriculum provider.</p></article>
-<article id="curriculum-assessment" class="education-panel" data-education-panel="2" aria-labelledby="education-title-2"><h2 id="education-title-2" class="waen-shine-title-wrap"><span class="waen-shine-blk">Curriculum &amp;</span> <span class="waen-shine-pur">Assessment</span></h2><p class="education-body">SCSA develops and maintains the Western Australian Curriculum and Assessment Outline, defines Achievement Standards and oversees senior secondary courses, assessment and certification, including the Western Australian Certificate of Education (WACE).</p></article>
-<article id="international-presence" class="education-panel" data-education-panel="3" aria-labelledby="education-title-3"><h2 id="education-title-3" class="waen-shine-title-wrap"><span class="waen-shine-blk">International</span> <span class="waen-shine-pur">Presence</span></h2><p class="education-body">With more than three decades of international licensing experience, SCSA works with approved schools beyond Australia through curriculum guidance, professional learning and quality-assurance processes.</p></article>
-<article id="qualifications-pathways" class="education-panel" data-education-panel="4" aria-labelledby="education-title-4"><h2 id="education-title-4" class="waen-shine-title-wrap"><span class="waen-shine-blk">Qualifications &amp;</span> <span class="waen-shine-pur">Pathways</span></h2><p class="education-body">WACE supports pathways to universities, further education and training in Australia and internationally. Eligible ATAR course results contribute to a tertiary admission ranking used in university selection.</p></article>
-<article id="scsa-waen" class="education-panel" data-education-panel="5" aria-labelledby="education-title-5"><h2 id="education-title-5" class="waen-shine-title-wrap"><span class="waen-shine-blk">SCSA &amp;</span> <span class="waen-shine-pur">WAEN Pakistan</span></h2><p class="education-body">SCSA retains responsibility for its curriculum standards, licensing, professional learning within its remit and certification. WAEN Pakistan supports local school engagement, academic coordination and implementation readiness.</p></article></div><div class="education-object-label" aria-hidden="true"><span id="education-object-label"></span></div><div class="education-tools" style="display: none !important;"><button class="motion-toggle" id="motion-toggle" hidden aria-pressed="false" aria-label="Reduce motion" style="display: none !important;"><span class="pause-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">Reduce motion</span></button></div><p class="education-scroll-hint" aria-hidden="true" style="display: none !important;">Scroll to explore<span>↓</span></p><p class="education-distance" aria-hidden="true" style="display: none !important;"><strong id="education-current">01</strong><span>/ 06</span></p><nav class="education-nav" aria-label="Content chapters" hidden><button type="button" data-education-jump="0" aria-label="Who We Are" aria-current="step"><span class="education-stop" aria-hidden="true"></span><span><b>01</b>Who We Are</span></button><button type="button" data-education-jump="1" aria-label="Government Authority"><span class="education-stop" aria-hidden="true"></span><span><b>02</b>Government Authority</span></button><button type="button" data-education-jump="2" aria-label="Curriculum &amp; Assessment"><span class="education-stop" aria-hidden="true"></span><span><b>03</b>Curriculum &amp; Assessment</span></button><button type="button" data-education-jump="3" aria-label="International Presence"><span class="education-stop" aria-hidden="true"></span><span><b>04</b>International Presence</span></button><button type="button" data-education-jump="4" aria-label="Qualifications &amp; Pathways"><span class="education-stop" aria-hidden="true"></span><span><b>05</b>Qualifications &amp; Pathways</span></button><button type="button" data-education-jump="5" aria-label="SCSA &amp; WAEN Pakistan"><span class="education-stop" aria-hidden="true"></span><span><b>06</b>SCSA &amp; WAEN Pakistan</span></button></nav></div></section>
-<section class="closing-section source-closing" aria-labelledby="closing-title">
-  <!-- 1. Ambient Celestial Orbit Ring with Satellite Dots -->
-  <div class="closing-orbit-ring" aria-hidden="true">
-    <div class="orbit-sat sat-1"></div>
-    <div class="orbit-sat sat-2"></div>
-  </div>
+  </header>
+  <main id="main">
+    <h1 class="sr-only">SCHOOL CURRICULUM AND STANDARDS AUTHORITY (SCSA)</h1>
+    <section class="closing-section source-closing" aria-labelledby="closing-title">
+      <!-- 1. Ambient Celestial Orbit Ring with Satellite Dots -->
+      <div class="closing-orbit-ring" aria-hidden="true">
+        <div class="orbit-sat sat-1"></div>
+        <div class="orbit-sat sat-2"></div>
+      </div>
 
-  <!-- 2. Floating 3D Frosted Open Book (Left Side) -->
-  <div class="floating-artifact art-book-left" aria-hidden="true">
-    <div class="artifact-ambient-glow"></div>
-    <svg viewBox="0 0 120 95" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="bookCoverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#A875C4" stop-opacity="0.95" />
-          <stop offset="50%" stop-color="#6E308F" stop-opacity="0.95" />
-          <stop offset="100%" stop-color="#361547" stop-opacity="0.9" />
-        </linearGradient>
-        <linearGradient id="bookPageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
-          <stop offset="50%" stop-color="#F7EFFF" stop-opacity="0.95" />
-          <stop offset="100%" stop-color="#E9D8F7" stop-opacity="0.92" />
-        </linearGradient>
-        <linearGradient id="bookRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FEF3C7" />
-          <stop offset="50%" stop-color="#F59E0B" />
-          <stop offset="100%" stop-color="#D97706" />
-        </linearGradient>
-      </defs>
-      <path d="M 60 76 C 40 76 22 71 10 65 L 12 55 C 24 61 40 66 60 66 C 80 66 96 61 108 55 L 110 65 C 98 71 80 76 60 76 Z" fill="url(#bookCoverGrad)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-      <path d="M 60 65 C 42 65 24 60 14 54 L 14 44 C 24 50 42 55 60 55 C 78 55 96 50 106 44 L 106 54 C 96 60 78 65 60 65 Z" fill="#E2D0F2" stroke="rgba(181,151,197,0.4)" stroke-width="0.8" />
-      <path d="M 60 26 C 42 22 24 26 12 33 C 12 43 13 48 14 52 C 26 45 42 41 60 45 Z" fill="url(#bookPageGrad)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2" />
-      <path d="M 60 26 C 78 22 96 26 108 33 C 108 43 107 48 106 52 C 94 45 78 41 60 45 Z" fill="url(#bookPageGrad)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2" />
-      <path d="M 24 35 Q 38 32 50 34" stroke="#C4A8DA" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
-      <path d="M 23 40 Q 38 37 50 39" stroke="#C4A8DA" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
-      <path d="M 25 45 Q 38 42 48 44" stroke="#C4A8DA" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
-      <path d="M 70 34 Q 82 32 96 35" stroke="#C4A8DA" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
-      <path d="M 70 39 Q 82 37 97 40" stroke="#C4A8DA" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
-      <path d="M 72 44 Q 82 42 95 45" stroke="#C4A8DA" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
-      <path d="M 60 24 L 60 47" stroke="#5A2775" stroke-width="1.8" stroke-linecap="round" opacity="0.5" />
-      <path d="M 60 24 Q 63 38 58 56 Q 55 68 58 82" stroke="url(#bookRibbonGrad)" stroke-width="2.8" stroke-linecap="round" fill="none" />
-      <path d="M 55 81 L 61 81 L 58 87 Z" fill="url(#bookRibbonGrad)" />
-    </svg>
-  </div>
+      <!-- 2. Floating 3D Frosted Open Book (Left Side) -->
+      <div class="floating-artifact art-book-left" aria-hidden="true">
+        <div class="artifact-ambient-glow"></div>
+        <svg viewBox="0 0 120 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bookCoverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#A875C4" stop-opacity="0.95" />
+              <stop offset="50%" stop-color="#6E308F" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#361547" stop-opacity="0.9" />
+            </linearGradient>
+            <linearGradient id="bookPageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+              <stop offset="50%" stop-color="#F7EFFF" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#E9D8F7" stop-opacity="0.92" />
+            </linearGradient>
+            <linearGradient id="bookRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FEF3C7" />
+              <stop offset="50%" stop-color="#F59E0B" />
+              <stop offset="100%" stop-color="#D97706" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M 60 76 C 40 76 22 71 10 65 L 12 55 C 24 61 40 66 60 66 C 80 66 96 61 108 55 L 110 65 C 98 71 80 76 60 76 Z"
+            fill="url(#bookCoverGrad)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
+          <path
+            d="M 60 65 C 42 65 24 60 14 54 L 14 44 C 24 50 42 55 60 55 C 78 55 96 50 106 44 L 106 54 C 96 60 78 65 60 65 Z"
+            fill="#E2D0F2" stroke="rgba(181,151,197,0.4)" stroke-width="0.8" />
+          <path d="M 60 26 C 42 22 24 26 12 33 C 12 43 13 48 14 52 C 26 45 42 41 60 45 Z" fill="url(#bookPageGrad)"
+            stroke="rgba(255,255,255,0.85)" stroke-width="1.2" />
+          <path d="M 60 26 C 78 22 96 26 108 33 C 108 43 107 48 106 52 C 94 45 78 41 60 45 Z" fill="url(#bookPageGrad)"
+            stroke="rgba(255,255,255,0.85)" stroke-width="1.2" />
+          <path d="M 24 35 Q 38 32 50 34" stroke="#C4A8DA" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+          <path d="M 23 40 Q 38 37 50 39" stroke="#C4A8DA" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+          <path d="M 25 45 Q 38 42 48 44" stroke="#C4A8DA" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+          <path d="M 70 34 Q 82 32 96 35" stroke="#C4A8DA" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+          <path d="M 70 39 Q 82 37 97 40" stroke="#C4A8DA" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+          <path d="M 72 44 Q 82 42 95 45" stroke="#C4A8DA" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+          <path d="M 60 24 L 60 47" stroke="#5A2775" stroke-width="1.8" stroke-linecap="round" opacity="0.5" />
+          <path d="M 60 24 Q 63 38 58 56 Q 55 68 58 82" stroke="url(#bookRibbonGrad)" stroke-width="2.8"
+            stroke-linecap="round" fill="none" />
+          <path d="M 55 81 L 61 81 L 58 87 Z" fill="url(#bookRibbonGrad)" />
+        </svg>
+      </div>
 
-  <!-- 3. Floating 3D Frosted Diploma Scroll (Right Side) -->
-  <div class="floating-artifact art-scroll-right" aria-hidden="true">
-    <div class="artifact-ambient-glow"></div>
-    <svg viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="scrollPaperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FFFFFF" />
-          <stop offset="45%" stop-color="#FBF7EE" />
-          <stop offset="100%" stop-color="#EDE0C8" />
-        </linearGradient>
-        <linearGradient id="scrollRollGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#E5D3B3" />
-          <stop offset="100%" stop-color="#B89B6A" />
-        </linearGradient>
-        <linearGradient id="scrollRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#8B5CF6" />
-          <stop offset="50%" stop-color="#7C3AED" />
-          <stop offset="100%" stop-color="#6D28D9" />
-        </linearGradient>
-        <linearGradient id="goldSealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FDE68A" />
-          <stop offset="50%" stop-color="#F59E0B" />
-          <stop offset="100%" stop-color="#B45309" />
-        </linearGradient>
-      </defs>
-      <path d="M 22 24 C 22 18 30 16 42 16 L 82 28 C 92 31 96 36 96 42 L 86 68 C 86 74 78 76 66 76 L 26 64 C 16 61 12 56 12 50 Z" fill="url(#scrollPaperGrad)" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" />
-      <ellipse cx="22" cy="37" rx="8" ry="14" fill="url(#scrollRollGrad)" stroke="#B89B6A" stroke-width="0.8" />
-      <path d="M 36 32 L 68 41" stroke="#8A6B3D" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
-      <path d="M 34 38 L 74 50" stroke="#8A6B3D" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
-      <path d="M 32 44 L 64 54" stroke="#8A6B3D" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
-      <path d="M 48 24 L 56 63 L 64 65 L 56 26 Z" fill="url(#scrollRibbonGrad)" stroke="rgba(255,255,255,0.5)" stroke-width="0.8" />
-      <circle cx="56" cy="45" r="7.5" fill="url(#goldSealGrad)" stroke="#FEF3C7" stroke-width="1" />
-      <circle cx="56" cy="45" r="4.5" fill="none" stroke="#FEF3C7" stroke-width="0.8" opacity="0.8" />
-      <path d="M 54 52 L 48 68 L 52 66 L 56 70 Z" fill="url(#scrollRibbonGrad)" />
-      <path d="M 58 52 L 64 68 L 60 66 L 57 70 Z" fill="url(#scrollRibbonGrad)" />
-    </svg>
-  </div>
+      <!-- 3. Floating 3D Frosted Diploma Scroll (Right Side) -->
+      <div class="floating-artifact art-scroll-right" aria-hidden="true">
+        <div class="artifact-ambient-glow"></div>
+        <svg viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="scrollPaperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="45%" stop-color="#FBF7EE" />
+              <stop offset="100%" stop-color="#EDE0C8" />
+            </linearGradient>
+            <linearGradient id="scrollRollGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#E5D3B3" />
+              <stop offset="100%" stop-color="#B89B6A" />
+            </linearGradient>
+            <linearGradient id="scrollRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8B5CF6" />
+              <stop offset="50%" stop-color="#7C3AED" />
+              <stop offset="100%" stop-color="#6D28D9" />
+            </linearGradient>
+            <linearGradient id="goldSealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE68A" />
+              <stop offset="50%" stop-color="#F59E0B" />
+              <stop offset="100%" stop-color="#B45309" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M 22 24 C 22 18 30 16 42 16 L 82 28 C 92 31 96 36 96 42 L 86 68 C 86 74 78 76 66 76 L 26 64 C 16 61 12 56 12 50 Z"
+            fill="url(#scrollPaperGrad)" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" />
+          <ellipse cx="22" cy="37" rx="8" ry="14" fill="url(#scrollRollGrad)" stroke="#B89B6A" stroke-width="0.8" />
+          <path d="M 36 32 L 68 41" stroke="#8A6B3D" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+          <path d="M 34 38 L 74 50" stroke="#8A6B3D" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+          <path d="M 32 44 L 64 54" stroke="#8A6B3D" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+          <path d="M 48 24 L 56 63 L 64 65 L 56 26 Z" fill="url(#scrollRibbonGrad)" stroke="rgba(255,255,255,0.5)"
+            stroke-width="0.8" />
+          <circle cx="56" cy="45" r="7.5" fill="url(#goldSealGrad)" stroke="#FEF3C7" stroke-width="1" />
+          <circle cx="56" cy="45" r="4.5" fill="none" stroke="#FEF3C7" stroke-width="0.8" opacity="0.8" />
+          <path d="M 54 52 L 48 68 L 52 66 L 56 70 Z" fill="url(#scrollRibbonGrad)" />
+          <path d="M 58 52 L 64 68 L 60 66 L 57 70 Z" fill="url(#scrollRibbonGrad)" />
+        </svg>
+      </div>
 
-  <!-- 4. Floating Glowing Bokeh Bubble Orbs -->
-  <div class="floating-orb orb-1" aria-hidden="true"></div>
-  <div class="floating-orb orb-2" aria-hidden="true"></div>
-  <div class="floating-orb orb-3" aria-hidden="true"></div>
-  <div class="floating-orb orb-4" aria-hidden="true"></div>
 
-  <div class="scsa-closing-card">
-    <!-- Official SCSA Logo with ambient backlight glow -->
-    <div class="scsa-closing-logo-wrap">
-      <div class="scsa-closing-logo-glow" aria-hidden="true"></div>
-      <img
-        src="./assets/scsa-international-logo.png"
-        alt="School Curriculum and Standards Authority - SCSA International"
-        class="scsa-closing-logo-img"
-      />
-    </div>
+      <!-- Floating 3D Stacked Books (Bottom Left) -->
+      <div class="floating-artifact" aria-hidden="true"
+        style="left: 9%; bottom: 14%; animation: floatArtifactA 7s ease-in-out infinite 1.2s;">
+        <div class="artifact-ambient-glow"></div>
+        <svg viewBox="0 0 80 80" width="64" height="64" fill="none">
+          <rect x="14" y="42" width="52" height="14" rx="4" fill="#6b21a8" />
+          <rect x="18" y="45" width="44" height="8" rx="2" fill="#f3e8ff" />
+          <rect x="10" y="26" width="52" height="14" rx="4" fill="#7c3aed" />
+          <rect x="14" y="29" width="44" height="8" rx="2" fill="#ffffff" />
+          <rect x="20" y="12" width="44" height="12" rx="4" fill="#d4af6a" />
+          <rect x="24" y="15" width="36" height="6" rx="2" fill="#fffbeb" />
+        </svg>
+      </div>
 
-    <!-- Title with Metallic Shine -->
-    <h2 id="closing-title" class="waen-shine-title-wrap scsa-closing-heading">
-      <span class="waen-shine-blk">School Curriculum &amp;</span>
-      <span class="waen-shine-pur">Standards Authority</span>
-    </h2>
+      <!-- Floating 3D Open Book (Bottom Right) -->
+      <div class="floating-artifact" aria-hidden="true"
+        style="right: 9%; bottom: 16%; animation: floatArtifactB 8s ease-in-out infinite 0.6s;">
+        <div class="artifact-ambient-glow"></div>
+        <svg viewBox="0 0 80 80" width="66" height="66" fill="none">
+          <path d="M12 28c10-6 20-4 28 2 8-6 18-8 28-2v30c-10-5-20-3-28 2-8-5-18-7-28-2V28z" fill="#ffffff"
+            stroke="#7c3aed" stroke-width="2.5" />
+          <path d="M40 30v30" stroke="#7c3aed" stroke-width="2" />
+          <path d="M18 36h14M18 44h12M48 36h14M50 44h12" stroke="#c084fc" stroke-width="2" stroke-linecap="round" />
+          <circle cx="40" cy="18" r="5" fill="#d4af6a" />
+        </svg>
+      </div>
 
-    <!-- Authority Description / Tagline -->
-    <p class="scsa-closing-tagline">
-      Setting the benchmark for educational excellence, curriculum accreditation, and global senior secondary certification.
-    </p>
+      <div class="scsa-closing-card">
+        <!-- Official SCSA Logo with ambient backlight glow -->
+        <div class="scsa-closing-logo-wrap">
+          <div class="scsa-closing-logo-glow" aria-hidden="true"></div>
+          <img src="./assets/scsa-international-logo.png"
+            alt="School Curriculum and Standards Authority - SCSA International" class="scsa-closing-logo-img" />
+        </div>
 
-    <!-- CTAs -->
-    <div class="closing-cta-group">
-      <a href="https://www.scsa.wa.edu.au" target="_blank" rel="noopener noreferrer" class="floating-cta-btn floating-btn-secondary" aria-label="Learn About SCSA">
-        <span>Learn About SCSA</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-      </a>
-      <a href="/contact-us/" target="_top" class="floating-cta-btn floating-btn-primary" aria-label="Join Us Now">
-        <span>Join Us Now</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-      </a>
-    </div>
-  </div>
-</section></main>
-<script type="module" src="./education-controller.js"></script><script type="module" src="./education-scene.js"></script></body></html>
+        <!-- Title with Metallic Shine -->
+        <h2 id="closing-title" class="waen-shine-title-wrap scsa-closing-heading">
+          <span class="waen-shine-blk">School Curriculum &amp;</span>
+          <span class="waen-shine-pur">Standards Authority</span>
+        </h2>
+
+        <!-- Authority Description / Tagline -->
+        <p class="scsa-closing-tagline">
+          Setting the benchmark for educational excellence, curriculum accreditation, and global senior secondary
+          certification.
+        </p>
+
+        <!-- CTAs -->
+        <style>
+          @keyframes floatArtifactA {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-16px) rotate(3deg); }
+          }
+          @keyframes floatArtifactB {
+            0%, 100% { transform: translateY(0px) rotate(3deg); }
+            50% { transform: translateY(-18px) rotate(-3deg); }
+          }
+          @keyframes scsaBtnFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+          }
+        </style>
+        <div class="closing-cta-group">
+          <a href="https://www.scsa.wa.edu.au" target="_blank" rel="noopener noreferrer"
+            class="floating-cta-btn floating-btn-secondary" aria-label="Learn About SCSA"
+            style="animation: scsaBtnFloat 3.6s ease-in-out infinite;">
+            <span>Learn About SCSA</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+          <a href="/contact-us/" target="_top" class="floating-cta-btn floating-btn-primary" aria-label="Join Us Now"
+            style="animation: scsaBtnFloat 3.6s ease-in-out infinite 0.7s;">
+            <span>Join Us Now</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="education-journey education-fallback-static" id="education-journey"
+      aria-label="SCHOOL CURRICULUM AND STANDARDS AUTHORITY (SCSA)">
+      <div class="education-pin">
+        <div class="education-scene" role="img" aria-label="Illustrative three-dimensional education objects"><svg
+            class="education-fallback" viewBox="0 0 1536 1024" aria-hidden="true" preserveAspectRatio="xMidYMid meet"
+            style="display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;">
+            <image id="education-fallback-image" href="" width="0" height="0" />
+          </svg><canvas id="education-canvas" aria-hidden="true"></canvas></div>
+        <div class="education-shade" aria-hidden="true"></div>
+        <div class="education-copy">
+          <article id="who-we-are" class="education-panel" data-education-panel="0" aria-labelledby="education-title-0">
+            <h2 id="education-title-0" class="waen-shine-title-wrap"><span class="waen-shine-blk">Who</span> <span
+                class="waen-shine-pur">We Are</span></h2>
+            <p class="education-subtitle">THE AUTHORITY BEHIND WESTERN AUSTRALIAN CURRICULUM</p>
+            <p class="education-body">The School Curriculum and Standards Authority (SCSA) is a statutory authority of
+              the Government of Western Australia, responsible for curriculum, assessment, standards and certification
+              of student achievement from Kindergarten to Year 12.</p>
+          </article>
+          <article id="government-authority" class="education-panel" data-education-panel="1"
+            aria-labelledby="education-title-1">
+            <h2 id="education-title-1" class="waen-shine-title-wrap"><span class="waen-shine-blk">Government</span>
+              <span class="waen-shine-pur">Authority</span>
+            </h2>
+            <p class="education-body">Established under Western Australian legislation, SCSA provides a publicly
+              accountable framework for curriculum standards, assessment and certification. It is a government
+              authority, not a private curriculum provider.</p>
+          </article>
+          <article id="curriculum-assessment" class="education-panel" data-education-panel="2"
+            aria-labelledby="education-title-2">
+            <h2 id="education-title-2" class="waen-shine-title-wrap"><span class="waen-shine-blk">Curriculum
+                &amp;</span> <span class="waen-shine-pur">Assessment</span></h2>
+            <p class="education-body">SCSA develops and maintains the Western Australian Curriculum and Assessment
+              Outline, defines Achievement Standards and oversees senior secondary courses, assessment and
+              certification, including the Western Australian Certificate of Education (WACE).</p>
+          </article>
+          <article id="international-presence" class="education-panel" data-education-panel="3"
+            aria-labelledby="education-title-3">
+            <h2 id="education-title-3" class="waen-shine-title-wrap"><span class="waen-shine-blk">International</span>
+              <span class="waen-shine-pur">Presence</span>
+            </h2>
+            <p class="education-body">With more than three decades of international licensing experience, SCSA works
+              with approved schools beyond Australia through curriculum guidance, professional learning and
+              quality-assurance processes.</p>
+          </article>
+          <article id="qualifications-pathways" class="education-panel" data-education-panel="4"
+            aria-labelledby="education-title-4">
+            <h2 id="education-title-4" class="waen-shine-title-wrap"><span class="waen-shine-blk">Qualifications
+                &amp;</span> <span class="waen-shine-pur">Pathways</span></h2>
+            <p class="education-body">WACE supports pathways to universities, further education and training in
+              Australia and internationally. Eligible ATAR course results contribute to a tertiary admission ranking
+              used in university selection.</p>
+          </article>
+          <article id="scsa-waen" class="education-panel" data-education-panel="5" aria-labelledby="education-title-5">
+            <h2 id="education-title-5" class="waen-shine-title-wrap"><span class="waen-shine-blk">SCSA &amp;</span>
+              <span class="waen-shine-pur">WAEN Pakistan</span>
+            </h2>
+            <p class="education-body">SCSA retains responsibility for its curriculum standards, licensing, professional
+              learning within its remit and certification. WAEN Pakistan supports local school engagement, academic
+              coordination and implementation readiness.</p>
+          </article>
+        </div>
+        <div class="education-object-label" aria-hidden="true"><span id="education-object-label"></span></div>
+        <div class="education-tools" style="display: none !important;"><button class="motion-toggle" id="motion-toggle"
+            hidden aria-pressed="false" aria-label="Reduce motion" style="display: none !important;"><span
+              class="pause-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">Reduce motion</span></button>
+        </div>
+        <p class="education-scroll-hint" aria-hidden="true" style="display: none !important;">Scroll to
+          explore<span>↓</span></p>
+        <p class="education-distance" aria-hidden="true" style="display: none !important;"><strong
+            id="education-current">01</strong><span>/ 06</span></p>
+        <nav class="education-nav" aria-label="Content chapters" hidden><button type="button" data-education-jump="0"
+            aria-label="Who We Are" aria-current="step"><span class="education-stop"
+              aria-hidden="true"></span><span><b>01</b>Who We Are</span></button><button type="button"
+            data-education-jump="1" aria-label="Government Authority"><span class="education-stop"
+              aria-hidden="true"></span><span><b>02</b>Government Authority</span></button><button type="button"
+            data-education-jump="2" aria-label="Curriculum &amp; Assessment"><span class="education-stop"
+              aria-hidden="true"></span><span><b>03</b>Curriculum &amp; Assessment</span></button><button type="button"
+            data-education-jump="3" aria-label="International Presence"><span class="education-stop"
+              aria-hidden="true"></span><span><b>04</b>International Presence</span></button><button type="button"
+            data-education-jump="4" aria-label="Qualifications &amp; Pathways"><span class="education-stop"
+              aria-hidden="true"></span><span><b>05</b>Qualifications &amp; Pathways</span></button><button
+            type="button" data-education-jump="5" aria-label="SCSA &amp; WAEN Pakistan"><span class="education-stop"
+              aria-hidden="true"></span><span><b>06</b>SCSA &amp; WAEN Pakistan</span></button></nav>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./education-controller.js"></script>
+  <script type="module" src="./education-scene.js"></script>
+</body>
+
+</html>

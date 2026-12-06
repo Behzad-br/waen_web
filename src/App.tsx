@@ -1,20 +1,18 @@
-import { useEffect, useState } from "react";
+﻿import { Suspense, lazy, useEffect, useState } from "react";
 import {
   Navigate,
   Route,
   Routes,
   useLocation,
 } from "react-router-dom";
-import HomePage from "./components/HomePage";
+import HomePage from "./views/pages/home/HomePage";
 import {
-  ContactPage,
   ContentPage,
-  EoiPage,
   Metadata,
   NotFoundPage,
   SiteFooter,
   TeamPage,
-} from "./components/Pages";
+} from "./views/components/Pages";
 import {
   MagneticField,
   Navigation,
@@ -22,21 +20,22 @@ import {
   ScrollMeter,
   SoundProvider,
   CursorRing,
-} from "./components/Systems";
-import { pageBySlug, pages, redirectMap } from "./data/content";
-import { SmoothScroll } from "./lib/smooth";
-import WaenAboutApp from "./about/App";
-import CurriculumPage from "./curriculum/pages/CurriculumPage";
-import Skiper39 from "./components/Skiper39";
-import OpportunitiesPortfolioPage from "./opportunities/components/OpportunitiesPortfolioPage";
-import ParentsPage from "./opportunities/components/ParentsPage";
-import StudentsPage from "./opportunities/components/StudentsPage";
-import FAQsPage from "./opportunities/components/FAQsPage";
-import ForSchoolsPage from "./components/ForSchoolsPage";
-import EducationPathwaysPage from "./components/pathways/EducationPathwaysPage";
-import ScsaJourneyPage from "./components/scsa/ScsaJourneyPage";
-import AboutHeader from "./components/AboutHeader";
-import WacePage from "./components/WacePage";
+} from "./views/components/Systems";
+import { pageBySlug, pages, redirectMap } from "./models/content";
+import { SmoothScroll } from "./controllers/smooth";
+const WaenAboutApp = lazy(() => import("./views/pages/about/App"));
+const CurriculumPage = lazy(() => import("./views/pages/curriculum/CurriculumScrollPage"));
+const Skiper39 = lazy(() => import("./views/components/Skiper39"));
+const ContactScrollPage = lazy(() => import("./views/pages/contact/ContactScrollPage"));
+const SchoolEoiPage = lazy(() => import("./views/pages/eoi/SchoolEoiPage"));
+const CeoMessagePage = lazy(() => import("./views/pages/ceo/CeoMessagePage"));
+const OpportunitiesScrollPage = lazy(() => import("./views/pages/opportunities/OpportunitiesScrollPage"));
+const ForSchoolsPage = lazy(() => import("./views/pages/for-schools/ForSchoolsPage"));
+const IbccPage = lazy(() => import("./views/pages/ibcc/IbccPage"));
+const ScsaJourneyPage = lazy(() => import("./views/pages/scsa/ScsaJourneyPage"));
+import AboutHeader from "./views/components/AboutHeader";
+const WacePage = lazy(() => import("./views/pages/wace/WacePage"));
+const SiteChat = lazy(() => import("./views/components/chat/SiteChat"));
 
 function RoyalShell() {
   const location = useLocation();
@@ -97,7 +96,7 @@ function RouteMetadata() {
     "contact-us": {
       title: "Contact WAEN · Western Australian Education Network",
       description:
-        "Contact WAEN in Gujranwala, Lahore or Islamabad and ask about curriculum, support or services.",
+        "Contact the WAEN head office in Gujranwala and ask about curriculum, support or services.",
       canonical: "https://waen.com.au/contact-us/",
     },
     "eoi-form": {
@@ -188,7 +187,7 @@ function ConditionalAboutHeader() {
     location.pathname.startsWith("/scsa");
 
   const isTeam =
-    location.pathname.startsWith("/our-team") ||
+    location.pathname.startsWith("/ceo-message") || location.pathname.startsWith("/our-team") ||
     location.pathname.startsWith("/team");
 
   const isWaenExplore =
@@ -208,13 +207,9 @@ function ConditionalFooter() {
   const isExcluded =
     location.pathname.startsWith("/what-is-waen") ||
     location.pathname.startsWith("/about") ||
-    location.pathname.startsWith("/pathways") ||
-    location.pathname.startsWith("/education-pathways") ||
-    location.pathname.startsWith("/for-schools") ||
     location.pathname.startsWith("/wace") ||
     location.pathname.startsWith("/ausmat") ||
-    location.pathname.startsWith("/wam") ||
-    location.pathname.startsWith("/opportunities");
+    location.pathname.startsWith("/wam");
   if (isExcluded) return null;
   return <SiteFooter />;
 }
@@ -233,6 +228,7 @@ function AppRoutes() {
     pageBySlug["certification-and-recognition-in-pakistan"];
 
   return (
+    <Suspense fallback={null}>
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/what-is-waen/" element={<WaenAboutApp />} />
@@ -251,20 +247,20 @@ function AppRoutes() {
       <Route path="/ausmat/" element={<WacePage />} />
       <Route path="/wam" element={<WacePage />} />
       <Route path="/wam/" element={<WacePage />} />
-      <Route path="/opportunities" element={<OpportunitiesPortfolioPage />} />
-      <Route path="/opportunities/" element={<OpportunitiesPortfolioPage />} />
-      <Route path="/opportunities/parents/" element={<OpportunitiesPortfolioPage />} />
-      <Route path="/opportunities/parents" element={<OpportunitiesPortfolioPage />} />
-      <Route path="/opportunities/students/" element={<OpportunitiesPortfolioPage />} />
-      <Route path="/opportunities/students" element={<OpportunitiesPortfolioPage />} />
-      <Route path="/opportunities/faqs/" element={<OpportunitiesPortfolioPage />} />
-      <Route path="/opportunities/faqs" element={<OpportunitiesPortfolioPage />} />
+      <Route path="/opportunities" element={<OpportunitiesScrollPage />} />
+      <Route path="/opportunities/" element={<OpportunitiesScrollPage />} />
+      <Route path="/opportunities/parents/" element={<OpportunitiesScrollPage />} />
+      <Route path="/opportunities/parents" element={<OpportunitiesScrollPage />} />
+      <Route path="/opportunities/students/" element={<OpportunitiesScrollPage />} />
+      <Route path="/opportunities/students" element={<OpportunitiesScrollPage />} />
+      <Route path="/opportunities/faqs/" element={<OpportunitiesScrollPage />} />
+      <Route path="/opportunities/faqs" element={<OpportunitiesScrollPage />} />
       <Route path="/for-schools/" element={<ForSchoolsPage />} />
       <Route path="/for-schools" element={<ForSchoolsPage />} />
-      <Route path="/pathways/" element={<EducationPathwaysPage />} />
-      <Route path="/pathways" element={<EducationPathwaysPage />} />
-      <Route path="/education-pathways/" element={<EducationPathwaysPage />} />
-      <Route path="/education-pathways" element={<EducationPathwaysPage />} />
+      <Route path="/pathways/" element={<IbccPage />} />
+      <Route path="/pathways" element={<IbccPage />} />
+      <Route path="/education-pathways/" element={<IbccPage />} />
+      <Route path="/education-pathways" element={<IbccPage />} />
       <Route path="/crowd" element={<Skiper39 />} />
       <Route path="/crowd/" element={<Skiper39 />} />
       <Route path="/community" element={<Skiper39 />} />
@@ -277,6 +273,7 @@ function AppRoutes() {
         />
       ))}
       <Route path="/our-team/" element={<TeamPage />} />
+      <Route path="/ceo-message/" element={<CeoMessagePage />} />
       <Route path="/our-team" element={<Navigate to="/our-team/" replace />} />
       <Route path="/team/" element={<Navigate to="/our-team/" replace />} />
       <Route path="/team" element={<Navigate to="/our-team/" replace />} />
@@ -293,8 +290,9 @@ function AppRoutes() {
           />
         }
       />
-      <Route path="/contact-us/" element={<ContactPage />} />
-      <Route path="/eoi-form/" element={<EoiPage />} />
+      <Route path="/contact-us/" element={<ContactScrollPage />} />
+      <Route path="/eoi-form/" element={<SchoolEoiPage />} />
+      <Route path="/for-schools/eoi/" element={<SchoolEoiPage />} />
       {Object.entries(redirectMap).map(([from, to]) => (
         <Route
           path={from}
@@ -304,6 +302,7 @@ function AppRoutes() {
       ))}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
+    </Suspense>
   );
 }
 
@@ -322,6 +321,7 @@ export default function App() {
         <RouteMetadata />
         <AppRoutes />
         <ConditionalFooter />
+        <Suspense fallback={null}><SiteChat /></Suspense>
       </SmoothScroll>
     </SoundProvider>
   );

@@ -1,0 +1,105 @@
+/* CEO message page. Headings, pills and buttons come from the Opportunities styles. */
+.ceo-root { background: #fff; overflow-x: clip; }
+.ceo-section { padding: clamp(80px, 13vh, 130px) 0; background: #fff; scroll-margin-top: 30px; }
+.ceo-section--tint { background: radial-gradient(40% 32% at 8% 8%, rgba(125, 82, 184, 0.11), transparent 70%), radial-gradient(40% 32% at 95% 92%, rgba(179, 139, 77, 0.12), transparent 70%), #fbf9fe; }
+.opx-root .ceo-btn { border: 0; cursor: pointer; background: linear-gradient(135deg, #7d52b8, #4c1d95); color: #fff; text-decoration: none; }
+
+/* ───── hero: the portrait steps out of a 3D portal ───── */
+.ceo-hero { position: relative; display: flex; align-items: center; min-height: 100svh; padding: 158px 0 22px; overflow: hidden; isolation: isolate; background: radial-gradient(48% 60% at 76% 62%, rgba(125, 82, 184, 0.2), transparent 70%), radial-gradient(36% 45% at 4% 92%, rgba(179, 139, 77, 0.15), transparent 70%), #fff; }
+.ceo-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(30px, 4vw, 70px); align-items: center; }
+.ceo-intro { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.ceo-intro .opx-pill { margin-bottom: 16px; }
+.opx-root .ceo-intro .opx-title--hero { margin-bottom: 8px; font-size: clamp(3rem, min(7.4vw, 13vh), 6.8rem); line-height: 1.04; }
+.ceo-role { margin: 0 0 clamp(14px, 2.6vh, 24px); font-size: 0.8rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: var(--opx-gold); }
+.ceo-block { max-width: 620px; margin: 0 0 clamp(18px, 3.4vh, 30px); padding: clamp(14px, 2.4vh, 24px) clamp(20px, 2.4vw, 30px); border: 1px solid #e6d8f8; border-left: 6px solid #7c3aed; border-radius: 20px; background: linear-gradient(135deg, #fff 25%, #f6effe); box-shadow: 0 26px 46px -34px rgba(76, 29, 149, 0.55); font-family: var(--opx-head); font-size: clamp(1.02rem, 1.5vw, 1.35rem); font-weight: 800; line-height: 1.55; color: #3b2260; }
+
+.ceo-stage { --d: min(calc((100svh - 190px) / 1.34), 40vw, 560px); width: calc(var(--d) * 1.3); height: calc(var(--d) * 1.34); perspective: 1400px; }
+.ceo-orbit { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.ceo-disc, .ceo-halo { position: absolute; left: 50%; bottom: 0; width: var(--d); height: var(--d); margin-left: calc(var(--d) / -2); border-radius: 50%; }
+.ceo-disc { overflow: hidden; background: radial-gradient(circle at 34% 26%, #b497e0, #6b43a8 46%, #2f1555); box-shadow: 0 50px 70px -34px rgba(46, 27, 77, 0.8), inset 0 0 60px rgba(255, 255, 255, 0.2); transform: translateZ(-70px) scale(1.04); }
+.ceo-disc svg { width: 100%; height: 100%; fill: none; stroke: rgba(255, 255, 255, 0.2); stroke-width: 0.8; animation: ceo-spin 60s linear infinite; }
+@keyframes ceo-spin { to { rotate: 360deg; } }
+.ceo-halo { background: conic-gradient(from 0deg, transparent, #b38b4d 18%, #f1d9aa 24%, transparent 42%, transparent 52%, #7d52b8 70%, transparent 92%); -webkit-mask: radial-gradient(closest-side, transparent 96.5%, #000 97%); mask: radial-gradient(closest-side, transparent 96.5%, #000 97%); transform: translateZ(-100px) scale(1.19); animation: ceo-spin 9s linear infinite; }
+.ceo-person { position: absolute; left: 50%; bottom: 0; width: calc(var(--d) * 0.94); height: calc(var(--d) * 1.34); margin-left: calc(var(--d) * -0.47); overflow: hidden; border-radius: 0 0 50% 50% / 0 0 35% 35%; }
+.ceo-person img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.ceo-ring3d { position: absolute; left: 50%; top: 74%; width: calc(var(--d) * 1.26); height: calc(var(--d) * 1.26); margin: calc(var(--d) * -0.63) 0 0 calc(var(--d) * -0.63); border: 3px solid rgba(179, 139, 77, 0.9); border-radius: 50%; box-shadow: 0 0 22px rgba(241, 217, 170, 0.8), inset 0 0 22px rgba(241, 217, 170, 0.6); transform: rotateX(77deg); animation: ceo-ring 7s linear infinite; pointer-events: none; }
+@keyframes ceo-ring { from { transform: rotateX(77deg) rotateZ(0deg); } to { transform: rotateX(77deg) rotateZ(360deg); } }
+.ceo-ring3d i { position: absolute; left: 50%; top: -13px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: #f1d9aa; box-shadow: 0 0 0 9px rgba(241, 217, 170, 0.35); }
+.ceo-ring3d i + i { top: auto; bottom: -13px; background: #9b78cc; box-shadow: 0 0 0 9px rgba(155, 120, 204, 0.3); }
+.ceo-spark { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #f1d9aa, #b38b4d); box-shadow: 0 0 16px #f1d9aa; animation: ceo-twinkle 2.4s ease-in-out infinite alternate; }
+@keyframes ceo-twinkle { from { opacity: 0.2; scale: 0.5; translate: 0 10px; } to { opacity: 1; scale: 1.15; translate: 0 -10px; } }
+.ceo-spark--1 { left: 14%; top: 14%; }
+.ceo-spark--2 { right: 18%; top: 5%; animation-delay: -0.7s; }
+.ceo-spark--3 { left: 4%; top: 52%; animation-delay: -1.4s; }
+.ceo-spark--4 { right: 3%; top: 41%; animation-delay: -1.9s; }
+.ceo-spark--5 { left: 22%; top: 3%; width: 8px; height: 8px; animation-delay: -1.1s; }
+.ceo-spark--6 { right: 6%; top: 82%; width: 8px; height: 8px; animation-delay: -0.3s; }
+
+/* ───── the letter: swinging cards beside rolling cubes ───── */
+.ceo-letter { width: min(1040px, 100%); margin: 52px auto 0; }
+.ceo-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: clamp(18px, 4vw, 52px); align-items: center; margin-bottom: 30px; }
+.ceo-row[data-side="right"] { grid-template-columns: minmax(0, 1fr) 150px; }
+.ceo-row[data-side="right"] .ceo-cube-box { order: 2; }
+.ceo-cube-box { display: flex; flex-direction: column; align-items: center; gap: 30px; perspective: 700px; }
+.ceo-roll { width: 96px; height: 96px; transform-style: preserve-3d; }
+.ceo-cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: ceo-cube 11s linear infinite; }
+@keyframes ceo-cube { from { transform: rotateX(-22deg) rotateY(0deg); } to { transform: rotateX(-22deg) rotateY(360deg); } }
+.ceo-cube span { position: absolute; inset: 0; display: grid; place-items: center; border: 2px solid rgba(241, 217, 170, 0.85); border-radius: 16px; background: linear-gradient(145deg, #8b5cc9, #3f2069); font-family: var(--opx-head); font-size: 2.2rem; font-weight: 900; color: #fff; transform: translateZ(48px); }
+.ceo-cube span:nth-child(even) { background: linear-gradient(145deg, #fff, #eee4fc); }
+.ceo-cube span:nth-child(2) { transform: rotateY(90deg) translateZ(48px); }
+.ceo-cube span:nth-child(3) { transform: rotateY(180deg) translateZ(48px); }
+.ceo-cube span:nth-child(4) { transform: rotateY(-90deg) translateZ(48px); }
+.ceo-cube span:nth-child(5) { background: #a784d8; transform: rotateX(90deg) translateZ(48px); }
+.ceo-cube span:nth-child(6) { background: #35195c; transform: rotateX(-90deg) translateZ(48px); }
+.ceo-cube img { width: 70px; height: 70px; object-fit: contain; }
+.ceo-cube-box > i { width: 90px; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, rgba(76, 29, 149, 0.35), transparent); }
+.ceo-card { min-width: 0; padding: clamp(24px, 3.6vw, 40px); border: 1px solid #e6d8f8; border-left: 6px solid #7c3aed; border-radius: 28px; background: linear-gradient(135deg, #fff 40%, #f6effe); box-shadow: 0 10px 0 -3px #e7dbf8, 0 40px 54px -38px rgba(46, 27, 77, 0.8); }
+.opx-root .ceo-card h3 { margin: 0 0 12px; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: var(--opx-gold); }
+.ceo-card p { margin: 0; font-family: var(--opx-head); font-size: clamp(1.05rem, 1.7vw, 1.35rem); font-weight: 700; line-height: 1.65; color: #2e1b4d; }
+.ceo-letter footer { margin-top: 10px; padding: 24px 10px 0; border-top: 2px dashed #e4d8f6; text-align: center; }
+.ceo-sign { display: block; font-family: "Segoe Script", "Brush Script MT", cursive; font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--opx-violet); }
+.ceo-letter small { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--opx-gold); }
+
+/* ───── vision, mission, values ───── */
+.ceo-vision { width: min(1040px, 100%); margin: 44px auto 22px; padding: clamp(26px, 4vw, 46px); border-radius: 34px; background: linear-gradient(145deg, #7a55ad, #35195c); box-shadow: 0 44px 60px -40px rgba(46, 27, 77, 0.85); text-align: center; font-family: var(--opx-head); font-size: clamp(1.15rem, 2.1vw, 1.7rem); font-weight: 800; line-height: 1.55; color: #fff; }
+.ceo-vision small { display: block; margin-bottom: 12px; font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; color: #f1d9aa; }
+.ceo-mission { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; width: min(1040px, 100%); margin: 0 auto; padding: 0; list-style: none; }
+.ceo-mission li { flex: 1 1 280px; max-width: 335px; padding: 26px 24px; border: 1px solid var(--opx-line); border-radius: 28px; background: linear-gradient(160deg, #fff 45%, #f4eefd); box-shadow: 0 34px 46px -36px rgba(46, 27, 77, 0.85); }
+.ceo-mission b { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 18px; border-radius: 18px; background: linear-gradient(135deg, #7d52b8, #4c1d95); box-shadow: 0 7px 0 -2px #d6c2f2; font-family: var(--opx-head); font-size: 1.35rem; font-weight: 900; color: #fff; }
+.ceo-mission p { margin: 0; font-weight: 700; line-height: 1.65; color: #2e1b4d; }
+.ceo-values { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 40px 0 0; padding: 0; list-style: none; }
+.ceo-values li { padding: 13px 22px; border: 2px solid #ddccf4; border-radius: 999px; background: #fff; box-shadow: 0 8px 0 -2px #eadffb; font-size: 0.9rem; font-weight: 900; color: var(--opx-violet); }
+
+/* ───── FTI experience ───── */
+.ceo-fti { width: 170px; height: auto; margin: 6px 0 18px; }
+.ceo-lead { max-width: 720px; margin: 0 auto; line-height: 1.75; color: var(--opx-ink-soft); }
+.ceo-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: min(820px, 100%); margin: 34px auto; padding: 0; list-style: none; text-align: center; }
+.ceo-stats li { padding: 20px 14px; border: 1px solid var(--opx-line); border-radius: 22px; background: #fff; box-shadow: 0 24px 38px -30px rgba(46, 27, 77, 0.7); font-size: 0.84rem; font-weight: 700; color: var(--opx-ink-soft); }
+.ceo-stats strong { display: block; font-family: var(--opx-head); font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 900; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; color: var(--opx-violet); }
+.ceo-history { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ceo-history li { padding: 18px 20px; border: 1px solid var(--opx-line); border-top: 5px solid #7c3aed; border-radius: 18px; background: #fff; box-shadow: 0 24px 38px -32px rgba(46, 27, 77, 0.8); font-size: 0.92rem; font-weight: 700; line-height: 1.45; color: #2e1b4d; }
+.ceo-history li:nth-child(even) { border-top-color: #b38b4d; }
+.ceo-history b { display: block; margin-bottom: 4px; font-family: var(--opx-head); font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; color: var(--opx-violet); }
+
+/* ───── closing ───── */
+.ceo-cta { padding: clamp(34px, 6vw, 70px) 22px; border: 1px solid var(--opx-line); border-radius: 40px; background: radial-gradient(50% 60% at 10% 100%, rgba(125, 82, 184, 0.14), transparent 70%), radial-gradient(45% 55% at 95% 0%, rgba(179, 139, 77, 0.14), transparent 70%), #fff; box-shadow: 0 44px 70px -48px rgba(46, 27, 77, 0.7); }
+.ceo-cta > img { width: 110px; height: auto; margin-bottom: 22px; }
+
+@media (max-width: 900px) {
+  .ceo-hero { padding: 186px 0 50px; }
+  .ceo-hero-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 44px; }
+  .ceo-stage { --d: min(70vw, 340px); order: -1; }
+  .ceo-intro { align-items: center; text-align: center; }
+  .ceo-block { text-align: left; }
+}
+@media (max-width: 700px) {
+  .ceo-row, .ceo-row[data-side="right"] { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-bottom: 40px; }
+  .ceo-row[data-side="right"] .ceo-cube-box { order: 0; }
+  .ceo-cube-box { gap: 18px; }
+}
+@media (max-width: 560px) {
+  .ceo-stats { grid-template-columns: minmax(0, 1fr); }
+  .ceo-history { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ceo-history li { padding: 14px 12px; font-size: 0.82rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ceo-root * { animation: none !important; } }

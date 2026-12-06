@@ -1,9 +1,0 @@
-/* Custom animations & subtle effects for WAEN About Page */
-@keyframes pulseSubtle {
-  0%, 100% { opacity: 0.35; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(1.04); }
-}
-
-.animate-pulse-subtle {
-  animation: pulseSubtle 6s ease-in-out infinite;
-}

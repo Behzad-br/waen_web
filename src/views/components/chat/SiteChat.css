@@ -1,0 +1,54 @@
+/* Floating chat and WhatsApp buttons, shown on every page. */
+.wchat { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 1100; font-family: "Inter", system-ui, sans-serif; }
+.wchat-buttons { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.wchat .wchat-fab { position: relative; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; cursor: pointer; transition: transform 0.25s; }
+.wchat .wchat-fab:hover { transform: translateY(-3px) scale(1.06); }
+.wchat .wchat-fab--chat { width: 50px; height: 50px; background: linear-gradient(135deg, #8b5cc9, #4c1d95); box-shadow: 0 14px 26px -10px rgba(76, 29, 149, 0.8); }
+.wchat-fab--chat svg { width: 25px; height: 25px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wchat .wchat-fab--wa { width: 60px; height: 60px; background: #25d366; box-shadow: 0 14px 26px -10px rgba(18, 140, 70, 0.85); }
+.wchat-fab--wa svg { width: 35px; height: 35px; }
+.wchat-fab--wa::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #25d366; z-index: -1; animation: wchat-pulse 2s ease-out infinite; }
+@keyframes wchat-pulse { from { transform: scale(1); opacity: 0.5; } to { transform: scale(1.55); opacity: 0; } }
+
+.wchat-panel { position: absolute; right: 74px; bottom: 0; display: flex; flex-direction: column; width: min(370px, calc(100vw - 106px)); height: min(540px, calc(100dvh - 150px)); overflow: hidden; border: 1px solid #e6d8f8; border-radius: 26px; background: #fff; box-shadow: 0 40px 70px -28px rgba(46, 27, 77, 0.6); transform-origin: 100% 100%; animation: wchat-in 0.35s cubic-bezier(0.2, 1.3, 0.4, 1); }
+@keyframes wchat-in { from { opacity: 0; transform: translateY(20px) scale(0.85); } }
+.wchat-panel header { display: flex; align-items: center; gap: 12px; flex: none; padding: 14px 16px; background: linear-gradient(135deg, #7d52b8, #3f2069); color: #fff; }
+.wchat-face { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: #fff; }
+.wchat-face img { width: 36px; height: 36px; object-fit: contain; }
+.wchat-panel header div { flex: 1; min-width: 0; }
+.wchat-panel header strong { display: block; font-size: 1rem; font-weight: 900; color: #fff; }
+.wchat-panel header small { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #eadcff; }
+.wchat-panel header small i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+.wchat .wchat-panel header button { width: 32px; height: 32px; flex: none; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #fff; cursor: pointer; }
+
+.wchat-list { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; padding: 16px; overflow-y: auto; overscroll-behavior: contain; background: #fbf9fe; }
+.wchat-msg { max-width: 88%; align-self: flex-start; animation: wchat-up 0.3s ease; }
+@keyframes wchat-up { from { opacity: 0; transform: translateY(10px); } }
+.wchat .wchat-msg p { margin: 0; padding: 11px 14px; border: 1px solid #e9ddf9; border-radius: 18px 18px 18px 5px; background: #fff; color: #2e1b4d; font-size: 0.86rem; font-weight: 500; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.wchat-msg--me { align-self: flex-end; }
+.wchat .wchat-msg--me p { border: 0; border-radius: 18px 18px 5px 18px; background: linear-gradient(135deg, #7d52b8, #4c1d95); color: #fff; }
+.wchat-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.wchat .wchat-links a { padding: 7px 12px; border: 1px solid #d9c6f4; border-radius: 999px; background: #f4edfd; color: #4c1d95; font-size: 0.76rem; font-weight: 800; text-decoration: none; }
+.wchat-typing { display: flex; gap: 5px; align-self: flex-start; padding: 14px 16px; border: 1px solid #e9ddf9; border-radius: 18px; background: #fff; }
+.wchat-typing i { width: 7px; height: 7px; border-radius: 50%; background: #7d52b8; animation: wchat-dot 0.6s ease-in-out infinite alternate; }
+.wchat-typing i:nth-child(2) { animation-delay: 0.2s; }
+.wchat-typing i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes wchat-dot { to { transform: translateY(-5px); opacity: 0.35; } }
+
+.wchat-chips { display: flex; gap: 7px; flex: none; padding: 9px 12px; overflow-x: auto; border-top: 1px solid #eee6fa; scrollbar-width: thin; }
+.wchat .wchat-chips button { flex: none; padding: 7px 12px; border: 1px solid #ddccf4; border-radius: 999px; background: #fff; color: #5b3490; font-size: 0.75rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.wchat-panel form { display: flex; gap: 8px; flex: none; padding: 10px 12px 12px; }
+.wchat .wchat-panel input { flex: 1; min-width: 0; height: 44px; padding: 0 16px; border: 1px solid #ddccf4; border-radius: 999px; background: #fff; color: #2e1b4d; font-size: 16px; }
+.wchat .wchat-panel input:focus { outline: 2px solid #7d52b8; outline-offset: 1px; }
+.wchat .wchat-panel form button { width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 50%; background: linear-gradient(135deg, #7d52b8, #4c1d95); color: #fff; font-size: 1rem; cursor: pointer; }
+
+@media (max-width: 700px) {
+  .wchat { right: 12px; bottom: 12px; }
+  .wchat .wchat-fab--chat { width: 44px; height: 44px; }
+  .wchat .wchat-fab--wa { width: 50px; height: 50px; }
+  .wchat-fab--wa svg { width: 30px; height: 30px; }
+  .wchat--open .wchat-buttons { display: none; }
+  .wchat-panel { position: fixed; left: 10px; right: 10px; bottom: 10px; width: auto; height: min(600px, calc(100dvh - 100px)); }
+}
+@media print { .wchat { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wchat, .wchat * { animation: none !important; } .wchat-fab--wa::before { display: none; } }

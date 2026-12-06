@@ -8,5 +8,13 @@ export default defineConfig({
     target: "es2022",
     cssCodeSplit: true,
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (id.includes("node_modules/three") || id.includes("@react-three")) return "three";
+          if (id.includes("node_modules/gsap")) return "gsap";
+        },
+      },
+    },
   },
 });

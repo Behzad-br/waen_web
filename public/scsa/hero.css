@@ -1,0 +1,76 @@
+/* Opening section in the WAEN theme. The SCSA logo itself is not restyled. */
+.source-closing.closing-section {
+  background:
+    radial-gradient(42% 46% at 6% 8%, rgba(125, 82, 184, 0.16), transparent 70%),
+    radial-gradient(40% 44% at 95% 92%, rgba(179, 139, 77, 0.16), transparent 70%),
+    #ffffff !important;
+  perspective: 1200px;
+}
+
+/* soft rotating light behind everything */
+.source-closing.closing-section::before {
+  content: "" !important;
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(1100px, 110vw);
+  aspect-ratio: 1;
+  margin: calc(min(1100px, 110vw) / -2) 0 0 calc(min(1100px, 110vw) / -2);
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(125, 82, 184, 0.075) 0 7deg, transparent 7deg 20deg);
+  -webkit-mask: radial-gradient(closest-side, #000 15%, transparent 78%);
+  mask: radial-gradient(closest-side, #000 15%, transparent 78%);
+  animation: scsaRays 60s linear infinite;
+  pointer-events: none;
+}
+@keyframes scsaRays { to { transform: rotate(360deg); } }
+
+/* animated lines that lead the eye to the logo */
+.scsa-closing-logo-wrap { position: relative; }
+.scsa-line { position: absolute; top: 50%; width: clamp(50px, 13vw, 210px); height: 3px; margin-top: -1.5px; background: repeating-linear-gradient(90deg, #a589cf 0 8px, transparent 8px 15px); animation: scsaMarch 0.8s linear infinite; pointer-events: none; }
+.scsa-line--left { right: calc(50% + 215px); -webkit-mask: linear-gradient(90deg, transparent, #000); mask: linear-gradient(90deg, transparent, #000); }
+.scsa-line--right { left: calc(50% + 215px); animation-direction: reverse; -webkit-mask: linear-gradient(270deg, transparent, #000); mask: linear-gradient(270deg, transparent, #000); }
+.scsa-line::after { content: ""; position: absolute; top: -5px; width: 13px; height: 13px; border-radius: 50%; background: #b38b4d; box-shadow: 0 0 0 6px rgba(179, 139, 77, 0.2); animation: scsaBeat 1.2s ease-in-out infinite alternate; }
+.scsa-line--left::after { right: 0; }
+.scsa-line--right::after { left: 0; }
+@keyframes scsaMarch { to { background-position: 15px 0; } }
+@keyframes scsaBeat { from { transform: scale(0.65); } to { transform: scale(1.15); } }
+
+/* theme heading: heavy Inter, dark line then violet line */
+.source-closing .scsa-closing-heading { display: flex !important; flex-direction: column; align-items: center; gap: 2px; max-width: 1100px; margin: 8px auto 20px !important; font-family: "Inter", system-ui, sans-serif !important; font-size: clamp(30px, min(4.9vw, 8.4vh), 68px) !important; line-height: 1.12 !important; perspective: 800px; }
+.source-closing .scsa-closing-heading .waen-shine-blk,
+.source-closing .scsa-closing-heading .waen-shine-pur { margin: 0 !important; padding-bottom: 0.1em; transform-origin: 50% 100%; filter: drop-shadow(0 4px 4px rgba(91, 52, 144, 0.22)) !important; animation: waenShine 4.5s linear infinite, scsaRise 1s cubic-bezier(0.2, 1.5, 0.4, 1) both !important; }
+.source-closing .scsa-closing-heading .waen-shine-pur { background-image: linear-gradient(110deg, #5b3490 0%, #5b3490 44%, #7d52b8 48.5%, #b79be0 50%, #7d52b8 51.5%, #5b3490 56%, #5b3490 100%) !important; animation-delay: 0s, 0.18s !important; }
+@keyframes scsaRise { from { opacity: 0; transform: translateY(60px) rotateX(-75deg); } to { opacity: 1; transform: none; } }
+
+.source-closing .scsa-closing-tagline { max-width: 760px !important; margin: 0 auto !important; padding: 20px 30px !important; border: 1px solid #e6d8f8 !important; border-left: 6px solid #7c3aed !important; border-radius: 20px !important; background: linear-gradient(135deg, #ffffff 25%, #f6effe) !important; box-shadow: 0 26px 46px -34px rgba(76, 29, 149, 0.55); color: #3b2260 !important; font-weight: 700 !important; line-height: 1.7 !important; text-align: left !important; animation: scsaUp 0.9s 0.45s ease both; }
+@keyframes scsaUp { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+
+.source-closing .closing-cta-group { margin-top: 34px !important; animation: scsaUp 0.9s 0.65s ease both; }
+.source-closing .floating-cta-btn { position: relative; overflow: hidden; }
+.source-closing .floating-cta-btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent); transform: skewX(-20deg); animation: scsaSweep 3.2s ease-in-out infinite; pointer-events: none; }
+.source-closing .floating-btn-secondary::after { background: linear-gradient(100deg, transparent, rgba(125, 82, 184, 0.2), transparent); animation-delay: -1.6s; }
+@keyframes scsaSweep { 0%, 35% { left: -60%; } 75%, 100% { left: 130%; } }
+.source-closing .floating-btn-primary, .source-closing .floating-btn-primary:hover { background: linear-gradient(135deg, #7d52b8, #4c1d95) !important; border-color: rgba(241, 217, 170, 0.75) !important; box-shadow: 0 18px 34px -14px rgba(76, 29, 149, 0.75) !important; }
+.source-closing .floating-btn-secondary { color: #5b3490 !important; border-color: #ddccf4 !important; background: #ffffff !important; }
+
+/* books and scroll drift with the pointer */
+.source-closing .floating-artifact { transition: translate 0.35s ease-out; }
+
+.scsa-mote { position: absolute; bottom: -20px; border-radius: 50%; background: linear-gradient(135deg, #9b78cc, #5b3490); pointer-events: none; animation: scsaMote linear infinite; }
+.scsa-mote:nth-of-type(3n) { background: linear-gradient(135deg, #f1d9aa, #b38b4d); }
+@keyframes scsaMote { 0% { transform: translateY(0) scale(0.5); opacity: 0; } 15% { opacity: 0.65; } 85% { opacity: 0.45; } 100% { transform: translateY(-85vh) scale(1.1); opacity: 0; } }
+
+@media (max-width: 900px) {
+  .scsa-line { display: none; }
+  .source-closing .scsa-closing-tagline { padding: 16px 18px !important; font-size: 15px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .source-closing, .source-closing *, .source-closing::before, .source-closing *::after { animation: none !important; }
+  .scsa-mote { display: none; }
+}
+
+/* fit the whole opening on shorter screens */
+.source-closing.closing-section { padding: clamp(34px, 8vh, 90px) 6vw clamp(30px, 6vh, 72px) !important; }
+@media (max-height: 640px) and (min-width: 900px) { .source-closing .scsa-closing-tagline { padding: 12px 22px !important; } .source-closing .closing-cta-group { margin-top: 18px !important; } .source-closing .scsa-closing-heading { margin-bottom: 8px !important; } }
+@media (max-width: 650px) { .source-closing .floating-artifact:not(.art-book-left):not(.art-scroll-right) { display: none !important; } }
