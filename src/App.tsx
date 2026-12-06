@@ -307,7 +307,42 @@ function AppRoutes() {
   );
 }
 
+// Warm up the other pages in the background once the first page has loaded,
+// so opening them later (especially the 3D For Schools page) feels instant.
+function usePreloadPages() {
+  useEffect(() => {
+    const loaders = [
+      () => import("./views/pages/for-schools/ForSchoolsPage"),
+      () => import("./views/pages/curriculum/CurriculumScrollPage"),
+      () => import("./views/pages/opportunities/OpportunitiesScrollPage"),
+      () => import("./views/pages/about/App"),
+      () => import("./views/pages/scsa/ScsaJourneyPage"),
+      () => import("./views/pages/wace/WacePage"),
+      () => import("./views/pages/ibcc/IbccPage"),
+      () => import("./views/pages/contact/ContactScrollPage"),
+      () => import("./views/pages/eoi/SchoolEoiPage"),
+      () => import("./views/pages/ceo/CeoMessagePage"),
+    ];
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
+    let cancelled = false;
+    const idle = (cb: () => void) =>
+      "requestIdleCallback" in window
+        ? (window as Window & { requestIdleCallback: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback(cb, { timeout: 4000 })
+        : setTimeout(cb, 1500);
+    const run = (i: number) => {
+      if (cancelled || i >= loaders.length) return;
+      loaders[i]().catch(() => {}).finally(() => idle(() => run(i + 1)));
+    };
+    const start = window.setTimeout(() => idle(() => run(0)), 2500);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(start);
+    };
+  }, []);
+}
 export default function App() {
+  usePreloadPages();
   return (
     <SoundProvider>
       <SmoothScroll>
