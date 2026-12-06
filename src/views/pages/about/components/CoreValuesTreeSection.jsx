@@ -19,7 +19,7 @@ import {
   BarChart3,
 } from "lucide-react";
 import waenEmblem from "../assets/waen-emblem.png";
-import majesticTreeImg from "../assets/waen-tree-transparent.png";
+import majesticTreeImg from "../assets/waen-tree-transparent.webp";
 
 // 7 Core Values mapped to the Tree Diagram in WAEN Color Palette
 // Prominent symmetrical layout: 1 Top Center, 3 Left Column, 3 Right Column

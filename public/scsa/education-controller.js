@@ -35,7 +35,7 @@ function render() {
     counter.textContent = String(lastChapter + 1).padStart(2, '0');
     objectLabel.textContent = SCENES[lastChapter].tag;
     if (fallback && fallbackImage) {
-      fallbackImage.setAttribute('href', lastChapter ? './assets/ai-education-atlas.png' : './assets/ai-education-hero.png');
+      fallbackImage.setAttribute('href', lastChapter ? './assets/ai-education-atlas.webp' : './assets/ai-education-hero.webp');
       const column = lastChapter % 3, row = Math.floor(lastChapter / 3);
       fallback.setAttribute('viewBox', lastChapter ? `${column * 512} ${row * 512} 512 512` : '0 0 1536 1024');
     }

@@ -31,17 +31,17 @@ function ArrowIcon() {
 const pageFilms: Record<string, string> = {
   "what-is-waen": "/assets/hero-classroom.webp",
   "what-is-scsa": "/assets/scsa-section.jpg",
-  kindergarten: "/assets/au-kids-kindergarten.png",
-  "k-10": "/assets/au-kids-classroom.png",
-  wace: "/assets/slide-wace-students.png",
-  wam: "/assets/career-workshop.png",
-  "future-study": "/assets/career-campus.png",
+  kindergarten: "/assets/au-kids-kindergarten.webp",
+  "k-10": "/assets/au-kids-classroom.webp",
+  wace: "/assets/slide-wace-students.webp",
+  wam: "/assets/career-workshop.webp",
+  "future-study": "/assets/career-campus.webp",
   "curriculum-support": "/assets/service-curriculum.webp",
   "language-learning": "/assets/service-language.webp",
   "educational-partnerships": "/assets/service-partnerships.webp",
   "cultural-exchange": "/assets/service-culture.webp",
   support: "/assets/network-schools.png",
-  "our-team": "/assets/atmosphere-hall.png",
+  "our-team": "/assets/atmosphere-hall.webp",
 };
 
 const pathStars = [
@@ -73,7 +73,7 @@ function PageHero({ page }: { page: PageRecord }) {
   const film =
     pageFilms[page.slug] ??
     page.sections.find((section) => section.image)?.image ??
-    "/assets/atmosphere-study.png";
+    "/assets/atmosphere-study.webp";
 
   return (
     <header className="royal-page-hero page-hero">
@@ -611,7 +611,7 @@ export function ContactPage() {
     <main id="main-content" className="royal-page">
       <header className="contact-hero">
         <div className="royal-page-film" aria-hidden="true">
-          <img src="/assets/atmosphere-study.png" alt="" />
+          <img src="/assets/atmosphere-study.webp" alt="" />
         </div>
         <div className="contact-hero-copy">
           <p className="royal-kicker">Contact WAEN</p>
@@ -749,7 +749,7 @@ export function EoiPage() {
     <main id="main-content" className="royal-page">
       <header className="eoi-hero">
         <div className="royal-page-film" aria-hidden="true">
-          <img src="/assets/career-campus.png" alt="" />
+          <img src="/assets/career-campus.webp" alt="" />
         </div>
         <div>
           <p className="royal-kicker">School expression of interest</p>

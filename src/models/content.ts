@@ -173,7 +173,7 @@ export const curriculumStages: CurriculumStage[] = [
     href: "/kindergarten/",
     colour: "#c4a6dc",
     object: "blocks",
-    image: "/assets/au-kids-kindergarten.png",
+    image: "/assets/au-kids-kindergarten.webp",
   },
   {
     id: "foundation",
@@ -185,7 +185,7 @@ export const curriculumStages: CurriculumStage[] = [
     href: "/k-10/",
     colour: "#9b72c0",
     object: "pencil",
-    image: "/assets/au-kids-classroom.png",
+    image: "/assets/au-kids-classroom.webp",
   },
   {
     id: "senior",
@@ -197,7 +197,7 @@ export const curriculumStages: CurriculumStage[] = [
     href: "/wace/",
     colour: "#7b4fa8",
     object: "diagram",
-    image: "/assets/slide-wace-students.png",
+    image: "/assets/slide-wace-students.webp",
   },
   {
     id: "wam",
@@ -209,7 +209,7 @@ export const curriculumStages: CurriculumStage[] = [
     href: "/wam/",
     colour: "#653e8a",
     object: "diploma",
-    image: "/assets/career-workshop.png",
+    image: "/assets/career-workshop.webp",
   },
   {
     id: "future",
@@ -221,7 +221,7 @@ export const curriculumStages: CurriculumStage[] = [
     href: "/future-study/",
     colour: "#4a2868",
     object: "orbit",
-    image: "/assets/career-campus.png",
+    image: "/assets/career-campus.webp",
   },
 ];
 
@@ -897,11 +897,11 @@ export const preloadAssets = [
   "/assets/waen-logo.png",
   "/assets/waen-logo-full.png",
   "/assets/hero-student.webp",
-  "/assets/au-kids-classroom.png",
-  "/assets/au-kids-courtyard.png",
-  "/assets/au-kids-kindergarten.png",
-  "/assets/atmosphere-hall.png",
-  "/assets/atmosphere-study.png",
+  "/assets/au-kids-classroom.webp",
+  "/assets/au-kids-courtyard.webp",
+  "/assets/au-kids-kindergarten.webp",
+  "/assets/atmosphere-hall.webp",
+  "/assets/atmosphere-study.webp",
   "/assets/hero-classroom.webp",
   "/assets/service-curriculum.webp",
   "/assets/service-language.webp",

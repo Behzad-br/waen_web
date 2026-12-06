@@ -141,7 +141,7 @@ export default function ParentsPage() {
                 <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-purple-500/20 via-pink-400/10 to-indigo-500/20 blur-2xl" />
                 <div className="relative overflow-hidden rounded-3xl border border-white/80 bg-white shadow-2xl">
                   <img
-                    src="/assets/atmosphere-study.png"
+                    src="/assets/atmosphere-study.webp"
                     alt="International education study environment"
                     className="h-[360px] sm:h-[420px] w-full object-cover"
                   />

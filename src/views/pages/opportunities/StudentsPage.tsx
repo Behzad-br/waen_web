@@ -131,7 +131,7 @@ export default function StudentsPage() {
               <div className="relative mx-auto max-w-[420px] rounded-3xl border border-white/80 bg-gradient-to-br from-white/90 via-purple-50/50 to-white/70 p-6 shadow-2xl backdrop-blur-xl">
                 <div className="relative h-64 sm:h-72 w-full overflow-hidden rounded-2xl shadow-inner">
                   <img
-                    src="/assets/career-graduates.png"
+                    src="/assets/career-graduates.webp"
                     alt="Students on graduation pathway"
                     className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                   />
@@ -359,7 +359,7 @@ export default function StudentsPage() {
             <div className="reveal-item lg:col-span-5">
               <div className="relative mx-auto max-w-[420px] rounded-3xl border border-white/80 bg-white/80 p-6 shadow-xl backdrop-blur-md">
                 <img
-                  src="/assets/career-campus.png"
+                  src="/assets/career-campus.webp"
                   alt="Pakistani Higher Education Campus"
                   className="h-64 sm:h-72 w-full rounded-2xl object-cover shadow-inner"
                 />
@@ -387,7 +387,7 @@ export default function StudentsPage() {
             <div className="reveal-item lg:col-span-5 order-2 lg:order-1">
               <div className="relative mx-auto max-w-[420px] rounded-3xl border border-white/80 bg-white/80 p-6 shadow-xl backdrop-blur-md">
                 <img
-                  src="/assets/atmosphere-study.png"
+                  src="/assets/atmosphere-study.webp"
                   alt="International Study Destination"
                   className="h-64 sm:h-72 w-full rounded-2xl object-cover shadow-inner"
                 />

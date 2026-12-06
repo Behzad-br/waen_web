@@ -13,7 +13,7 @@ interface CrowdCanvasProps {
 }
 
 const CrowdCanvas = ({
-  src = "/images/peeps/student-peeps-waen.png",
+  src = "/images/peeps/student-peeps-waen.webp",
   rows = 10,
   cols = 4,
   scale = 1.15,
@@ -345,7 +345,7 @@ const Skiper39 = () => {
         }}
       >
         <CrowdCanvas
-          src="/images/peeps/student-peeps-waen.png"
+          src="/images/peeps/student-peeps-waen.webp"
           rows={10}
           cols={4}
           scale={1.2}

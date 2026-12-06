@@ -437,7 +437,7 @@ const aboutPoints = [
   {
     title: "Global Network",
     text: "Pakistan offices in Gujranwala, Lahore and Islamabad, connected to Western Australian curriculum work.",
-    image: "/assets/atmosphere-hall.png",
+    image: "/assets/atmosphere-hall.webp",
     focus: "50% 58%",
     extra: "/assets/network-schools.png",
     href: "/contact-us/",
@@ -450,7 +450,7 @@ const aboutPoints = [
   {
     title: "Comprehensive Curriculum",
     text: "Kindergarten to Year 12 through K–2, K–10, WACE and WAM.",
-    image: "/assets/au-kids-classroom.png",
+    image: "/assets/au-kids-classroom.webp",
     extra: "/assets/curriculum-wace.png",
     href: "/k-10/",
     action: "Open curriculum",
@@ -465,7 +465,7 @@ const aboutPoints = [
     title: "Professional Support",
     text: "Curriculum implementation, educator learning and classroom resources.",
     image: "/assets/service-curriculum.webp",
-    extra: "/assets/career-workshop.png",
+    extra: "/assets/career-workshop.webp",
     href: "/curriculum-support/",
     action: "Curriculum support",
     chips: services.map((service) => ({
@@ -476,7 +476,7 @@ const aboutPoints = [
   {
     title: "Student Opportunities",
     text: "Language learning, cultural exchange and published future-study options.",
-    image: "/assets/career-campus.png",
+    image: "/assets/career-campus.webp",
     extra: "/assets/service-culture.webp",
     video: "/assets/au-education.mp4",
     href: "/future-study/",
