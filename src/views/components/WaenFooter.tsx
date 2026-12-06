@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import "./WaenFooter.css";
 
 export default function WaenFooter() {
   const [imgError, setImgError] = useState(false);
@@ -10,20 +11,20 @@ export default function WaenFooter() {
   };
 
   return (
-    <footer className="w-full bg-[#0d0d0d] text-white border-t border-[#1f1f1f] relative z-10 box-border mt-auto font-sans">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 py-12 sm:py-14 flex items-center justify-between flex-wrap gap-7 box-border">
+    <footer className="waen-footer">
+      <div className="waen-footer__top">
         {/* Left: White Logo Card with Official WAEN Logo */}
         <Link
           to="/"
           onClick={scrollToTop}
-          className="bg-white px-6 py-3 rounded-[10px] inline-flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.45)] min-h-[60px] no-underline transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.6)] cursor-pointer"
+          className="waen-footer__logo"
           aria-label="WAEN Home"
         >
           {!imgError ? (
             <img
               src="/assets/waen-logo-full.png"
               alt="WAEN - Western Australia Education Network"
-              className="h-11 max-w-[200px] object-contain block"
+              
               onError={() => setImgError(true)}
             />
           ) : (
@@ -44,12 +45,12 @@ export default function WaenFooter() {
         </Link>
 
         {/* Right: Social Media Icon Buttons */}
-        <div className="flex items-center gap-3.5" aria-label="Social media links">
+        <div className="waen-footer__social" aria-label="Social media links">
           <a
             href="https://facebook.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-11 h-11 rounded-xl bg-[#181818] border border-[#282828] text-gray-300 flex items-center justify-center transition-all duration-200 hover:bg-[#7c3aed] hover:border-[#7c3aed] hover:text-white hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(124,58,237,0.4)] no-underline"
+            
             aria-label="Facebook"
           >
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -60,7 +61,7 @@ export default function WaenFooter() {
             href="https://instagram.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-11 h-11 rounded-xl bg-[#181818] border border-[#282828] text-gray-300 flex items-center justify-center transition-all duration-200 hover:bg-[#7c3aed] hover:border-[#7c3aed] hover:text-white hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(124,58,237,0.4)] no-underline"
+            
             aria-label="Instagram"
           >
             <svg
@@ -82,7 +83,7 @@ export default function WaenFooter() {
             href="https://linkedin.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-11 h-11 rounded-xl bg-[#181818] border border-[#282828] text-gray-300 flex items-center justify-center transition-all duration-200 hover:bg-[#7c3aed] hover:border-[#7c3aed] hover:text-white hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(124,58,237,0.4)] no-underline"
+            
             aria-label="LinkedIn"
           >
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -95,9 +96,9 @@ export default function WaenFooter() {
       </div>
 
       {/* Bottom Sub-Bar: Copyright Info */}
-      <div className="bg-[#070707] border-t border-[#1a1a1a] px-6 sm:px-12 lg:px-20 py-5 box-border">
-        <div className="max-w-[1440px] mx-auto flex justify-center items-center text-center flex-wrap gap-4 text-[13px] text-[#737373] font-medium box-border">
-          <p className="m-0 leading-normal">
+      <div className="waen-footer__bottom">
+        <div>
+          <p>
             © 2026 Western Australia Education Network. Engineered for Excellence.
           </p>
         </div>

@@ -1,7 +1,8 @@
+﻿@layer theme, reset, tokens, base, utilities, components, pages, responsive;
 @import "tailwindcss/theme" layer(theme);
 @import "tailwindcss/utilities" layer(utilities);
 
-@layer reset, tokens, base, components, pages, responsive;
+
 
 @layer reset {
   *,

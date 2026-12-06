@@ -1,0 +1,78 @@
+/* Self-contained footer styles: they do not depend on any page's CSS, so the footer looks the same everywhere. */
+.waen-footer {
+  position: relative;
+  z-index: 10;
+  clear: both;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: #0d0d0d;
+  color: #fff;
+  border-top: 1px solid #1f1f1f;
+  font-family: "Inter", system-ui, sans-serif;
+}
+.waen-footer *, .waen-footer *::before, .waen-footer *::after { box-sizing: border-box; }
+.waen-footer__top {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 56px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+.waen-footer__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 12px 24px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.waen-footer__logo:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6); }
+.waen-footer__logo img { display: block; height: 44px; width: auto; max-width: 200px; object-fit: contain; }
+.waen-footer__social { display: flex; align-items: center; gap: 14px; }
+.waen-footer__social a {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #181818;
+  border: 1px solid #282828;
+  color: #d1d5db;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.waen-footer__social a:hover {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.4);
+}
+.waen-footer__social svg { width: 20px; height: 20px; display: block; }
+.waen-footer__bottom { background: #070707; border-top: 1px solid #1a1a1a; padding: 20px 80px; }
+.waen-footer__bottom p {
+  max-width: 1440px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #737373;
+}
+@media (max-width: 1023px) {
+  .waen-footer__top { padding: 48px 48px; }
+  .waen-footer__bottom { padding: 20px 48px; }
+}
+@media (max-width: 639px) {
+  .waen-footer__top { padding: 40px 24px; justify-content: center; }
+  .waen-footer__bottom { padding: 18px 24px; }
+}
