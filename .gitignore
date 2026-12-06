@@ -1,4 +1,4 @@
-node_modules
+﻿node_modules
 dist
 .vite
 *.local
@@ -10,7 +10,7 @@ dist
 *.DS_Store
 Thumbs.db
 *.zip
-*.mp4
+# *.mp4 (videos under src/ and public/ are needed for the build)
 *.bak
 *.bak.*
 *.docx
