@@ -2,9 +2,8 @@
 import { Link } from "react-router-dom";
 import "./WaenFooter.css";
 
-// Paste the full LinkedIn profile address here (for example https://www.linkedin.com/in/your-name/).
-// While it is empty, the name shows as plain text.
-const DESIGNER_LINKEDIN_URL = "";
+// Link opened when someone clicks the designer's name in the footer.
+const DESIGNER_URL = "https://www.instagram.com/behzad_rehan/";
 
 export default function WaenFooter() {
   const [imgError, setImgError] = useState(false);
@@ -104,8 +103,8 @@ export default function WaenFooter() {
         <div>
           <p>
             WAEN Copyright 2026. Designed by{" "}
-            {DESIGNER_LINKEDIN_URL ? (
-              <a className="waen-sitefooter__designer" href={DESIGNER_LINKEDIN_URL} target="_blank" rel="noopener noreferrer">Behzad Rehan</a>
+            {DESIGNER_URL ? (
+              <a className="waen-sitefooter__designer" href={DESIGNER_URL} target="_blank" rel="noopener noreferrer">Behzad Rehan</a>
             ) : (
               <span className="waen-sitefooter__designer">Behzad Rehan</span>
             )}.
