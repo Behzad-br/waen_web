@@ -511,7 +511,7 @@ export default function CoreServicesAudienceSection() {
           {/* ── Desktop Pipeline Layout ── */}
           <div className="relative min-h-[420px] hidden lg:flex items-center justify-between max-w-[1140px] mx-auto">
             {/* Left Column: 7 Audience Cards Stacked Vertically */}
-            <div className="w-[390px] xl:w-[410px] flex flex-col justify-between h-[420px] z-20 shrink-0">
+            <div className="w-[390px] xl:w-[410px] flex flex-col justify-between min-h-[420px] gap-2 z-20 shrink-0">
               {targetAudiencesList.map((item) => {
                 const Icon = item.icon;
                 const isHovered = activeAudience === item.id;
@@ -534,7 +534,7 @@ export default function CoreServicesAudienceSection() {
                       <h4 className="text-[12px] font-black text-[#2E113C] leading-tight">
                         {item.name}
                       </h4>
-                      <p className="text-[10px] text-[#6F6875] leading-tight mt-0.5 line-clamp-1">
+                      <p className="text-[10px] text-[#6F6875] leading-snug mt-0.5">
                         {item.role}
                       </p>
                     </div>
@@ -715,7 +715,7 @@ export default function CoreServicesAudienceSection() {
                   </div>
                   <div>
                     <h4 className="text-xs font-black text-[#2E113C]">{item.name}</h4>
-                    <p className="text-[11px] text-[#6F6875] leading-snug mt-0.5 line-clamp-1">{item.role}</p>
+                    <p className="text-[11px] text-[#6F6875] leading-snug mt-0.5">{item.role}</p>
                   </div>
                 </div>
               );
