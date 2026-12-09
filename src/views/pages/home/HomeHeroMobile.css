@@ -48,3 +48,8 @@
   .royal-home .hero-pill span { font-size: 0.68rem !important; letter-spacing: 0.08em !important; line-height: 1.5; }
   .royal-home .hero-glow-btn { min-width: 0; padding: 16px 34px; font-size: 1.05rem; white-space: nowrap; }
 }
+
+@media (max-width: 767px) {
+  .royal-home .hero-content > p { padding: 0.9rem 1.1rem !important; border-radius: 20px !important; max-width: 100% !important; }
+}
+

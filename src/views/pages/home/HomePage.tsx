@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   contact,
@@ -1345,7 +1345,13 @@ export default function HomePage() {
             fontWeight: 600,
             color: '#5b4b75',
             maxWidth: '900px',
+            width: 'fit-content',
             margin: '1rem auto 3rem',
+            padding: '1.1rem 2.2rem',
+            background: '#ffffff',
+            borderRadius: '24px',
+            border: '1px solid rgba(139, 92, 246, 0.14)',
+            boxShadow: '0 22px 46px -22px rgba(76, 29, 149, 0.35), 0 4px 14px rgba(76, 29, 149, 0.08)',
             lineHeight: 1.6,
             fontFamily: '"Nunito Sans", system-ui, sans-serif',
             opacity: 0,
