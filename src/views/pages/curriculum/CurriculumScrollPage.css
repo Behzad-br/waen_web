@@ -223,3 +223,8 @@
 @keyframes sa-flag { from { transform: skewY(-6deg); } to { transform: skewY(6deg) scaleX(0.9); } }
 @media (max-width: 860px) { .cu-row .cu-art, .cu-row:nth-of-type(even) .cu-art { aspect-ratio: 4 / 3.3; padding: 8px; border-radius: 28px; } }
 @media (prefers-reduced-motion: reduce) { .sa * { animation: none !important; } }
+
+/* Plain white first screen. */
+.opx-hero.cu-hero { background: #fff !important; }
+.opx-hero.cu-hero .opx-sky { display: none !important; }
+

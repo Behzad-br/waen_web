@@ -1,4 +1,4 @@
-import { Fragment, useRef } from "react";
+﻿import { Fragment, useRef } from "react";
 import { Link } from "react-router-dom";
 import { gsap, ScrollTrigger, useGSAP } from "../../../controllers/motion";
 import { Metadata } from "../../components/Pages";
@@ -6,7 +6,6 @@ import "../opportunities/OpportunitiesScrollPage.css";
 import "./CeoMessagePage.css";
 
 const CUTOUT = "/assets/ceo/zahoor-cutout.webp";
-const FTI = "/assets/ceo/fti-logo.png";
 const CREST = "/assets/waen-crest.png";
 
 // The message is written from WAEN's published overview, mission and support pages.
@@ -42,27 +41,6 @@ const mission = [
 ];
 
 const values = ["Academic Excellence", "Integrity", "Innovation", "Collaboration", "Student-Centred Learning", "Continuous Improvement", "Global Perspective"];
-
-const stats = [
-  { value: 20, text: "Years of Excellence" },
-  { value: 11000, text: "Success Stories" },
-  { value: 300, text: "University Network" },
-];
-
-const history = [
-  ["2006", "FTI Consultants established"],
-  ["2007", "IELTS Preparation Centre"],
-  ["2011", "Wazirabad Branch"],
-  ["2014", "London Office"],
-  ["2015", "5,000+ Success Stories"],
-  ["2016", "Head Office land in Gujranwala"],
-  ["2018", "New 4-Storey Headquarters"],
-  ["2019", "Ali Pur Chatha & Bahawalpur Branches"],
-  ["2023", "Islamabad Branch"],
-  ["2025", "10,000+ Success Stories"],
-  ["2025", "Sialkot Office"],
-  ["2026", "Mall of Gujranwala Branch"],
-];
 
 function Title({ as: Tag = "h2", dark, purple, className = "opx-title--chapter" }: { as?: "h1" | "h2"; dark: string; purple: string; className?: string }) {
   const words = (text: string, tone: "dark" | "purple") =>
@@ -135,11 +113,6 @@ export default function CeoMessagePage() {
 
         gsap.from(".ceo-mission li", { rotationX: -80, y: 90, autoAlpha: 0, transformPerspective: 900, transformOrigin: "50% 100%", duration: 0.9, stagger: 0.12, ease: "back.out(1.5)", scrollTrigger: { trigger: ".ceo-mission", start: "top 90%", once: true } });
         gsap.from(".ceo-values li", { rotationX: -90, y: 40, autoAlpha: 0, transformPerspective: 600, duration: 0.7, stagger: 0.09, ease: "back.out(1.7)", scrollTrigger: { trigger: ".ceo-values", start: "top 92%", once: true } });
-        gsap.from(".ceo-history li", { rotationY: 90, autoAlpha: 0, transformPerspective: 700, duration: 0.7, stagger: 0.07, ease: "back.out(1.5)", scrollTrigger: { trigger: ".ceo-history", start: "top 90%", once: true } });
-        gsap.utils.toArray<HTMLElement>("[data-count]", root).forEach((el) => {
-          const state = { v: 0 };
-          gsap.to(state, { v: Number(el.dataset.count), duration: 1.8, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 98%", once: true }, onUpdate: () => (el.textContent = Math.round(state.v).toLocaleString("en-US")) });
-        });
 
         return () => {
           area.removeEventListener("pointermove", move);
@@ -258,33 +231,6 @@ export default function CeoMessagePage() {
               <li key={v}>{v}</li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="ceo-section ceo-section--tint">
-        <div className="opx-wrap">
-          <div className="opx-center">
-            <p className="opx-pill" data-reveal>Experience behind the leadership</p>
-            <Title dark="A Journey With" purple="FTI Consultants." />
-            <img className="ceo-fti" src={FTI} alt="FTI Consultants logo" data-reveal />
-            <p className="ceo-lead" data-reveal>
-              Zahoor Elahi is also the Founder &amp; CEO of FTI Consultants, an overseas education consultancy with a
-              presence in Pakistan and the UK, guiding students in choosing the right programme and institution.
-            </p>
-          </div>
-          <ul className="ceo-stats" data-reveal>
-            {stats.map((s) => (
-              <li key={s.text}>
-                <strong><span data-count={s.value}>{s.value.toLocaleString("en-US")}</span>+</strong>
-                {s.text}
-              </li>
-            ))}
-          </ul>
-          <ol className="ceo-history">
-            {history.map(([year, title]) => (
-              <li key={title}><b>{year}</b>{title}</li>
-            ))}
-          </ol>
         </div>
       </section>
 

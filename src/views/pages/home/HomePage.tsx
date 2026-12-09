@@ -1344,21 +1344,24 @@ export default function HomePage() {
             fontSize: 'clamp(1.1rem, 1.8vw, 1.45rem)',
             fontWeight: 600,
             color: '#5b4b75',
-            maxWidth: '900px',
+            maxWidth: 'none',
             width: 'fit-content',
+            whiteSpace: 'nowrap',
             margin: '1rem auto 3rem',
             padding: '1.1rem 2.2rem',
-            background: '#ffffff',
+            background: 'linear-gradient(135deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.28) 100%)',
+            backdropFilter: 'blur(18px) saturate(180%)',
+            WebkitBackdropFilter: 'blur(18px) saturate(180%)',
             borderRadius: '24px',
-            border: '1px solid rgba(139, 92, 246, 0.14)',
-            boxShadow: '0 22px 46px -22px rgba(76, 29, 149, 0.35), 0 4px 14px rgba(76, 29, 149, 0.08)',
+            border: '1.5px solid rgba(255, 255, 255, 0.85)',
+            boxShadow: '0 22px 46px -22px rgba(76, 29, 149, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.9), inset 0 -1.5px 2px rgba(138, 92, 246, 0.12)',
             lineHeight: 1.6,
             fontFamily: '"Nunito Sans", system-ui, sans-serif',
             opacity: 0,
             letterSpacing: '0.01em',
             animation: 'fadeUp 0.8s ease-out 0.6s forwards'
           }}>
-            Bringing a Government Backed Western Australian Curriculum, <br className="hidden md:block" />
+            Bringing a Government Backed Western Australian Curriculum,{' '}
             <span style={{ fontWeight: 700, color: '#6b38fb', borderBottom: '3px solid rgba(139, 92, 246, 0.35)', paddingBottom: '2px' }}>to Pakistan.</span>
           </p>
 

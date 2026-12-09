@@ -50,6 +50,6 @@
 }
 
 @media (max-width: 767px) {
-  .royal-home .hero-content > p { padding: 0.9rem 1.1rem !important; border-radius: 20px !important; max-width: 100% !important; }
+  .royal-home .hero-content > p { white-space: normal !important; padding: 0.9rem 1.1rem !important; border-radius: 20px !important; max-width: 100% !important; }
 }
 
