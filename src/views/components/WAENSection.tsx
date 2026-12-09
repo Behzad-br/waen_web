@@ -37,7 +37,7 @@ const fourPillars: Pillar[] = [
     number: '03',
     badge: '03 · WA FRAMEWORK',
     title: 'Western Australian Curriculum',
-    description: 'Connecting Pakistani schools with a government-regulated international education framework.',
+    description: 'Set by the School Curriculum and Standards Authority (SCSA), connecting Pakistani schools with a government-regulated international framework.',
     image: '/assets/service-partnerships.webp',
     href: '/future-study/',
     linkText: 'Explore WACE Pathways',

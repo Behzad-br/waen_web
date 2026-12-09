@@ -23,6 +23,7 @@ import {
 } from "./views/components/Systems";
 import { pageBySlug, pages, redirectMap } from "./models/content";
 import { SmoothScroll } from "./controllers/smooth";
+import PageSkyline from "./views/components/PageSkyline";
 const WaenAboutApp = lazy(() => import("./views/pages/about/App"));
 const CurriculumPage = lazy(() => import("./views/pages/curriculum/CurriculumScrollPage"));
 const Skiper39 = lazy(() => import("./views/components/Skiper39"));
@@ -354,6 +355,7 @@ export default function App() {
         <RouteTransition />
         <ScrollMeter />
         <RouteAnnouncer />
+        <PageSkyline />
         <RouteMetadata />
         <AppRoutes />
         <Suspense fallback={null}><SiteChat /></Suspense>

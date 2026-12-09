@@ -1,4 +1,4 @@
-import { useRef } from "react";
+﻿import { useRef } from "react";
 import { gsap, useGSAP } from "../../../controllers/motion";
 import "./SCSARedesignSection.css";
 
@@ -14,8 +14,8 @@ const duties = [
     icon: "M12 5h-4v22h19V5h-4M12 3h8v5h-8zM12 15l2 2 4-4M12 22h11",
   },
   {
-    title: "Standards",
-    text: "Sets standards of student achievement.",
+    title: "Moderation",
+    text: "Checks that marking and grades are fair and consistent across schools.",
     icon: "M16 3 27 8v8c0 7-5 11-11 13C10 27 5 23 5 16V8l11-5Zm-5 13 3 3 7-7",
   },
   {
@@ -76,7 +76,7 @@ export default function SCSARedesignSection() {
             <span className="sx-ring sx-ring--1" aria-hidden="true" />
             <span className="sx-ring sx-ring--2" aria-hidden="true" />
             <div className="sx-plate">
-              <img className="sx-logo" src="/assets/scsa-logo-transparent.png" alt="School Curriculum and Standards Authority" />
+              <img className="sx-logo" src="/images/scsa-international-logo.png" alt="School Curriculum and Standard Authority - SCSA International" />
               <small>Government of Western Australia · Statutory Authority</small>
             </div>
           </div>

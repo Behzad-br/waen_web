@@ -1,4 +1,4 @@
-import { useRef } from "react";
+﻿import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { gsap, useGSAP } from "../../../controllers/motion";
 import "./HomePathways.css";
@@ -70,7 +70,7 @@ export default function HomePathways() {
       <div className="hp-stage">
         <header className="hp-head">
           <h2 id="hp-title">
-            Our Education <span>Pathways.</span>
+            Curriculum <span>Pathways.</span>
           </h2>
         </header>
         <div className="hp-cols">
