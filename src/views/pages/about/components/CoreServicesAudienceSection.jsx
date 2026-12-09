@@ -175,7 +175,7 @@ export default function CoreServicesAudienceSection() {
           {/* ── Desktop Hub-and-Spoke Constellation Diagram with Official WAEN Logo ── */}
           <div className="relative min-h-[460px] hidden lg:flex items-center justify-between max-w-[1360px] mx-auto px-2">
             {/* ── Left 4 Cards Column ── */}
-            <div className="w-[340px] xl:w-[370px] flex flex-col justify-between h-[460px] z-20 shrink-0">
+            <div className="w-[340px] xl:w-[370px] flex flex-col justify-between min-h-[460px] gap-3 z-20 shrink-0">
               {coreServicesList.slice(0, 4).map((service) => {
                 const Icon = service.icon;
                 const isHovered = activeService === service.id;
@@ -207,10 +207,10 @@ export default function CoreServicesAudienceSection() {
                       </span>
                     </div>
 
-                    <h4 className="text-[12px] sm:text-[12.5px] font-black text-[#2E113C] leading-snug line-clamp-1 group-hover:text-[#6E308F] transition-colors">
+                    <h4 className="text-[12px] sm:text-[12.5px] font-black text-[#2E113C] leading-snug group-hover:text-[#6E308F] transition-colors">
                       {service.title}
                     </h4>
-                    <p className="text-[10px] sm:text-[10.5px] text-[#554C5E] leading-snug line-clamp-2 mt-0.5">
+                    <p className="text-[10px] sm:text-[10.5px] text-[#554C5E] leading-snug mt-0.5">
                       {service.desc}
                     </p>
                   </motion.div>
@@ -405,7 +405,7 @@ export default function CoreServicesAudienceSection() {
             </div>
 
             {/* ── Right 4 Cards Column ── */}
-            <div className="w-[340px] xl:w-[370px] flex flex-col justify-between h-[460px] z-20 shrink-0">
+            <div className="w-[340px] xl:w-[370px] flex flex-col justify-between min-h-[460px] gap-3 z-20 shrink-0">
               {coreServicesList.slice(4, 8).map((service) => {
                 const Icon = service.icon;
                 const isHovered = activeService === service.id;
@@ -437,10 +437,10 @@ export default function CoreServicesAudienceSection() {
                       </span>
                     </div>
 
-                    <h4 className="text-[12px] sm:text-[12.5px] font-black text-[#2E113C] leading-snug line-clamp-1 group-hover:text-[#6E308F] transition-colors">
+                    <h4 className="text-[12px] sm:text-[12.5px] font-black text-[#2E113C] leading-snug group-hover:text-[#6E308F] transition-colors">
                       {service.title}
                     </h4>
-                    <p className="text-[10px] sm:text-[10.5px] text-[#554C5E] leading-snug line-clamp-2 mt-0.5">
+                    <p className="text-[10px] sm:text-[10.5px] text-[#554C5E] leading-snug mt-0.5">
                       {service.desc}
                     </p>
                   </motion.div>
@@ -471,7 +471,7 @@ export default function CoreServicesAudienceSection() {
                   <h4 className="text-xs font-black text-[#2E113C] leading-snug mb-1">
                     {service.title}
                   </h4>
-                  <p className="text-[11px] text-[#554C5E] leading-relaxed line-clamp-2">
+                  <p className="text-[11px] text-[#554C5E] leading-relaxed">
                     {service.desc}
                   </p>
                 </div>
