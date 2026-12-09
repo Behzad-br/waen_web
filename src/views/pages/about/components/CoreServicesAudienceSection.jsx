@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
   BookOpen,
@@ -29,7 +29,7 @@ const coreServicesList = [
     pillar: "01",
     title: "Western Australian Curriculum Implementation & Support",
     icon: BookOpen,
-    desc: "End-to-end guidance, scope and sequence alignment, and direct classroom delivery support across partner schools.",
+    desc: "End-to-end guidance, scope and sequence alignment, and direct classroom delivery support across partner schools in liaison with SCSA.",
     accent: "from-[#6E308F] to-[#9333EA]",
     side: "left",
   },
@@ -38,7 +38,7 @@ const coreServicesList = [
     pillar: "02",
     title: "Teacher Training & Professional Development",
     icon: Users,
-    desc: "Continuous professional development upskilling educators in modern inquiry pedagogy and Western Australian standards.",
+    desc: "Continuous professional development upskilling educators in modern inquiry pedagogy and Western Australian standards in liaison with SCSA.",
     accent: "from-[#7C3AED] to-[#A855F7]",
     side: "left",
   },
