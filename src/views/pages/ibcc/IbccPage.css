@@ -170,3 +170,8 @@
 }
 @media (prefers-reduced-motion: reduce) { .ib-floor i { animation: none; } }
 .ib-gate[data-gate="left"] .ib-window img { object-position: 50% 60%; transform-origin: 50% 70%; }
+
+/* Plain white first screen. */
+.opx-hero.ib-hero { background: #fff !important; }
+.opx-hero.ib-hero .opx-sky { display: none !important; }
+
