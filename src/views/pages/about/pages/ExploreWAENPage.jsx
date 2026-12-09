@@ -639,7 +639,7 @@ export default function ExploreWAENPage({ onNavigateHome }) {
                       <Sparkles className="w-3 h-3 text-[#FDE68A]" />
                     </div>
                     <p className="text-[12px] sm:text-[12.5px] font-medium leading-relaxed text-purple-100/95">
-                      Through continuous innovation, strategic partnerships, and a commitment to educational excellence, we empower schools to deliver internationally aligned learning experiences
+                      Through continuous innovation, strategic partnerships, and a commitment to educational excellence, we empower schools to deliver internationally aligned learning experiences.
                     </p>
                   </div>
 
@@ -664,7 +664,7 @@ export default function ExploreWAENPage({ onNavigateHome }) {
                       <GraduationCap className="w-3.5 h-3.5 text-purple-300" />
                     </div>
                     <p className="text-[12px] sm:text-[12.5px] font-medium leading-relaxed text-purple-100/95">
-                      while equipping students with the knowledge, skills, and confidence to thrive in an increasingly interconnected world.
+                      WAEN aims to equip students with knowledge, skills and confidence through cross curricular General capabilities embedded within the curriculum
                     </p>
                   </div>
 
