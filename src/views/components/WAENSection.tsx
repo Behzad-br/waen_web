@@ -19,7 +19,7 @@ const fourPillars: Pillar[] = [
     number: '01',
     badge: '01 · OFFICIAL AFFILIATION',
     title: 'Official SCSA Affiliation',
-    description: "Direct institutional association with Western Australia's curriculum and standards authority.",
+    description: 'The official & only affiliate of SCSA & Government of Western Australia from Pakistan.',
     image: '/assets/service-curriculum.webp',
     href: '/what-is-scsa/',
     linkText: 'Explore SCSA Standards',

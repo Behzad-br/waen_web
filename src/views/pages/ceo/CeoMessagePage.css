@@ -103,3 +103,8 @@
   .ceo-history li { padding: 14px 12px; font-size: 0.82rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ceo-root * { animation: none !important; } }
+
+/* Plain white first screen. */
+.ceo-hero { background: #fff !important; }
+.ceo-hero .opx-sky { display: none !important; }
+
