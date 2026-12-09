@@ -1102,7 +1102,7 @@ export default function VisionMission3DSection() {
                     Our <span className="waen-gradient-text">Mission</span>
                   </h3>
 
-                  <p className="text-xs text-[#6F6875] leading-snug max-w-sm font-medium line-clamp-2">
+                  <p className="text-xs text-[#6F6875] leading-snug max-w-sm font-medium">
                     Empowering schools and transforming students through high-quality education, professional development, research, and global opportunities.
                   </p>
                 </div>
@@ -1140,7 +1140,7 @@ export default function VisionMission3DSection() {
                         <h5 className="text-xs sm:text-[12.5px] font-black text-[#2E113C] leading-tight group-hover:text-[#6E308F] transition-colors">
                           {item.title}
                         </h5>
-                        <p className="text-[10px] sm:text-[10.5px] text-[#6F6875] font-medium leading-tight mt-0.5 line-clamp-1">
+                        <p className="text-[10px] sm:text-[10.5px] text-[#6F6875] font-medium leading-snug mt-0.5">
                           {item.desc}
                         </p>
                       </div>

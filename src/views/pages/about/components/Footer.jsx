@@ -97,7 +97,8 @@ export default function Footer() {
       <div className="bg-[#070707] border-t border-[#1a1a1a] px-6 sm:px-12 lg:px-20 py-5 box-border">
         <div className="max-w-[1440px] mx-auto flex justify-center items-center text-center flex-wrap gap-4 text-[13px] text-[#737373] font-medium box-border">
           <p className="m-0 leading-normal">
-            © 2026 Western Australia Education Network. Engineered for Excellence.
+            © 2026 Western Australia Education Network. Developed by{" "}
+            <a href="https://www.instagram.com/behzad_rehan/" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }} className="hover:underline">Behzad Rehan</a>.
           </p>
         </div>
       </div>

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
@@ -664,7 +664,7 @@ export default function ExploreWAENPage({ onNavigateHome }) {
                       <GraduationCap className="w-3.5 h-3.5 text-purple-300" />
                     </div>
                     <p className="text-[12px] sm:text-[12.5px] font-medium leading-relaxed text-purple-100/95">
-                      WAEN aims to equip students with knowledge, skills and confidence through cross curricular General capabilities embedded within the curriculum
+                      WAEN aims to equip students with knowledge, skills and confidence through cross curricular General capabilities embedded within the curriculum.
                     </p>
                   </div>
 

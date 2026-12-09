@@ -648,10 +648,10 @@ export default function CoreValuesTreeSection() {
                   </div>
 
                   {/* Title & Description: Razor-Sharp High Contrast */}
-                  <h3 className="text-xs sm:text-[13px] font-black text-white leading-snug mb-1 group-hover:text-[#FDE68A] transition-colors drop-shadow-2xs line-clamp-1">
+                  <h3 className="text-xs sm:text-[13px] font-black text-white leading-snug mb-1 group-hover:text-[#FDE68A] transition-colors drop-shadow-2xs">
                     {val.title}
                   </h3>
-                  <p className="text-[10px] sm:text-[10.5px] font-normal text-[#F3E8FF] leading-snug line-clamp-2">
+                  <p className="text-[10px] sm:text-[10.5px] font-normal text-[#F3E8FF] leading-snug">
                     {val.desc}
                   </p>
 
