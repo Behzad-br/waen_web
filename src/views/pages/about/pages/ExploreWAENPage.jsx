@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+﻿import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
@@ -545,7 +545,7 @@ export default function ExploreWAENPage({ onNavigateHome }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5 }}
-                  className="h-[145px] sm:h-[155px] lg:h-[150px] rounded-2xl p-3.5 sm:p-4 glass-card-light animate-card-float-1 text-[#2B1B3D] relative overflow-hidden group cursor-pointer flex flex-col justify-between shadow-md"
+                  className="min-h-[150px] rounded-2xl p-3.5 sm:p-4 glass-card-light animate-card-float-1 text-[#2B1B3D] relative overflow-hidden group cursor-pointer flex flex-col justify-between shadow-md"
                 >
                   <div className="absolute -top-12 -right-12 w-28 h-28 bg-gradient-to-br from-white/70 via-white/20 to-transparent rounded-full blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
                   <div className="absolute top-2.5 right-3 text-xl sm:text-2xl filter drop-shadow-xs group-hover:scale-110 transition-transform">
@@ -556,21 +556,9 @@ export default function ExploreWAENPage({ onNavigateHome }) {
                     <div className="w-6 h-6 rounded-md bg-white/70 backdrop-blur-md text-[#6E308F] flex items-center justify-center mb-1.5 border border-white/70 shadow-2xs">
                       <Globe className="w-3 h-3 text-[#6E308F]" />
                     </div>
-
-                    <h3 className="text-sm sm:text-[15px] font-black text-[#2B1B3D] tracking-tight mb-1">
-                      Curriculum Delivery
-                    </h3>
-
-                    <ul className="space-y-1 text-[11px] text-[#453654] leading-snug">
-                      <li className="flex items-start gap-1">
-                        <span className="text-[#6E308F] font-bold mt-0.5">•</span>
-                        <span>Internationally recognized WA Curriculum.</span>
-                      </li>
-                      <li className="flex items-start gap-1">
-                        <span className="text-[#6E308F] font-bold mt-0.5">•</span>
-                        <span>Delivering world-class learning opportunities.</span>
-                      </li>
-                    </ul>
+                    <p className="text-[12px] sm:text-[12.5px] font-medium leading-relaxed text-[#453654]">
+                      Western Australian Education Network (WAEN) is an education organization dedicated to delivering world-class learning opportunities through the internationally recognized Western Australian Curriculum.
+                    </p>
                   </div>
 
                   <div className="relative z-10 self-end text-sm">📘</div>
@@ -582,7 +570,7 @@ export default function ExploreWAENPage({ onNavigateHome }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.15 }}
-                  className="h-[145px] sm:h-[155px] lg:h-[150px] rounded-2xl p-3.5 sm:p-4 glass-card-light animate-card-float-4 text-[#2B1B3D] relative overflow-hidden group cursor-pointer flex flex-col justify-between shadow-md"
+                  className="min-h-[150px] rounded-2xl p-3.5 sm:p-4 glass-card-light animate-card-float-4 text-[#2B1B3D] relative overflow-hidden group cursor-pointer flex flex-col justify-between shadow-md"
                 >
                   <div className="absolute -top-12 -right-12 w-28 h-28 bg-gradient-to-br from-white/70 via-white/20 to-transparent rounded-full blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
                   <div className="absolute top-2.5 right-3 text-xl sm:text-2xl filter drop-shadow-xs group-hover:scale-110 transition-transform">
@@ -593,24 +581,9 @@ export default function ExploreWAENPage({ onNavigateHome }) {
                     <div className="w-6 h-6 rounded-md bg-white/70 backdrop-blur-md text-[#6E308F] flex items-center justify-center mb-1 border border-white/70 shadow-2xs">
                       <Award className="w-3 h-3 text-[#6E308F]" />
                     </div>
-
-                    <div className="text-[9px] font-black uppercase tracking-wider text-[#6E308F] mb-0.5">
-                      SCSA
-                    </div>
-                    <h3 className="text-sm sm:text-[15px] font-black text-[#2B1B3D] tracking-tight mb-1">
-                      Affiliate Status
-                    </h3>
-
-                    <ul className="space-y-1 text-[11px] text-[#453654] leading-snug">
-                      <li className="flex items-start gap-1">
-                        <span className="text-[#6E308F] font-bold mt-0.5">•</span>
-                        <span>Official affiliate of SCSA, Western Australia.</span>
-                      </li>
-                      <li className="flex items-start gap-1">
-                        <span className="text-[#6E308F] font-bold mt-0.5">•</span>
-                        <span>Defining a leading school education system.</span>
-                      </li>
-                    </ul>
+                    <p className="text-[12px] sm:text-[12.5px] font-medium leading-relaxed text-[#453654]">
+                      As an official affiliate of the School Curriculum and Standards Authority (SCSA), Western Australia, WAEN is committed to upholding the academic standards, quality assurance, and educational excellence that define one of Australia&apos;s leading school education systems.
+                    </p>
                   </div>
 
                   <div className="relative z-10 self-end text-xs">📜</div>
@@ -624,7 +597,7 @@ export default function ExploreWAENPage({ onNavigateHome }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.1 }}
-                  className="w-full max-w-[320px] h-[145px] sm:h-[155px] lg:h-[150px] rounded-2xl p-3.5 sm:p-4 glass-card-light-purple animate-card-float-2 text-[#2B1B3D] relative overflow-hidden group cursor-pointer flex flex-col justify-between shadow-lg border border-purple-200/60"
+                  className="w-full max-w-[320px] min-h-[150px] rounded-2xl p-3.5 sm:p-4 glass-card-light-purple animate-card-float-2 text-[#2B1B3D] relative overflow-hidden group cursor-pointer flex flex-col justify-between shadow-lg border border-purple-200/60"
                 >
                   <div className="absolute -top-16 -right-16 w-36 h-36 bg-gradient-to-br from-white/75 via-purple-300/35 to-transparent rounded-full blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
                   <div className="absolute -bottom-16 -left-16 w-36 h-36 bg-gradient-to-tr from-purple-400/25 via-white/20 to-transparent rounded-full blur-xl pointer-events-none" />
@@ -637,21 +610,9 @@ export default function ExploreWAENPage({ onNavigateHome }) {
                     <div className="w-6 h-6 rounded-md bg-white/70 backdrop-blur-md text-[#6E308F] flex items-center justify-center mb-1.5 border border-purple-200/80 shadow-2xs">
                       <Scale className="w-3 h-3 text-[#6E308F]" />
                     </div>
-
-                    <h3 className="text-sm sm:text-[15px] font-black text-[#2B1B3D] tracking-tight mb-1">
-                      Academic Standards
-                    </h3>
-
-                    <ul className="space-y-1 text-[11px] text-[#3E254F] font-medium leading-snug">
-                      <li className="flex items-start gap-1">
-                        <span className="text-[#6E308F] font-bold mt-0.5">•</span>
-                        <span>Upholding rigorous quality assurance.</span>
-                      </li>
-                      <li className="flex items-start gap-1">
-                        <span className="text-[#6E308F] font-bold mt-0.5">•</span>
-                        <span>Ensuring international educational excellence.</span>
-                      </li>
-                    </ul>
+                    <p className="text-[12px] sm:text-[12.5px] font-medium leading-relaxed text-[#3E254F]">
+                      At WAEN, we believe that quality education extends beyond the classroom.
+                    </p>
                   </div>
 
                   <div className="relative z-10 self-end text-xs">🏅</div>
@@ -666,7 +627,7 @@ export default function ExploreWAENPage({ onNavigateHome }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.08 }}
-                  className="h-[145px] sm:h-[155px] lg:h-[150px] rounded-2xl p-3.5 sm:p-4 glass-card-dark animate-card-float-3 text-white relative overflow-hidden group cursor-pointer flex flex-col justify-between shadow-md"
+                  className="min-h-[150px] rounded-2xl p-3.5 sm:p-4 glass-card-dark animate-card-float-3 text-white relative overflow-hidden group cursor-pointer flex flex-col justify-between shadow-md"
                 >
                   <div className="absolute -top-12 -right-12 w-28 h-28 bg-gradient-to-br from-purple-300/35 via-white/15 to-transparent rounded-full blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
                   <div className="absolute top-2.5 right-3 text-xl sm:text-2xl filter drop-shadow-xs group-hover:scale-110 transition-transform">
@@ -677,21 +638,9 @@ export default function ExploreWAENPage({ onNavigateHome }) {
                     <div className="w-6 h-6 rounded-md bg-white/15 backdrop-blur-md text-white flex items-center justify-center mb-1.5 border border-white/25 shadow-2xs">
                       <Sparkles className="w-3 h-3 text-[#FDE68A]" />
                     </div>
-
-                    <h3 className="text-sm sm:text-[15px] font-black text-white tracking-tight mb-1">
-                      Continuous Innovation
-                    </h3>
-
-                    <ul className="space-y-1 text-[11px] text-purple-100/95 leading-snug">
-                      <li className="flex items-start gap-1">
-                        <span className="text-[#FDE68A] font-bold mt-0.5">•</span>
-                        <span>Quality education extends beyond classroom.</span>
-                      </li>
-                      <li className="flex items-start gap-1">
-                        <span className="text-[#FDE68A] font-bold mt-0.5">•</span>
-                        <span>Through strategic partnerships.</span>
-                      </li>
-                    </ul>
+                    <p className="text-[12px] sm:text-[12.5px] font-medium leading-relaxed text-purple-100/95">
+                      Through continuous innovation, strategic partnerships, and a commitment to educational excellence, we empower schools to deliver internationally aligned learning experiences
+                    </p>
                   </div>
 
                   <div className="relative z-10 self-end text-xs opacity-80">💡</div>
@@ -703,7 +652,7 @@ export default function ExploreWAENPage({ onNavigateHome }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.2 }}
-                  className="h-[145px] sm:h-[155px] lg:h-[150px] rounded-2xl p-3.5 sm:p-4 glass-card-dark animate-card-float-5 text-white relative overflow-hidden group cursor-pointer flex flex-col justify-between shadow-md"
+                  className="min-h-[150px] rounded-2xl p-3.5 sm:p-4 glass-card-dark animate-card-float-5 text-white relative overflow-hidden group cursor-pointer flex flex-col justify-between shadow-md"
                 >
                   <div className="absolute -top-12 -right-12 w-28 h-28 bg-gradient-to-br from-purple-300/35 via-white/15 to-transparent rounded-full blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
                   <div className="absolute top-2.5 right-3 text-xl sm:text-2xl filter drop-shadow-xs group-hover:scale-110 transition-transform">
@@ -714,21 +663,9 @@ export default function ExploreWAENPage({ onNavigateHome }) {
                     <div className="w-6 h-6 rounded-md bg-white/15 backdrop-blur-md text-white flex items-center justify-center mb-1.5 border border-white/25 shadow-2xs">
                       <GraduationCap className="w-3.5 h-3.5 text-purple-300" />
                     </div>
-
-                    <h3 className="text-sm sm:text-[15px] font-black text-white tracking-tight mb-1">
-                      Empowering Students
-                    </h3>
-
-                    <ul className="space-y-1 text-[11px] text-purple-100/95 leading-snug">
-                      <li className="flex items-start gap-1">
-                        <span className="text-[#FDE68A] font-bold mt-0.5">•</span>
-                        <span>Equipping students with future-ready skills.</span>
-                      </li>
-                      <li className="flex items-start gap-1">
-                        <span className="text-[#FDE68A] font-bold mt-0.5">•</span>
-                        <span>Building confidence for an interconnected world.</span>
-                      </li>
-                    </ul>
+                    <p className="text-[12px] sm:text-[12.5px] font-medium leading-relaxed text-purple-100/95">
+                      while equipping students with the knowledge, skills, and confidence to thrive in an increasingly interconnected world.
+                    </p>
                   </div>
 
                   <div className="relative z-10 self-end text-xs">📡</div>

@@ -96,7 +96,7 @@ export default function SCSARedesignSection() {
 
         <div className="sx-foot">
           <p>
-            The School Curriculum and Standards Authority (SCSA) is an independent statutory authority of Western
+            The School Curriculum and Standards Authority (SCSA) is an independent statutory authority of the Government of Western
             Australia, responsible for curriculum, assessment, achievement standards and certification from Kindergarten
             to Year 12. SCSA licenses eligible international schools to deliver Western Australian curriculum programs.
           </p>
