@@ -62,8 +62,8 @@ function Exploring() {
       </g>
       <circle cx="200" cy="170" r="8" fill="#fff" stroke="#35195c" strokeWidth="4" />
       <Label x={70} y={66} w={104} text="Interests" />
-      <Label x={330} y={66} w={104} text="Strengths" delay={-0.8} />
-      <Label x={70} y={284} w={104} text="Analysis" delay={-1.6} />
+      <Label x={326} y={66} w={124} text="Independence" delay={-0.8} />
+      <Label x={84} y={284} w={160} text="Analytical Thinking" delay={-1.6} />
       <Label x={330} y={284} w={112} text="Confidence" delay={-2.4} />
     </>
   );
@@ -134,7 +134,7 @@ function Accelerated() {
         <path className="sa-flag" d="M303 35h28l-7 8 7 8h-28z" fill="#e8b957" />
       </g>
       <Label x={302} y={200} w={112} text="University" />
-      <Label x={284} y={270} w={156} text="Australia & abroad" delay={-1.4} />
+      <Label x={292} y={270} w={212} text="Australia and internationally" delay={-1.4} />
       <Spark x={76} y={78} delay={0} />
       <Spark x={190} y={54} delay={-0.8} />
       <Spark x={368} y={238} delay={-1.5} />

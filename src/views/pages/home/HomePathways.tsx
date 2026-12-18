@@ -75,7 +75,7 @@ export default function HomePathways() {
         </header>
         <div className="hp-cols">
           {pathways.map((p) => (
-            <Link to={`/curriculum/#${p.id}`} className="hp-col" key={p.id}>
+            <Link to={`/curriculum/education-pathways/#${p.id}`} className="hp-col" key={p.id}>
               <img className="hp-photo" src={`/assets/pathways/${p.photo ?? p.id}.webp`} alt="" loading="lazy" />
               <span className="hp-shade" aria-hidden="true" />
               <span className="hp-top">

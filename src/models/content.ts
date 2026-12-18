@@ -77,7 +77,7 @@ export const nav: NavGroup[] = [
     items: [
       { label: "Curriculum Overview", href: "/curriculum/" },
       { label: "Kindergarten–Year 10", href: "/kindergarten/" },
-      { label: "8 Learning Areas", href: "/curriculum/#learning-areas" },
+      { label: "8 Learning Areas", href: "/curriculum/learning-areas/" },
       { label: "Teaching & Assessment", href: "/teaching-assessment/" },
     ],
   },

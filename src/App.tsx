@@ -35,6 +35,7 @@ const ForSchoolsPage = lazy(() => import("./views/pages/for-schools/ForSchoolsPa
 const IbccPage = lazy(() => import("./views/pages/ibcc/IbccPage"));
 const ScsaJourneyPage = lazy(() => import("./views/pages/scsa/ScsaJourneyPage"));
 import AboutHeader from "./views/components/AboutHeader";
+import CurriculumHeader from "./views/components/CurriculumHeader";
 const WacePage = lazy(() => import("./views/pages/wace/WacePage"));
 const SiteChat = lazy(() => import("./views/components/chat/SiteChat"));
 
@@ -111,6 +112,24 @@ function RouteMetadata() {
       description:
         "Explore the Western Australian Curriculum: K-12 learning areas, WACE pathways, AUSMAT, ATAR standards, and official IBCC equivalence in Pakistan.",
       canonical: "https://waen.com.au/curriculum/",
+    },
+    "curriculumeducation-pathways": {
+      title: "Education Pathways · WAEN",
+      description:
+        "Western Australian education offers a structured progression from Kindergarten through senior secondary schooling, with clearly defined learning expectations at each stage.",
+      canonical: "https://waen.com.au/curriculum/education-pathways/",
+    },
+    "curriculumlearning-areas": {
+      title: "Learning Areas · WAEN",
+      description:
+        "The Western Australian Curriculum provides a broad education through eight learning areas, enabling students to develop knowledge, practical skills and capabilities across different disciplines.",
+      canonical: "https://waen.com.au/curriculum/learning-areas/",
+    },
+    "curriculumassessment-grading": {
+      title: "Assessment & Grading · WAEN",
+      description:
+        "The Western Australian Curriculum promotes a balanced approach to assessment, focusing on students' understanding, skills and academic progress rather than relying on a single examination.",
+      canonical: "https://waen.com.au/curriculum/assessment-grading/",
     },
     "opportunities": {
       title: "Opportunities · Western Australian Education Network",
@@ -200,6 +219,10 @@ function ConditionalAboutHeader() {
     return <AboutHeader />;
   }
 
+  if (location.pathname.startsWith("/curriculum")) {
+    return <CurriculumHeader />;
+  }
+
   return null;
 }
 
@@ -242,6 +265,12 @@ function AppRoutes() {
       <Route path="/scsa" element={<ScsaJourneyPage />} />
       <Route path="/curriculum/" element={<CurriculumPage />} />
       <Route path="/curriculum" element={<CurriculumPage />} />
+      <Route path="/curriculum/education-pathways/" element={<CurriculumPage />} />
+      <Route path="/curriculum/education-pathways" element={<CurriculumPage />} />
+      <Route path="/curriculum/learning-areas/" element={<CurriculumPage />} />
+      <Route path="/curriculum/learning-areas" element={<CurriculumPage />} />
+      <Route path="/curriculum/assessment-grading/" element={<CurriculumPage />} />
+      <Route path="/curriculum/assessment-grading" element={<CurriculumPage />} />
       <Route path="/wace" element={<WacePage />} />
       <Route path="/wace/" element={<WacePage />} />
       <Route path="/ausmat" element={<WacePage />} />

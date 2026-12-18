@@ -129,7 +129,19 @@ const routes = [
   { d: "M197 267 C 120 286 88 332 95 390", dur: "3.6s" },
 ];
 
-function Destination({ x, y, title, sub, icon }: { x: number; y: number; title: string; sub: string; icon: string }) {
+function Destination({ x, y, title, sub, icon, plain }: { x: number; y: number; title: string; sub: string; icon: string; plain?: boolean }) {
+  if (plain) {
+    // icon only, no caption
+    return (
+      <g className="v-pop">
+        <g className="g-card">
+          <circle cx={x} cy={y} r="30" className="v-box" />
+          <circle cx={x} cy={y} r="22" className="g-badge" />
+          <path d={icon} transform={`translate(${x - 12} ${y - 12})`} className="g-icon" />
+        </g>
+      </g>
+    );
+  }
   return (
     <g className="v-pop">
       <g className="g-card">
@@ -143,7 +155,7 @@ function Destination({ x, y, title, sub, icon }: { x: number; y: number; title: 
   );
 }
 
-function Globe() {
+function Globe({ plain }: { plain?: boolean }) {
   return (
     <>
       <defs>
@@ -199,14 +211,20 @@ function Globe() {
       <circle cx="240" cy="235" r="62" className="g-wave v-pulse" />
       <g className="v-pop">
         <circle cx="240" cy="235" r="53" className="g-hub" />
-        <path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Zm0-9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" transform="translate(228 195)" className="g-pin" />
-        <text x="240" y="244" className="v-title">Pakistan</text>
-        <text x="240" y="262" className="v-sub">start here</text>
+        {plain ? (
+          <path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Zm0-9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" transform="translate(240 235) scale(2.2) translate(-12 -12)" className="g-pin" />
+        ) : (
+          <>
+            <path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Zm0-9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" transform="translate(228 195)" className="g-pin" />
+            <text x="240" y="244" className="v-title">Pakistan</text>
+            <text x="240" y="262" className="v-sub">start here</text>
+          </>
+        )}
       </g>
 
-      <Destination x={240} y={42} title="Worldwide" sub="Universities" icon="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" />
-      <Destination x={385} y={418} title="Australia" sub="Universities" icon="M2 9l10-5 10 5-10 5L2 9Zm4 2.5V17c3 2.6 9 2.6 12 0v-5.5M22 9v6" />
-      <Destination x={95} y={418} title="Scholarships" sub="Eligible awards" icon="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm-3.5-1L7 22l5-3 5 3-1.5-8" />
+      <Destination plain={plain} x={240} y={plain ? 60 : 42} title="Worldwide" sub="Universities" icon="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" />
+      <Destination plain={plain} x={385} y={plain ? 400 : 418} title="Australia" sub="Universities" icon="M2 9l10-5 10 5-10 5L2 9Zm4 2.5V17c3 2.6 9 2.6 12 0v-5.5M22 9v6" />
+      <Destination plain={plain} x={95} y={plain ? 400 : 418} title="Scholarships" sub="Eligible awards" icon="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm-3.5-1L7 22l5-3 5 3-1.5-8" />
     </>
   );
 }
@@ -313,10 +331,11 @@ const labels: Record<VisualId, string> = {
   scholarship: "University scholarships and fee reductions",
 };
 
-export default function OpportunityVisual({ id }: { id: VisualId }) {
+/** plain: the globe without any captions (used on the WA Curriculum page) */
+export default function OpportunityVisual({ id, plain }: { id: VisualId; plain?: boolean }) {
   return (
     <div className="opx-visual" data-visual>
-      <svg viewBox="0 0 480 480" role="img" aria-label={labels[id]}>
+      <svg viewBox="0 0 480 480" {...(plain ? { "aria-hidden": true } : { role: "img", "aria-label": labels[id] })}>
         {id === "branch-parents" && (
           <Branch
             source={["Year 10", "SSC equiv."]}
@@ -339,7 +358,7 @@ export default function OpportunityVisual({ id }: { id: VisualId }) {
           />
         )}
         {id === "fields" && <Fields />}
-        {id === "globe" && <Globe />}
+        {id === "globe" && <Globe plain={plain} />}
         {id === "plan" && <Plan />}
         {id === "university" && <University />}
         {id === "atar" && <Atar />}
