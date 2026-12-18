@@ -81,14 +81,21 @@
 @media (prefers-reduced-motion: reduce) { .ib-root * { animation: none !important; } }
 
 /* two logos, joined */
-.ib-logos { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; }
+/* aligned to the top: SSC/HSSC hang under IBCC only, so the WAEN side must not drift down */
+.ib-logos { --ib-seal: clamp(132px, min(16vw, 29vh), 220px); display: flex; align-items: flex-start; justify-content: center; gap: 4px; width: 100%; }
 .ib-party { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; text-align: center; }
 .ib-party figcaption { display: flex; flex-direction: column; font-size: 0.8rem; color: var(--opx-ink-soft); max-width: 190px; }
 .ib-party figcaption strong { font-family: var(--opx-head); font-size: 1.15rem; font-weight: 900; color: var(--opx-ink); }
-.ib-logos .ib-seal { width: clamp(132px, min(16vw, 29vh), 220px); margin: 8px 0; }
+.ib-logos .ib-seal { width: var(--ib-seal); margin: 8px 0; }
+/* SSC / HSSC sit under the IBCC caption, sized to fit that column */
+.ib-party .ib-drop { height: clamp(14px, 2.4vh, 24px); }
+.ib-party .ib-pair { gap: 10px; }
+.ib-party .ib-chip--solid { min-width: 0; padding: 8px 18px; font-size: 0.82rem; }
+/* important abbreviations in the intro */
+.ib-abbr { font-weight: 800; color: var(--opx-violet); text-decoration: none; border-bottom: 2px solid rgba(179, 139, 77, 0.55); cursor: help; }
 .ib-seal--b .ib-orbit { animation-direction: reverse; }
 .ib-seal--b img { animation-delay: -2s; }
-.ib-link { position: relative; flex: 1; min-width: 28px; max-width: 80px; height: 3px; margin-bottom: 44px; background: repeating-linear-gradient(90deg, #a589cf 0 8px, transparent 8px 14px); animation: ib-march 0.8s linear infinite; }
+.ib-link { position: relative; flex: 1; min-width: 28px; max-width: 80px; height: 3px; margin-top: calc(8px + var(--ib-seal) / 2 - 1.5px); background: repeating-linear-gradient(90deg, #a589cf 0 8px, transparent 8px 14px); animation: ib-march 0.8s linear infinite; }
 .ib-link b { position: absolute; top: 50%; left: 0; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--opx-gold); box-shadow: 0 0 0 6px rgba(179, 139, 77, 0.22); animation: ib-go 2.2s ease-in-out infinite alternate; }
 @keyframes ib-march { to { background-position: 14px 0; } }
 @keyframes ib-go { to { left: 100%; } }
@@ -134,7 +141,7 @@
   .ib-countries { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .ib-frame, .ib-gallery, .ib-duo { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 420px) { .ib-logos .ib-seal { width: 118px; } .ib-link { min-width: 18px; } }
+@media (max-width: 420px) { .ib-logos { --ib-seal: 118px; } .ib-link { min-width: 18px; } }
 
 /* plane flying between the two countries */
 .ib-plane { position: relative; justify-self: center; width: 100%; height: 56px; display: grid; place-items: center; }

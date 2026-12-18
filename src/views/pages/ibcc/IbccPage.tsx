@@ -200,11 +200,11 @@ export default function IbccPage() {
             <Title as="h1" className="opx-title--hero" dark="Global Education." purple="Local Recognition." />
             <p className="opx-hero-intro" data-reveal>
               The Western Australian Curriculum pathway connects international learning with Pakistan's national
-              qualification framework through the Inter Boards Coordination Commission (IBCC).
+              qualification framework through the Inter Boards Coordination Commission (<abbr className="ib-abbr" title="Inter Boards Coordination Commission">IBCC</abbr>).
             </p>
             <p className="opx-hero-intro" data-reveal>
-              IBCC assesses eligible qualifications for equivalence with Pakistan's Secondary School Certificate (SSC)
-              and Higher Secondary School Certificate (HSSC), subject to prescribed academic and documentation
+              <abbr className="ib-abbr" title="Inter Boards Coordination Commission">IBCC</abbr> assesses eligible qualifications for equivalence with Pakistan's Secondary School Certificate (<abbr className="ib-abbr" title="Secondary School Certificate">SSC</abbr>)
+              and Higher Secondary School Certificate (<abbr className="ib-abbr" title="Higher Secondary School Certificate">HSSC</abbr>), subject to prescribed academic and documentation
               requirements.
             </p>
           </div>
@@ -217,7 +217,7 @@ export default function IbccPage() {
                   <span className="ib-orbit" aria-hidden="true"><i /><i /></span>
                   <img src={WAEN} alt="Western Australia Education Network (WAEN) Pakistan logo" />
                 </div>
-                <figcaption><strong>WAEN</strong>Western Australian Curriculum</figcaption>
+                <figcaption><strong>WAC</strong>Western Australian Curriculum</figcaption>
               </figure>
               <span className="ib-link" aria-hidden="true"><b /></span>
               <figure className="ib-party">
@@ -227,12 +227,12 @@ export default function IbccPage() {
                   <img src={LOGO} alt="Inter Boards Coordination Commission (IBCC) logo" width="512" height="512" />
                 </div>
                 <figcaption><strong>IBCC</strong>Equivalence in Pakistan</figcaption>
+                <span className="ib-drop" aria-hidden="true" />
+                <div className="ib-pair" data-reveal>
+                  <div className="ib-chip ib-chip--solid">SSC</div>
+                  <div className="ib-chip ib-chip--solid">HSSC</div>
+                </div>
               </figure>
-            </div>
-            <span className="ib-drop" aria-hidden="true" />
-            <div className="ib-pair" data-reveal>
-              <div className="ib-chip ib-chip--solid">SSC</div>
-              <div className="ib-chip ib-chip--solid">HSSC</div>
             </div>
           </div>
         </div>
