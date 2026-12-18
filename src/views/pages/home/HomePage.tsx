@@ -1428,7 +1428,9 @@ export default function HomePage() {
       <MainPillarsSection />
 
       <ThreeDSection />
-      <StatsSection />
+
+      {/* Curriculum Pathways cards, right after the 3D "Western Australian Difference" section */}
+      <HomePathways />
 
 
 
@@ -1441,8 +1443,6 @@ export default function HomePage() {
 
       <WAENSection partnerHref="/eoi-form/" />
 
-      {/* Education pathways: replaces the former Global Opportunities section */}
-      <HomePathways />
 
 
 
@@ -1451,6 +1451,9 @@ export default function HomePage() {
 
       {/* ── Modern SCSA Hero Showcase (Matching User Mockup) ── */}
       <SCSARedesignSection />
+
+      {/* Key numbers: 500,000+ students, 18+ countries, K-Y12, 40+ years (placed under the SCSA section) */}
+      <StatsSection />
 
       {/* ── Final CTA Banner: Let's Create Brighter Futures Together ── */}
       <section className="relative py-20 px-4 sm:px-8 overflow-hidden bg-white">

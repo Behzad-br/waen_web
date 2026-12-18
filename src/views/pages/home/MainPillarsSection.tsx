@@ -1,12 +1,11 @@
 import React, { useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { gsap, ScrollTrigger } from "../../../controllers/motion";
 
+// information cards only: they are not links
 interface Pillar {
   id: string;
   title: string;
   desc: string;
-  href: string;
   icon: React.ReactNode;
 }
 
@@ -15,7 +14,6 @@ const pillars: Pillar[] = [
     id: "affiliate",
     title: "Official Affiliate",
     desc: "WAEN serves as the official affiliate for Western Australian Curriculum pathways in Pakistan.",
-    href: "/what-is-waen/",
     icon: (
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10" />
@@ -28,7 +26,6 @@ const pillars: Pillar[] = [
     id: "curriculum",
     title: "Curriculum Readiness",
     desc: "WAEN helps schools prepare for successful adoption through structured academic and implementation support.",
-    href: "/curriculum/",
     icon: (
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -40,7 +37,6 @@ const pillars: Pillar[] = [
     id: "educator",
     title: "Educator Support",
     desc: "WAEN strengthens teacher readiness through orientation, guidance and continuous academic engagement.",
-    href: "/support/",
     icon: (
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -55,7 +51,6 @@ const pillars: Pillar[] = [
     id: "pathway",
     title: "Pathway Connection",
     desc: "WAEN helps connect schools and learners with recognized senior secondary and future study pathways.",
-    href: "/future-study/",
     icon: (
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
@@ -70,7 +65,7 @@ export default function MainPillarsSection() {
   const dockRef = useRef<HTMLDivElement | null>(null);
   const ambientGlowRef = useRef<HTMLDivElement | null>(null);
   const cardWrapRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const cardInnerRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const cardInnerRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // State for dynamic mouse-driven specular sheen on cards
   const [sheens, setSheens] = useState<{ x: number; y: number; active: boolean }[]>([
@@ -96,7 +91,7 @@ export default function MainPillarsSection() {
   }, []);
 
   // ── Desktop Interactive 3D Tilt & Specular Sheen ──
-  const handleCardMouseMove = (index: number, e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleCardMouseMove = (index: number, e: React.MouseEvent<HTMLDivElement>) => {
     const cardEl = cardInnerRefs.current[index];
     if (!cardEl) return;
 
@@ -264,6 +259,7 @@ export default function MainPillarsSection() {
             backdrop-filter: blur(24px) saturate(200%);
             -webkit-backdrop-filter: blur(24px) saturate(200%);
             text-decoration: none;
+            cursor: default;
             overflow: hidden;
             transform-style: preserve-3d;
             transition: box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
@@ -417,10 +413,8 @@ export default function MainPillarsSection() {
               }}
             >
               <div className="main-pillar-glow" />
-              <Link
-                to={pillar.href}
+              <div
                 className="main-pillar-card"
-                data-magnetic
                 ref={(el) => {
                   cardInnerRefs.current[index] = el;
                 }}
@@ -437,25 +431,10 @@ export default function MainPillarsSection() {
 
                 <div className="main-pillar-top">
                   <div className="main-pillar-icon-box">{pillar.icon}</div>
-                  <div className="main-pillar-arrow-btn">
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </div>
                 </div>
                 <h3 className="main-pillar-title">{pillar.title}</h3>
                 <p className="main-pillar-desc">{pillar.desc}</p>
-              </Link>
+              </div>
             </div>
           ))}
         </div>
