@@ -1,4 +1,4 @@
-import React, { useRef, useLayoutEffect, useState } from 'react';
+import React, { useRef, useLayoutEffect, useState, Suspense } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Html, Sphere, Float, Text3D, Text, Ring, Environment, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
@@ -305,7 +305,7 @@ export default function ThreeDSection() {
       </div>
 
       <p style={{ position: 'absolute', left: '50%', bottom: '22px', transform: 'translateX(-50%)', zIndex: 10, width: 'min(760px, calc(100% - 190px))', margin: 0, padding: '13px 22px', borderRadius: '999px', border: '1px solid #e6d8f8', background: 'rgba(255,255,255,0.95)', boxShadow: '0 18px 34px -24px rgba(76,29,149,0.7)', textAlign: 'center', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900, fontSize: 'clamp(0.64rem, 1.15vw, 0.92rem)', letterSpacing: '0.08em', lineHeight: 1.45, color: '#4c1d95', pointerEvents: 'none' }}>
-        THE DISTINCTIVE FEATURES OF THE WESTERN AUSTRALIAN CURRICULUM
+        DISTINCTIVE FEATURES OF THE WESTERN AUSTRALIAN CURRICULUM
       </p>
 
       {/* Progress Indicator UI */}
@@ -340,9 +340,11 @@ export default function ThreeDSection() {
         {/* Atmospheric Fog */}
         <fog attach="fog" args={['#fdfbfe', 15, 50]} />
 
-        <>
+        {/* Own Suspense inside the Canvas: while textures load, the suspension must stay in here.
+            If it escapes, R3F suspends the outer React tree and its cleanup kills the WebGL context (blank canvas). */}
+        <Suspense fallback={null}>
           <CameraRig progress={progress} />
-          
+
           <CentralGlobe />
 
           {/* Station 1 */}
@@ -381,10 +383,12 @@ export default function ThreeDSection() {
             symbol={<IconMedallion src="/assets/icons/kangaroo.svg" />}
           />
 
-        </>
+        </Suspense>
         
-        {/* Soft realistic lighting reflections */}
-        <Environment preset="city" />
+        {/* Soft realistic lighting reflections (local HDR; own Suspense so it never blocks the scene) */}
+        <Suspense fallback={null}>
+          <Environment files="/assets/hdri/potsdamer_platz_1k.hdr" />
+        </Suspense>
       </Canvas>
     </section>
     </div>
