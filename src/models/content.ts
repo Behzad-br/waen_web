@@ -892,22 +892,3 @@ export const redirectMap: Record<string, string> = {
   "/free-consultant/": "/contact-us/",
   "/author/": "/",
 };
-
-export const preloadAssets = [
-  "/assets/waen-logo.png",
-  "/assets/waen-logo-full.png",
-  "/assets/hero-student.webp",
-  "/assets/au-kids-classroom.webp",
-  "/assets/au-kids-courtyard.webp",
-  "/assets/au-kids-kindergarten.webp",
-  "/assets/atmosphere-hall.webp",
-  "/assets/atmosphere-study.webp",
-  "/assets/hero-classroom.webp",
-  "/assets/service-curriculum.webp",
-  "/assets/service-language.webp",
-  "/assets/service-partnerships.webp",
-  "/assets/service-culture.webp",
-  "/assets/zahoor-elahi.png",
-  "/assets/saleem-shaheen.jpg",
-  "/assets/gulsana-mansha.jpg",
-];

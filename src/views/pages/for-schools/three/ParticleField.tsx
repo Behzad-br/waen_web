@@ -2,7 +2,7 @@
 
 // Drifting particle field — a GPU point cloud (custom shader) that waves and drifts and
 // reacts to scroll progress, suggesting people moving through the space.
-import { useRef, useMemo, useEffect } from "react";
+import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { scrollState } from "../../../../controllers/for-schools/scrollStore";

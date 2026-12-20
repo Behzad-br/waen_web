@@ -55,7 +55,11 @@ export default function HeroGlobe3D({ mouseOffset = { x: 0, y: 0 } }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId;
+    let animationFrameId = 0;
+    let visible = true;
+    let frame = 0;
+    // phones/tablets draw every other frame (30fps) and advance twice as far, so the motion keeps its speed
+    const step = window.matchMedia("(pointer: coarse)").matches ? 2 : 1;
     let cssW = 0;
     let cssH = 0;
     let dpr = 1;
@@ -65,7 +69,7 @@ export default function HeroGlobe3D({ mouseOffset = { x: 0, y: 0 } }) {
 
     const handleResize = () => {
       const rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, step === 2 ? 1.5 : 2);
       cssW = rect.width;
       cssH = rect.height;
       canvas.width = Math.round(cssW * dpr);
@@ -136,6 +140,15 @@ export default function HeroGlobe3D({ mouseOffset = { x: 0, y: 0 } }) {
     };
 
     const render = () => {
+      if (!visible) {
+        animationFrameId = 0;
+        return;
+      }
+      frame += 1;
+      if (frame % step) {
+        animationFrameId = requestAnimationFrame(render);
+        return;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cssW, cssH);
 
@@ -158,7 +171,7 @@ export default function HeroGlobe3D({ mouseOffset = { x: 0, y: 0 } }) {
         .translate([cx, cy])
         .rotate([-lon0, -lat0, 0]);
 
-      pulse += 0.035;
+      pulse += 0.035 * step;
 
       // ── 0. Soft grounding shadow beneath complete globe ──
       const shadowGrad = ctx.createRadialGradient(cx, cy + R * 0.96, R * 0.05, cx, cy + R * 0.96, R * 0.7);
@@ -335,7 +348,7 @@ export default function HeroGlobe3D({ mouseOffset = { x: 0, y: 0 } }) {
       ctx.restore();
 
       if (!shouldReduceMotion) {
-        phase += 0.0045;
+        phase += 0.0045 * step;
       }
 
       animationFrameId = requestAnimationFrame(render);
@@ -343,7 +356,15 @@ export default function HeroGlobe3D({ mouseOffset = { x: 0, y: 0 } }) {
 
     render();
 
+    // the globe is only drawn while it is on screen
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !animationFrameId) animationFrameId = requestAnimationFrame(render);
+    });
+    observer.observe(canvas);
+
     return () => {
+      observer.disconnect();
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animationFrameId);
     };

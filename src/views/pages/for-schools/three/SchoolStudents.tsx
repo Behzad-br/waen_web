@@ -64,7 +64,6 @@ function WalkingStudent({
     // Ping-pong or continuous walk along heading
     const forward = cycle < pathLength;
     const progress = forward ? cycle : pathLength * 2 - cycle;
-    const dir = forward ? 1 : -1;
 
     const angle = heading + (forward ? 0 : Math.PI);
     const walkX = x + Math.sin(angle) * progress;

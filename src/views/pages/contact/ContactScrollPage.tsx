@@ -1,4 +1,4 @@
-import { type FormEvent, Fragment, type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react";
+import { type FormEvent, Fragment, type PointerEvent as ReactPointerEvent, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "../../../controllers/motion";
 import { Metadata } from "../../components/Pages";
 import { useSound } from "../../components/Systems";

@@ -123,13 +123,6 @@
   margin-bottom: 12px;
 }
 
-.ct-cinematic-body .eyebrow .eyebrow-line {
-  display: inline-block;
-  flex: 0 0 30px;
-  height: 2px;
-  background: var(--gradient-gold);
-}
-
 .ct-cinematic-body .hero-copy h1 {
   font-weight: 830;
   line-height: 0.99;
@@ -349,25 +342,6 @@
   margin: 0 auto;
 }
 
-.ct-cinematic-body .group-intro .group-label {
-  color: var(--waen-purple);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 750;
-  margin-bottom: 24px;
-  display: flex;
-  gap: 15px;
-  align-items: center;
-}
-
-.ct-cinematic-body .group-intro .group-label:before {
-  content: "";
-  height: 2px;
-  width: 32px;
-  background: var(--gradient-gold);
-}
-
 .ct-cinematic-body .group-intro h2 {
   font-size: clamp(47px, 7.6vw, 100px);
   line-height: 1.07;
@@ -501,25 +475,6 @@
   will-change: opacity, transform;
 }
 
-.ct-cinematic-body .person-meta {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  color: var(--waen-purple);
-  font-size: 11px;
-  line-height: 1.6;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  font-weight: 750;
-}
-
-.ct-cinematic-body .meta-line {
-  width: 30px;
-  height: 2px;
-  background: var(--gradient-gold);
-  flex-shrink: 0;
-}
-
 .ct-cinematic-body .person-copy h3 {
   font-weight: 790;
   font-size: clamp(49px, 5vw, 85px);
@@ -543,10 +498,6 @@
   font-style: italic;
   color: var(--plum);
   margin-top: 13px;
-}
-
-.ct-cinematic-body .person-divider {
-  display: none;
 }
 
 .ct-cinematic-body .person-bio-card {
@@ -995,9 +946,6 @@
   .ct-cinematic-body .person-copy h3 {
     font-size: clamp(44px, 11vw, 65px);
   }
-  .ct-cinematic-body .person-meta {
-    font-size: 9px;
-  }
   .ct-cinematic-body .person-specialty {
     font-size: 19px;
   }
@@ -1009,9 +957,6 @@
   .ct-cinematic-body .person-bio {
     font-size: 14px;
     line-height: 1.75;
-  }
-  .ct-cinematic-body .person-divider {
-    margin: 24px 0;
   }
   .ct-cinematic-body .closing h2 {
     font-size: clamp(44px, 11.4vw, 67px);

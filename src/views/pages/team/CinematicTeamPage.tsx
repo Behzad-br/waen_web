@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import zahoorImg from "../../../assets/team/zahoor-elahi.webp";
 import saleemImg from "../../../assets/team/saleem-shaheen.webp";

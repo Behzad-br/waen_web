@@ -20,34 +20,6 @@
 //  TYPES
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** A single line of a scroll-panel heading. `accent: true` renders it in the
- *  accent colour + italic — use it for the one line you want to land hardest. */
-export interface HeadingLine {
-  text: string;
-  accent?: boolean;
-}
-
-/** One scroll-driven text panel. `start`/`end` are scroll progress (0–1) —
- *  the panel fades in at `start` and out at `end`. Windows may not overlap
- *  unless you want two panels on screen at once. */
-export interface CopyPanel {
-  id: string;
-  start: number;
-  end: number;
-  /** Horizontal alignment of the panel within the viewport. */
-  align: "center" | "left" | "right";
-  /** Vertical alignment of the panel within the viewport. */
-  valign: "top" | "center" | "bottom";
-  /** Heading lines, rendered stacked. */
-  lines: HeadingLine[];
-  /** Optional small uppercase caption under the heading. */
-  caption?: string;
-  /** Optional thin glowing rule above the heading. */
-  rule?: boolean;
-  /** Renders as one large centred paragraph instead of stacked headings. */
-  variant?: "stack" | "statement";
-}
-
 export interface GalleryImage {
   /** Path under /public — e.g. "/gallery/placeholder-01.svg". */
   src: string;
@@ -124,16 +96,6 @@ export const brand = {
   locationCode: "PAKISTAN",
 } as const;
 
-export const seo = {
-  url: "https://waen.com.au",
-  description: "Schools in Pakistan can explore opportunities to deliver authorised Western Australian Curriculum programmes through the School Curriculum and Standards Authority (SCSA).",
-  keywords: ["WAEN", "WA Curriculum School", "Western Australian Curriculum", "SCSA", "WACE", "Pakistan"],
-  ogImage: "/og-image.svg",
-  ogImageAlt: "Western Australia Education Network — For Schools",
-  themeColor: "#6E308F",
-  indexable: false, // Preview; set true only once integrated and approved for publication.
-} as const;
-
 export const nav = {
   links: [
     { label: "Framework", target: 0.18, from: 0.0, to: 0.25 },
@@ -155,56 +117,6 @@ export const hero = {
   wordmark: "Become a Partner School",
   tagline: "",
 } as const;
-
-export const copyPanels: CopyPanel[] = [
-  {
-    id: "intro", start: 0.12, end: 0.22,
-    align: "left", valign: "bottom", rule: true,
-    lines: [
-      { text: "Bring Western Australian" },
-      { text: "Education to Your" },
-      { text: "Institution.", accent: true },
-    ],
-    caption: "SCHOOLS IN PAKISTAN · SCSA PROCESSES",
-  },
-  {
-    id: "programmes", start: 0.24, end: 0.37,
-    align: "right", valign: "center", rule: true,
-    lines: [
-      { text: "Kindergarten–Year 8" },
-      { text: "Years 9–10" },
-      { text: "Years 11–12 (WACE)", accent: true },
-    ],
-    caption: "DEPENDING ON PROGRAMME AVAILABILITY AND SCSA AUTHORISATION",
-  },
-  {
-    id: "affiliation-journey", start: 0.39, end: 0.49,
-    align: "center", valign: "center", rule: false,
-    lines: [
-      { text: "A Structured Journey" },
-      { text: "from Initial Enquiry" },
-      { text: "to Authorization.", accent: true },
-    ],
-  },
-  {
-    id: "academic-support", start: 0.64, end: 0.73,
-    align: "left", valign: "center", rule: true,
-    lines: [
-      { text: "Institutional Coordination." },
-      { text: "Professional Learning." },
-      { text: "Academic Standards.", accent: true },
-    ],
-    caption: "WAEN PAKISTAN · SCSA INTERNATIONAL",
-  },
-  {
-    id: "network", start: 0.74, end: 0.89,
-    align: "center", valign: "center", variant: "statement",
-    lines: [
-      { text: "Connecting Leading Schools" },
-      { text: "with Western Australian Curriculum.", accent: true },
-    ],
-  },
-];
 
 // Floating gallery image stack removed per user request
 const galleryImages: GalleryImage[] = [];

@@ -1,8 +1,7 @@
-﻿/* ══════════════════════════════════════════════════════════════
+/* ══════════════════════════════════════════════════════════════
    WAEN · OPPORTUNITIES — single scroll-driven page
    Headings: heavy Inter, dark + purple halves, soft shadow and shine.
    ══════════════════════════════════════════════════════════════ */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap");
 
 .opx-root {
   --opx-cream: #fcfafd;
@@ -81,6 +80,11 @@
 
 .opx-title--light .opx-wi--purple {
   background-image: linear-gradient(110deg, #cdb4f5 0%, #cdb4f5 44%, #fff 50%, #cdb4f5 56%, #cdb4f5 100%);
+}
+
+/* the moving shine repaints every word on each frame; phones and tablets show the still gradient */
+@media (hover: none), (max-width: 900px) {
+  .opx-wi { animation: none; }
 }
 
 @keyframes opx-shine {
@@ -287,11 +291,6 @@
 .v-orbit { fill: none; stroke: rgba(91, 52, 144, 0.25); stroke-width: 1.5; stroke-dasharray: 4 10; transform-box: fill-box; transform-origin: center; }
 .v-spin { animation: opx-spin 30s linear infinite; }
 .v-spin-back { animation: opx-spin 22s linear infinite reverse; }
-
-.v-sphere { fill: #f1eafb; stroke: rgba(91, 52, 144, 0.35); stroke-width: 1.5; }
-.v-grid { fill: none; stroke: rgba(91, 52, 144, 0.18); stroke-width: 1; }
-.v-meridian { transform-box: fill-box; transform-origin: center; animation: opx-meridian 6s ease-in-out infinite alternate; }
-@keyframes opx-meridian { to { transform: scaleX(0.35); } }
 
 .v-dot { fill: #5b3490; stroke: #fff; stroke-width: 3; }
 .v-tick { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }

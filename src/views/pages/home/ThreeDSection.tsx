@@ -1,6 +1,6 @@
 import React, { useRef, useLayoutEffect, useState, Suspense } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Html, Sphere, Float, Text3D, Text, Ring, Environment, useTexture } from '@react-three/drei';
+import { Html, Float, Environment, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 
 // -----------------------------------------------------
@@ -108,9 +108,9 @@ const Station = ({ position, rotation, num, title, desc, symbol }: StationProps)
         <Html position={[0, -0.4, 1.5]} transform distanceFactor={5} zIndexRange={[100, 0]}>
           <div style={{
             width: '320px',
-            background: 'rgba(255, 255, 255, 0.8)',
-            backdropFilter: 'blur(24px)',
-            WebkitBackdropFilter: 'blur(24px)',
+            // solid glass instead of backdrop blur: these panels move every frame, and a blur
+            // behind a moving 3D-transformed element is repainted every frame
+            background: 'rgba(255, 255, 255, 0.94)',
             borderRadius: '24px',
             padding: '24px',
             boxShadow: '0 20px 40px rgba(107, 70, 193, 0.15), 0 0 0 1px rgba(255,255,255,1) inset',
@@ -258,7 +258,6 @@ export default function ThreeDSection() {
       
       {/* Static Header UI */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@800;900&display=swap');
         .waen-title-wrap { position: relative; display: inline-block; filter: drop-shadow(0 3px 3px rgba(91, 52, 144, 0.22)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18)); }
         .waen-title {
           margin: 0;
@@ -294,6 +293,9 @@ export default function ThreeDSection() {
           background-image: linear-gradient(110deg, #5b3490 0%, #5b3490 44%, #7d52b8 48.5%, #b79be0 50%, #7d52b8 51.5%, #5b3490 56%, #5b3490 100%);
         }
         @keyframes waenShine { 0% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
+        @media (hover: none), (max-width: 900px) {
+          .waen-title .blk, .waen-title .pur { animation: none; background-position: 50% 0; }
+        }
       `}</style>
       <div ref={titleRef} style={{ position: 'absolute', top: 0, left: 0, width: '100%', zIndex: 10, textAlign: 'center', padding: '92px 20px 20px', pointerEvents: 'none', willChange: 'opacity, transform, filter' }}>
         <div className="waen-title-wrap">

@@ -45,7 +45,7 @@ export default function Footer() {
         {/* Right: Social Media Icon Buttons */}
         <div className="flex items-center gap-3.5" aria-label="Social media links">
           <a
-            href="https://facebook.com"
+            href="https://www.facebook.com/share/1HMWXraBTa/"
             target="_blank"
             rel="noopener noreferrer"
             className="w-11 h-11 rounded-xl bg-[#181818] border border-[#282828] text-gray-300 flex items-center justify-center transition-all duration-200 hover:bg-[#7c3aed] hover:border-[#7c3aed] hover:text-white hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(124,58,237,0.4)] no-underline"
@@ -56,7 +56,7 @@ export default function Footer() {
             </svg>
           </a>
           <a
-            href="https://instagram.com"
+            href="https://www.instagram.com/waen.pakistan/"
             target="_blank"
             rel="noopener noreferrer"
             className="w-11 h-11 rounded-xl bg-[#181818] border border-[#282828] text-gray-300 flex items-center justify-center transition-all duration-200 hover:bg-[#7c3aed] hover:border-[#7c3aed] hover:text-white hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(124,58,237,0.4)] no-underline"

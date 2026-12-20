@@ -1,4 +1,4 @@
-﻿import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { gsap, ScrollTrigger, useGSAP } from "../../../controllers/motion";
 import {
@@ -22,13 +22,6 @@ function sectionFromPath(pathname: string): SectionId {
   if (pathname.includes("/faqs")) return "faqs";
   return "overview";
 }
-
-const sections: { id: SectionId; label: string; to: string }[] = [
-  { id: "overview", label: "Overview", to: "/opportunities/" },
-  { id: "parents", label: "For Parents", to: "/opportunities/parents/" },
-  { id: "students", label: "For Students", to: "/opportunities/students/" },
-  { id: "faqs", label: "FAQs", to: "/opportunities/faqs/" },
-];
 
 /* ───────────────────────── heading ───────────────────────── */
 

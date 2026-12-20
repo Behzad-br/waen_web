@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./WaenFooter.css";
 
@@ -50,7 +50,7 @@ export default function WaenFooter() {
         {/* Right: Social Media Icon Buttons */}
         <div className="waen-sitefooter__social" aria-label="Social media links">
           <a
-            href="https://facebook.com"
+            href="https://www.facebook.com/share/1HMWXraBTa/"
             target="_blank"
             rel="noopener noreferrer"
             
@@ -61,7 +61,7 @@ export default function WaenFooter() {
             </svg>
           </a>
           <a
-            href="https://instagram.com"
+            href="https://www.instagram.com/waen.pakistan/"
             target="_blank"
             rel="noopener noreferrer"
             

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { gsap, ScrollTrigger } from "../../../controllers/motion";
+import { gsap } from "../../../controllers/motion";
 
 // information cards only: they are not links
 interface Pillar {
@@ -394,8 +394,10 @@ export default function MainPillarsSection() {
           .main-pillars-section .main-pillar-card { background: linear-gradient(135deg, rgba(88, 44, 131, 0.94) 0%, rgba(88, 44, 131, 0.9) 55%, rgba(88, 44, 131, 0.96) 100%); backdrop-filter: blur(18px) saturate(185%); -webkit-backdrop-filter: blur(18px) saturate(185%); border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 0 22px 40px -18px rgba(88, 44, 131, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 0 28px rgba(255, 255, 255, 0.1); }
           .main-pillars-section .main-pillar-card:hover { background: linear-gradient(135deg, rgba(104, 54, 152, 0.96) 0%, rgba(88, 44, 131, 0.94) 100%); border-color: rgba(255, 255, 255, 0.8); }
           .main-pillars-section .main-pillar-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 28%, transparent 29%, transparent 100%); }
-          .main-pillars-section .main-pillar-card::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: -75%; width: 40%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent); transform: skewX(-18deg); animation: glassSweep 5.5s ease-in-out infinite; }
-          @keyframes glassSweep { 0%, 55% { left: -75%; } 90%, 100% { left: 145%; } }
+          .main-pillars-section .main-pillar-card::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 40%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent); transform: translateX(-187.5%) skewX(-18deg); animation: glassSweep 5.5s ease-in-out infinite; }
+          @keyframes glassSweep { 0%, 55% { transform: translateX(-187.5%) skewX(-18deg); } 90%, 100% { transform: translateX(362.5%) skewX(-18deg); } }
+          /* phones and tablets: the cards are nearly opaque, so the frosted blur is dropped; it had to be redrawn every frame over the drifting glow */
+          @media (hover: none), (max-width: 900px) { .main-pillars-section .main-pillar-card { backdrop-filter: none; -webkit-backdrop-filter: none; } }
           .main-pillars-section .main-pillar-card p, .main-pillars-section .main-pillar-card h3 { text-shadow: 0 1px 3px rgba(20, 6, 45, 0.5); }
           @media (prefers-reduced-motion: reduce) { .main-pillars-section .main-pillars-grid::before, .main-pillars-section .main-pillars-grid::after, .main-pillars-section .main-pillar-card::after { animation: none; } }
         `}

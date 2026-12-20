@@ -6,7 +6,6 @@
 .cu-eyebrow { justify-content: center; }
 .cu-lead { text-wrap: balance; max-width: 800px; margin: 0 auto 12px; font-size: clamp(1.02rem, 1.25vw, 1.16rem); line-height: 1.7; color: var(--opx-ink-soft); }
 .cu-lead strong { color: var(--opx-violet); }
-.cu-gap { margin-top: clamp(70px, 11vh, 110px); }
 .cu-note { max-width: 880px; margin: 40px auto 0; padding: 16px 22px; border-left: 3px solid var(--opx-gold); border-radius: 0 16px 16px 0; background: rgba(179, 139, 77, 0.1); line-height: 1.65; color: var(--opx-ink-soft); }
 
 /* ───── hero: turning 3D cube ───── */

@@ -5,7 +5,6 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
-import HomePage from "./views/pages/home/HomePage";
 import {
   ContentPage,
   Metadata,
@@ -24,19 +23,26 @@ import {
 import { pageBySlug, pages, redirectMap } from "./models/content";
 import { SmoothScroll } from "./controllers/smooth";
 import PageSkyline from "./views/components/PageSkyline";
-const WaenAboutApp = lazy(() => import("./views/pages/about/App"));
-const CurriculumPage = lazy(() => import("./views/pages/curriculum/CurriculumScrollPage"));
-const Skiper39 = lazy(() => import("./views/components/Skiper39"));
-const ContactScrollPage = lazy(() => import("./views/pages/contact/ContactScrollPage"));
-const SchoolEoiPage = lazy(() => import("./views/pages/eoi/SchoolEoiPage"));
-const CeoMessagePage = lazy(() => import("./views/pages/ceo/CeoMessagePage"));
-const OpportunitiesScrollPage = lazy(() => import("./views/pages/opportunities/OpportunitiesScrollPage"));
-const ForSchoolsPage = lazy(() => import("./views/pages/for-schools/ForSchoolsPage"));
-const IbccPage = lazy(() => import("./views/pages/ibcc/IbccPage"));
-const ScsaJourneyPage = lazy(() => import("./views/pages/scsa/ScsaJourneyPage"));
 import AboutHeader from "./views/components/AboutHeader";
 import CurriculumHeader from "./views/components/CurriculumHeader";
-const WacePage = lazy(() => import("./views/pages/wace/WacePage"));
+import { pageLoaders, prefetchLightPages } from "./controllers/pageLoaders";
+import { useAnimationGate } from "./controllers/animationGate";
+
+// When the site is opened on the home page, its code starts downloading immediately.
+if (window.location.pathname === "/") void pageLoaders.home();
+
+const HomePage = lazy(pageLoaders.home);
+const WaenAboutApp = lazy(pageLoaders.about);
+const CurriculumPage = lazy(pageLoaders.curriculum);
+const CommunityPage = lazy(pageLoaders.community);
+const ContactScrollPage = lazy(pageLoaders.contact);
+const SchoolEoiPage = lazy(pageLoaders.eoi);
+const CeoMessagePage = lazy(pageLoaders.ceo);
+const OpportunitiesScrollPage = lazy(pageLoaders.opportunities);
+const ForSchoolsPage = lazy(pageLoaders.forSchools);
+const IbccPage = lazy(pageLoaders.ibcc);
+const ScsaJourneyPage = lazy(pageLoaders.scsa);
+const WacePage = lazy(pageLoaders.wace);
 const SiteChat = lazy(() => import("./views/components/chat/SiteChat"));
 
 function RoyalShell() {
@@ -291,10 +297,10 @@ function AppRoutes() {
       <Route path="/pathways" element={<IbccPage />} />
       <Route path="/education-pathways/" element={<IbccPage />} />
       <Route path="/education-pathways" element={<IbccPage />} />
-      <Route path="/crowd" element={<Skiper39 />} />
-      <Route path="/crowd/" element={<Skiper39 />} />
-      <Route path="/community" element={<Skiper39 />} />
-      <Route path="/community/" element={<Skiper39 />} />
+      <Route path="/crowd" element={<CommunityPage />} />
+      <Route path="/crowd/" element={<CommunityPage />} />
+      <Route path="/community" element={<CommunityPage />} />
+      <Route path="/community/" element={<CommunityPage />} />
       {contentPages.map((page) => (
         <Route
           path={`/${page.slug}/`}
@@ -337,42 +343,9 @@ function AppRoutes() {
   );
 }
 
-// Warm up the other pages in the background once the first page has loaded,
-// so opening them later (especially the 3D For Schools page) feels instant.
-function usePreloadPages() {
-  useEffect(() => {
-    const loaders = [
-      () => import("./views/pages/for-schools/ForSchoolsPage"),
-      () => import("./views/pages/curriculum/CurriculumScrollPage"),
-      () => import("./views/pages/opportunities/OpportunitiesScrollPage"),
-      () => import("./views/pages/about/App"),
-      () => import("./views/pages/scsa/ScsaJourneyPage"),
-      () => import("./views/pages/wace/WacePage"),
-      () => import("./views/pages/ibcc/IbccPage"),
-      () => import("./views/pages/contact/ContactScrollPage"),
-      () => import("./views/pages/eoi/SchoolEoiPage"),
-      () => import("./views/pages/ceo/CeoMessagePage"),
-    ];
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (conn?.saveData) return;
-    let cancelled = false;
-    const idle = (cb: () => void) =>
-      "requestIdleCallback" in window
-        ? (window as Window & { requestIdleCallback: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback(cb, { timeout: 4000 })
-        : setTimeout(cb, 1500);
-    const run = (i: number) => {
-      if (cancelled || i >= loaders.length) return;
-      loaders[i]().catch(() => {}).finally(() => idle(() => run(i + 1)));
-    };
-    const start = window.setTimeout(() => idle(() => run(0)), 2500);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(start);
-    };
-  }, []);
-}
 export default function App() {
-  usePreloadPages();
+  useEffect(() => prefetchLightPages(), []);
+  useAnimationGate();
   return (
     <SoundProvider>
       <SmoothScroll>
