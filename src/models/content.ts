@@ -121,10 +121,16 @@ export const nav: NavGroup[] = [
 
 export const contact = {
   email: "info@waen.com.au",
-  hours: {
-    weekday: "Monday–Friday · 9:00 AM–5:00 PM",
-    weekend: "Saturday–Sunday · 10:00 AM–6:00 PM",
-  },
+  /* email cards at the foot of the contact page */
+  mailCards: [
+    { label: "Email", address: "info@waen.com.au" },
+    { label: "SCSA email", address: "info@scsa.wa.edu.au" },
+  ],
+  /* office-hour blocks on the contact page; start/span (hours) draw the clock arc */
+  hours: [
+    { title: "SCSA office hours", days: "Monday–Friday", open: "8:00 AM", close: "4:30 PM", start: 8, span: 8.5 },
+    { title: "WAEN office hours", days: "Monday–Saturday", open: "10:00 AM", close: "7:00 PM", start: 10, span: 9 },
+  ],
   offices: [
     {
       city: "Gujranwala",
@@ -149,6 +155,19 @@ export const contact = {
       address: "Call the WAEN information line for the current meeting location.",
     },
   ],
+};
+
+/** Meeting booking on the contact page: requests are emailed to this address. */
+export const meeting = {
+  email: "hira.zulfiqar@waen.com.au",
+  timeZone: "Asia/Karachi",
+  zoneLabel: "Pakistan time, PKT",
+  slotMinutes: 30,
+  /** bookable hours follow WAEN office hours (Mon–Sat 10 AM–7 PM): [open, close] in 24h clock per weekday, Sunday = 0; null = closed */
+  hours: [null, [10, 19], [10, 19], [10, 19], [10, 19], [10, 19], [10, 19]] as ([number, number] | null)[],
+  /** how far ahead a meeting can be booked, and the shortest notice */
+  daysAhead: 60,
+  minNoticeMinutes: 60,
 };
 
 export const learningAreas = [

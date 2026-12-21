@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { BadgeCheck, CircleCheck, Globe2, GraduationCap, HandCoins, Trophy } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP } from "../../../controllers/motion";
 import {
   faqCta,
@@ -10,6 +11,7 @@ import {
   type OppAudiencePage,
   type OppChapter,
   type OppCta,
+  type ScholarshipInfo,
 } from "../../../models/opportunitiesScrollData";
 import OpportunityVisual, { PathwayIcon } from "./OpportunityVisuals";
 import "./OpportunitiesScrollPage.css";
@@ -239,6 +241,53 @@ function JourneyMap() {
   );
 }
 
+/** Scholarships chapter: the Premier's award, opportunities beyond Australia, and the closing line. */
+function Scholarships({ info }: { info: ScholarshipInfo }) {
+  const [before, after] = info.award.title.split(info.award.highlight);
+  return (
+    <>
+      <div className="opx-sch">
+        <article className="opx-sch-card opx-sch-card--premier" data-reveal>
+          <span className="opx-sch-icon opx-sch-icon--gold" aria-hidden="true"><Trophy /></span>
+          <div className="opx-sch-body">
+            <h3 className="opx-sch-award">
+              {before}<strong>{info.award.highlight}</strong>{after}
+            </h3>
+            <p>{info.award.text}</p>
+          </div>
+        </article>
+        <article className="opx-sch-card opx-sch-card--beyond" data-reveal>
+          <span className="opx-sch-icon" aria-hidden="true">
+            <Globe2 />
+            <i><GraduationCap /></i>
+          </span>
+          <div className="opx-sch-body">
+            <h3>{info.beyond.title}</h3>
+            <p>{info.beyond.text}</p>
+            <p className="opx-sch-listintro">{info.beyond.listIntro}</p>
+            <ul className="opx-sch-list">
+              {info.beyond.list.map((item) => (
+                <li key={item}><CircleCheck aria-hidden="true" />{item}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+        <article className="opx-sch-card" data-reveal>
+          <span className="opx-sch-icon" aria-hidden="true">
+            <HandCoins />
+            <i><BadgeCheck /></i>
+          </span>
+          <div className="opx-sch-body">
+            <h3>{info.rewarding.title}</h3>
+            <p>{info.rewarding.text}</p>
+          </div>
+        </article>
+      </div>
+      <p className="opx-sch-closing" data-reveal>{info.closing}</p>
+      <p className="opx-sch-foot" data-reveal><span>{info.disclaimer}</span></p>
+    </>
+  );
+}
 function Chapter({ chapter, audience, index }: { chapter: OppChapter; audience: string; index: number }) {
   const isPathways = chapter.layout === "pathways";
   const [dark, purple] = splitTitle(chapter.title);
@@ -258,7 +307,17 @@ function Chapter({ chapter, audience, index }: { chapter: OppChapter; audience: 
       className={`opx-chapter ${index % 2 === 1 ? "is-flipped" : ""} ${isPathways ? "is-pathways" : ""}`}
       id={`${audience}-${chapter.num}`}
     >
-      {isPathways ? (
+      {chapter.layout === "scholarships" && chapter.scholarships ? (
+        <div className="opx-wrap">
+          <div className="opx-sch-head">
+            {head}
+            {chapter.lead.map((p) => (
+              <p className="opx-lead" data-reveal key={p}>{p}</p>
+            ))}
+          </div>
+          <Scholarships info={chapter.scholarships} />
+        </div>
+      ) : isPathways ? (
         <>
           <div className="opx-wrap opx-center">
             {head}

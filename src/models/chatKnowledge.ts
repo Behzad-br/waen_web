@@ -35,7 +35,7 @@ const topics: Topic[] = [
   },
   {
     keywords: ["hours", "timing", "timings", "time", "open", "waqt", "weekend", "sunday", "saturday"],
-    text: `Office hours:\n• ${contact.hours.weekday}\n• ${contact.hours.weekend}`,
+    text: `Office hours:\n${contact.hours.map((h) => `• ${h.title}: ${h.days} · ${h.open}–${h.close}`).join("\n")}`,
     links: [toContact],
   },
   {

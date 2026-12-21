@@ -590,19 +590,12 @@ body.royal-on .story-path {
   pointer-events: none;
 }
 
-.story-path-stop:hover .story-path-card,
-.story-path-stop.is-on .story-path-card {
+.story-path-stop:hover .story-path-card {
   border-color: var(--stop-colour, var(--royal-gold));
   box-shadow:
     0 22px 44px rgb(0 0 0 / 36%),
     0 0 0 1px var(--stop-colour, var(--royal-gold)),
     0 0 28px rgb(212 175 106 / 16%);
-}
-
-.story-path-stop.is-on .story-path-node {
-  background: var(--stop-colour, var(--royal-gold));
-  color: var(--royal-void);
-  box-shadow: 0 0 22px rgb(212 175 106 / 45%);
 }
 
 .story-path-media {

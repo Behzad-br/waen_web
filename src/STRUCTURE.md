@@ -6,7 +6,7 @@
 | `views/pages/<page>/` | One folder per page, with its components and CSS. A section used by only one page lives in that page's folder (e.g. `home/WAENSection.tsx`). |
 | `views/components/` | Parts shared by several pages: header and navigation (`Systems.tsx`), tab bars, footer, chat window. |
 | `views/styles/` | Shared style sheets (`global.css`, `royal.css`, `world.css`). |
-| `controllers/` | Behaviour: page loading and prefetching (`pageLoaders.ts`), pausing off-screen animations (`animationGate.ts`), smooth scrolling, GSAP setup, 3D scroll state, PDF building. |
+| `controllers/` | Behaviour: page loading and prefetching (`pageLoaders.ts`), pausing off-screen animations (`animationGate.ts`), smooth scrolling, GSAP setup, 3D scroll state, PDF building, emailing meeting requests through FormSubmit (`meetingRequest.ts`). |
 | `assets/` | Images imported by the code. Other public files live in `/public`. |
 | `App.tsx`, `main.tsx` | Routes and start-up. |
 

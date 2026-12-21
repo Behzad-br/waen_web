@@ -39,35 +39,8 @@
 @keyframes ct-float { from { translate: 0 9px; rotate: -6deg; } to { translate: 0 -9px; rotate: 6deg; } }
 
 /* ───── offices radar ───── */
-.ct-offices { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(28px, 4vw, 60px); align-items: center; margin-top: 40px; }
-.ct-radar { position: relative; width: 100%; max-width: 500px; aspect-ratio: 1; justify-self: center; overflow: hidden; border: 8px solid #fff; border-radius: 50%; background: radial-gradient(circle at 40% 32%, #6e48a8, #2a1649 75%); box-shadow: 0 0 0 2px rgba(179, 139, 77, 0.5), 0 50px 70px -40px rgba(46, 27, 77, 0.85); }
-.ct-radar svg { position: relative; display: block; width: 100%; height: 100%; }
-.ct-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(241, 217, 170, 0.42), transparent 80deg); animation: ct-turn 4.5s linear infinite reverse; }
-@keyframes ct-turn { to { rotate: 360deg; } }
-.ct-spot { cursor: pointer; }
-.ct-spot .ct-dot { fill: #fff; transition: fill 0.4s ease; }
-.ct-spot.is-on .ct-dot { fill: #f1d9aa; }
-.ct-spot text { fill: #fff; font-family: var(--opx-head); font-size: 15px; font-weight: 800; transition: font-size 0.4s ease, fill 0.4s ease; }
-.ct-spot.is-on text { fill: #f1d9aa; font-size: 20px; }
-.ct-ping { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
-.ct-spot.is-on .ct-ping { animation: ct-ping 1.3s ease-out infinite; }
-@keyframes ct-ping { from { scale: 0.7; opacity: 1; } to { scale: 2.6; opacity: 0; } }
-
-.ct-list { display: grid; gap: 18px; }
-.ct-office { display: flex; gap: 18px; padding: 22px 24px; border: 1px solid var(--opx-line); border-radius: 28px; background: #fff; box-shadow: 0 30px 46px -38px rgba(46, 27, 77, 0.75); transition: border-color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease, translate 0.4s ease; }
-.ct-office.is-on { border-color: #7c3aed; background: #f9f5ff; box-shadow: 0 34px 50px -30px rgba(91, 52, 144, 0.65); translate: -10px 0; }
-.ct-office-icon { display: grid; place-items: center; flex: none; width: 54px; height: 54px; border-radius: 18px; background: #efe7fb; transition: background 0.4s ease; }
-.ct-office-icon svg { width: 27px; height: 27px; fill: none; stroke: var(--opx-violet); stroke-width: 1.8; }
-.ct-office.is-on .ct-office-icon { background: linear-gradient(135deg, #7d52b8, #4c1d95); }
-.ct-office.is-on .ct-office-icon svg { stroke: #fff; }
-.ct-office > div { min-width: 0; }
-.ct-office small, .ct-hours small, .ct-mail small { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--opx-gold); }
-.opx-root .ct-office h3 { margin: 2px 0 6px; font-family: var(--opx-head); font-size: 1.45rem; font-weight: 900; letter-spacing: -0.03em; color: var(--opx-ink); }
-.ct-office address { margin: 0 0 14px; font-style: normal; line-height: 1.55; color: var(--opx-ink-soft); }
-.ct-office-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.opx-root .ct-office-actions a, .ct-office-actions button { display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px; border: 1px solid var(--opx-line); border-radius: 999px; background: #fff; font: inherit; font-size: 0.88rem; font-weight: 800; color: var(--opx-violet); text-decoration: none; cursor: pointer; }
-.opx-root .ct-office-actions a { border: 0; background: linear-gradient(135deg, #7d52b8, #4c1d95); color: #fff; }
-.ct-office-actions svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.ct-hours small,
+.ct-mail small { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--opx-gold); }
 
 /* ───── form with live letter ───── */
 .ct-writer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: stretch; margin-top: 40px; }
@@ -127,8 +100,8 @@
 .ct-mail:hover b { translate: 10px 0; }
 
 @media (max-width: 900px) {
-  .ct-offices, .ct-writer, .ct-week { grid-template-columns: minmax(0, 1fr); }
-  .ct-office.is-on { translate: 0 0; }
+  .ct-writer,
+.ct-week { grid-template-columns: minmax(0, 1fr); }
   .ct-hero-links { justify-content: center; }
   .ct-block { text-align: left; }
 }
@@ -137,7 +110,6 @@
   .ct-stage { --w: 190px; height: 340px; }
   .ct-bubble { width: 48px; height: 48px; border-radius: 16px; }
   .ct-bubble svg { width: 22px; height: 22px; }
-  .ct-office { flex-direction: column; gap: 12px; }
   .ct-hours { flex-direction: column; text-align: center; }
   .ct-mail b { display: none; }
 }

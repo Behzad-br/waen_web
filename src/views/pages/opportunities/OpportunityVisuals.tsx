@@ -13,8 +13,7 @@ export type VisualId =
   | "plan"
   | "branch-students"
   | "university"
-  | "atar"
-  | "scholarship";
+  | "atar";
 
 function Box({
   x,
@@ -295,31 +294,6 @@ function Atar() {
   );
 }
 
-function Scholarship() {
-  return (
-    <>
-      <circle cx="240" cy="150" r="118" className="v-orbit v-spin" />
-      <g className="v-float">
-        <path d="M204 210 l-26 78 34 -12 20 30 18 -82z" className="v-ribbon" />
-        <path d="M276 210 l26 78 -34 -12 -20 30 -18 -82z" className="v-ribbon" />
-        <circle cx="240" cy="148" r="80" className="v-box v-box--solid" />
-        <circle cx="240" cy="148" r="64" className="v-medalring" />
-        <path d="M240 108 l12 26 28 3 -21 19 6 28 -25 -15 -25 15 6 -28 -21 -19 28 -3z" className="v-star" />
-      </g>
-      {[
-        { y: 352, w: 340, label: "Substantial tuition support" },
-        { y: 426, w: 210, label: "Partial fee reductions" },
-      ].map((b) => (
-        <g key={b.label}>
-          <text x="70" y={b.y - 16} className="v-sub v-sub--left">{b.label}</text>
-          <rect x="70" y={b.y} width="340" height="16" rx="8" className="v-barbg" />
-          <rect x="70" y={b.y} width={b.w} height="16" rx="8" className="v-bar" />
-        </g>
-      ))}
-    </>
-  );
-}
-
 const labels: Record<VisualId, string> = {
   "branch-parents": "After Year 10: WACE, FSc or ICS, and other intermediate pathways",
   fields: "HSSC equivalence leading to medical, engineering, computer science and business degrees",
@@ -328,7 +302,6 @@ const labels: Record<VisualId, string> = {
   "branch-students": "Student options after Year 10",
   university: "Requirements for Pakistani university admission",
   atar: "ATAR supporting Australian and international admissions",
-  scholarship: "University scholarships and fee reductions",
 };
 
 /** plain: the globe without any captions (used on the WA Curriculum page) */
@@ -362,7 +335,6 @@ export default function OpportunityVisual({ id, plain }: { id: VisualId; plain?:
         {id === "plan" && <Plan />}
         {id === "university" && <University />}
         {id === "atar" && <Atar />}
-        {id === "scholarship" && <Scholarship />}
       </svg>
       {id === "university" && <p className="opx-visual-note">*MDCAT applies to medical and dental admissions.</p>}
     </div>

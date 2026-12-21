@@ -7,6 +7,13 @@ export interface OppItem {
   text: string;
 }
 
+export interface ScholarshipInfo {
+  award: { title: string; highlight: string; text: string };
+  beyond: { title: string; text: string; listIntro: string; list: string[] };
+  rewarding: { title: string; text: string };
+  closing: string;
+  disclaimer: string;
+}
 export interface OppChapter {
   num: string;
   kicker: string;
@@ -14,7 +21,8 @@ export interface OppChapter {
   lead: string[];
   itemsIntro?: string;
   items?: OppItem[];
-  layout?: "list" | "grid" | "pathways";
+  layout?: "list" | "grid" | "pathways" | "scholarships";
+  scholarships?: ScholarshipInfo;
   note?: string;
   visual?: VisualId;
 }
@@ -174,16 +182,36 @@ export const studentsPage: OppAudiencePage = {
     },
     {
       num: "05",
-      kicker: "Scholarships & Future Opportunities",
-      title: "Academic Achievement Can Open Financial Opportunities.",
-      lead: [
-        "Australian universities offer scholarships to eligible international students based on criteria such as academic performance, nationality, course selection and admission status.",
-        "Some awards provide substantial tuition support, while others offer partial fee reductions.",
-      ],
-      note: "Students should review university scholarship conditions, deadlines and course eligibility before applying.",
-      visual: "scholarship",
-    },
-  ],
+      kicker: "GLOBAL AMBITIONS. EXCEPTIONAL SCHOLARSHIPS.",
+      title: "One international qualification. A world of opportunities.",
+      lead: [],
+      layout: "scholarships",
+      scholarships: {
+        award: {
+          title: "Up to AUD 50,000 in Scholarships",
+          highlight: "AUD 50,000",
+          text: "Through the Western Australian Premier’s WACE Scholarship, high-achieving international WACE graduates can compete for government-funded scholarships of AUD 30,000 and AUD 50,000 to pursue higher education in Western Australia.",
+        },
+        beyond: {
+          title: "Scholarship Opportunities Beyond Australia",
+          text: "With an internationally recognised qualification and a competitive academic profile, WACE graduates can explore prestigious scholarship opportunities at universities across the United Kingdom, United States, Canada, Europe, New Zealand and beyond.",
+          listIntro: "These opportunities may include:",
+          list: [
+            "Academic excellence and merit-based scholarships",
+            "Partial to 100% tuition fee scholarships",
+            "Fully funded undergraduate scholarships",
+            "Leadership and talent-based awards",
+            "Accommodation and living expense support",
+          ],
+        },
+        rewarding: {
+          title: "Rewarding Achievement. Reducing Financial Barriers.",
+          text: "WACE offers students the opportunity to transform academic achievement into global university opportunities while potentially reducing the financial burden of international education on families.",
+        },
+        closing: "Your child's potential deserves a world without boundaries.",
+        disclaimer: "All scholarships are competitive and subject to academic achievement, institutional eligibility criteria and availability.",
+      },
+    },  ],
   cta: {
     kicker: "Your future starts with the right pathway.",
     title: "Your future starts with the right pathway.",

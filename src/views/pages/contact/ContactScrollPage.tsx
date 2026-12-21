@@ -5,6 +5,7 @@ import { useSound } from "../../components/Systems";
 import { contact } from "../../../models/content";
 import "../opportunities/OpportunitiesScrollPage.css";
 import "./ContactScrollPage.css";
+import MeetingBooking from "./MeetingBooking";
 
 const icons = {
   phone: "M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z",
@@ -87,53 +88,6 @@ function Envelope() {
       {(["phone", "mail", "pin", "chat"] as const).map((name, i) => (
         <span className={`ct-bubble ct-bubble--${i + 1}`} aria-hidden="true" key={name}><Icon name={name} /></span>
       ))}
-    </div>
-  );
-}
-
-/* a rotating radar that finds the Gujranwala head office */
-function Offices() {
-  const [copied, setCopied] = useState(false);
-  const office = contact.offices.find((o) => o.city === "Gujranwala")!;
-
-  const copy = () => {
-    navigator.clipboard?.writeText(office.phone).then(() => {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    });
-  };
-
-  return (
-    <div className="ct-offices">
-      <div className="ct-radar" data-reveal>
-        <div className="ct-sweep" aria-hidden="true" />
-        <svg viewBox="0 0 400 400" role="img" aria-label="Location marker for the Gujranwala head office">
-          {[60, 112, 164].map((r) => (
-            <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#fff" strokeOpacity="0.17" />
-          ))}
-          <path d="M200 24v352M24 200h352" stroke="#fff" strokeOpacity="0.1" />
-          <g className="ct-spot is-on">
-            <circle className="ct-ping" cx="200" cy="200" r="14" fill="none" stroke="#f1d9aa" strokeWidth="2.500" />
-            <circle className="ct-dot" cx="200" cy="200" r="11" />
-            <text x="200" y="166" textAnchor="middle">{office.city}</text>
-          </g>
-        </svg>
-      </div>
-
-      <div className="ct-list">
-        <article className="ct-office is-on" data-3d>
-          <i className="ct-office-icon"><Icon name="pin" /></i>
-          <div>
-            <small>{office.label}</small>
-            <h3>{office.city}</h3>
-            <address>{office.address}</address>
-            <div className="ct-office-actions">
-              <a href={`tel:${office.tel}`}><Icon name="phone" />{office.phone}</a>
-              <button type="button" onClick={copy}>{copied ? "Copied ✓" : "Copy"}</button>
-            </div>
-          </div>
-        </article>
-      </div>
     </div>
   );
 }
@@ -238,16 +192,16 @@ function Writer() {
   );
 }
 
-function Clock({ title, text, start, from, to }: { title: string; text: string; start: number; from: string; to: string }) {
+function Clock({ title, text, start, span, from, to }: { title: string; text: string; start: number; span: number; from: string; to: string }) {
   return (
     <article className="ct-hours" data-3d>
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <circle cx="60" cy="60" r="52" fill="#fff" stroke="#e8ddf8" strokeWidth="9" />
-        <circle cx="60" cy="60" r="52" fill="none" stroke="#5b3490" strokeWidth="9" strokeLinecap="round" pathLength={12} strokeDasharray="8 12" transform={`rotate(${start * 30 - 90} 60 60)`} />
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#5b3490" strokeWidth="9" strokeLinecap="round" pathLength={12} strokeDasharray={`${span} 12`} transform={`rotate(${start * 30 - 90} 60 60)`} />
         {Array.from({ length: 12 }, (_, i) => (
           <path key={i} d="M60 17v6" stroke="#9b8bbd" strokeWidth="2" transform={`rotate(${i * 30} 60 60)`} />
         ))}
-        <g className="ct-hand" style={{ "--from": `${start * 30}deg`, "--to": `${start * 30 + 240}deg` } as React.CSSProperties}>
+        <g className="ct-hand" style={{ "--from": `${start * 30}deg`, "--to": `${(start + span) * 30}deg` } as React.CSSProperties}>
           <path d="M60 60V28" stroke="#c9a468" strokeWidth="5" strokeLinecap="round" />
         </g>
         <circle cx="60" cy="60" r="6" fill="#35195c" />
@@ -290,13 +244,12 @@ export default function ContactScrollPage() {
     { scope },
   );
 
-  const [weekday, weekend] = [contact.hours.weekday.split(" · "), contact.hours.weekend.split(" · ")];
 
   return (
     <div className="opx-root ct-root" id="main-content" ref={scope}>
       <Metadata
         title="Contact WAEN · Western Australian Education Network"
-        description="Contact the WAEN head office in Gujranwala and ask about curriculum, support or services."
+        description="Contact WAEN, book a meeting with our team and ask about curriculum, support or services."
         canonical="https://waen.com.au/contact-us/"
       />
 
@@ -322,13 +275,17 @@ export default function ContactScrollPage() {
         </div>
       </header>
 
-      <section className="ct-section">
+      <section className="ct-section" id="book">
         <div className="opx-wrap">
           <div className="opx-center">
-            <p className="opx-pill" data-reveal>Visit us</p>
-            <Title dark="Our Gujranwala" purple="Head Office." />
+            <p className="opx-pill" data-reveal>Book a meeting</p>
+            <Title dark="Meet With" purple="Our Team." />
+            <p className="ct-book-lead" data-reveal>
+              Choose a day and a time that suits you, tell us what you would like to discuss, and we will confirm the
+              meeting by email.
+            </p>
           </div>
-          <Offices />
+          <MeetingBooking />
         </div>
       </section>
 
@@ -346,17 +303,20 @@ export default function ContactScrollPage() {
         <div className="opx-wrap">
           <div className="opx-center">
             <p className="opx-pill" data-reveal>Published hours</p>
-            <Title dark="Reach Us" purple="All Week." />
+            <Title dark="Office" purple="Hours." />
           </div>
           <div className="ct-week">
-            <Clock title="Weekdays" text={weekday[0]} start={9} from={weekday[1].split("–")[0]} to={weekday[1].split("–")[1]} />
-            <Clock title="Weekend" text={weekend[0]} start={10} from={weekend[1].split("–")[0]} to={weekend[1].split("–")[1]} />
+            {contact.hours.map((h) => (
+              <Clock key={h.title} title={h.title} text={h.days} start={h.start} span={h.span} from={h.open} to={h.close} />
+            ))}
           </div>
-          <a className="ct-mail" href={`mailto:${contact.email}`} data-reveal>
-            <i><Icon name="mail" /></i>
-            <span><small>Email</small><strong>{contact.email}</strong></span>
-            <b aria-hidden="true">→</b>
-          </a>
+          {contact.mailCards.map((card) => (
+            <a key={card.address} className="ct-mail" href={`mailto:${card.address}`} data-reveal>
+              <i><Icon name="mail" /></i>
+              <span><small>{card.label}</small><strong>{card.address}</strong></span>
+              <b aria-hidden="true">→</b>
+            </a>
+          ))}
         </div>
       </section>
     </div>
