@@ -54,12 +54,7 @@ const fourPillars: Pillar[] = [
   },
 ];
 
-interface WAENSectionProps {
-  partnerHref?: string;
-  onPartnerClick?: () => void;
-}
-
-export default function WAENSection({ partnerHref = '/eoi-form/', onPartnerClick }: WAENSectionProps) {
+export default function WAENSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLDivElement | null>(null);
@@ -607,7 +602,7 @@ export default function WAENSection({ partnerHref = '/eoi-form/', onPartnerClick
               Western Australia
             </span>
             <span className="waen-shine-pur">
-              Education Network
+              Education Network (WAEN)
             </span>
           </h2>
 
@@ -629,7 +624,10 @@ export default function WAENSection({ partnerHref = '/eoi-form/', onPartnerClick
               }}
             >
               <p className="text-[13.5px] sm:text-[14.5px] lg:text-[15px] font-semibold leading-[1.75] text-[#24133f] text-center tracking-[-0.01em]">
-                WAEN is the official and only affiliate of SCSA from Pakistan. SCSA, the School Curriculum and Standards Authority, is a statutory authority of the Government of Western Australia. WAEN serves as the dedicated institutional link between SCSA and Pakistani schools, facilitating access to the Western Australian Curriculum and supporting its implementation.
+                Western Australia Education Network (WAEN) is an <strong className="font-extrabold">approved associate</strong> of the School Curriculum and Standards Authority (SCSA), Government of Western Australia, to implement the Western Australian Curriculum in Pakistan.
+              </p>
+              <p className="mt-2.5 text-[13.5px] sm:text-[14.5px] lg:text-[15px] font-semibold leading-[1.75] text-[#24133f] text-center tracking-[-0.01em]">
+                <strong className="font-extrabold">WAEN</strong> supports the introduction and implementation of the Western Australian Curriculum in Pakistan. It facilitates school engagement, academic coordination and implementation support, helping schools align curriculum delivery and assessment practices with SCSA requirements.
               </p>
             </div>
           </div>

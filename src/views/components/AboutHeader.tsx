@@ -55,7 +55,7 @@ export default function AboutHeader() {
 
   const handleTabClick = (path: string) => {
     if (path.includes("explore-waen")) {
-      window.location.hash = "#/explore-waen";
+      window.location.assign("#/explore-waen");
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };

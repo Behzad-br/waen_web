@@ -63,7 +63,7 @@ export interface TeamMember {
 export const nav: NavGroup[] = [
   { label: "HOME", href: "/" },
   {
-    label: "ABOUT",
+    label: "About",
     href: "/what-is-waen/",
     items: [
       { label: "About WAEN", href: "/what-is-waen/" },
@@ -72,7 +72,7 @@ export const nav: NavGroup[] = [
     ],
   },
   {
-    label: "WA CURRICULUM",
+    label: "WA Curriculum",
     href: "/curriculum/",
     items: [
       { label: "Curriculum Overview", href: "/curriculum/" },
@@ -96,7 +96,7 @@ export const nav: NavGroup[] = [
     ],
   },
   {
-    label: "OPPORTUNITIES",
+    label: "Opportunities",
     href: "/opportunities/",
     items: [
       { label: "Opportunities Overview", href: "/opportunities/" },
@@ -107,7 +107,7 @@ export const nav: NavGroup[] = [
     ],
   },
   {
-    label: "FOR SCHOOLS",
+    label: "For Schools",
     href: "/for-schools/",
     items: [
       { label: "Become a WA Curriculum School", href: "/for-schools/" },
@@ -116,7 +116,7 @@ export const nav: NavGroup[] = [
       { label: "Expression of Interest", href: "/eoi-form/" },
     ],
   },
-  { label: "CONTACT", href: "/contact-us/" },
+  { label: "Contact", href: "/contact-us/" },
 ];
 
 export const contact = {

@@ -137,7 +137,7 @@ function SectionEyebrow({ children }: { children: React.ReactNode }) {
           fontWeight: 700,
           fontSize: "clamp(0.58rem, 0.95vw, 0.68rem)",
           letterSpacing: "0.3em",
-          textTransform: "uppercase",
+          textTransform: "capitalize",
           color: "var(--gold)",
         }}
       >
@@ -176,7 +176,7 @@ function Hero() {
             fontWeight: 400,
             fontSize: "clamp(0.65rem, 1vw, 0.82rem)",
             letterSpacing: "0.6em",
-            textTransform: "uppercase",
+            textTransform: "capitalize",
             color: "#DFBE7A",
             textShadow: "0 2px 24px rgba(0,0,0,0.95), 0 0 40px rgba(0,0,0,0.5)",
             animation: "hero-fade-up 0.7s cubic-bezier(0.25, 0.8, 0.25, 1) 0.1s both",
@@ -246,7 +246,7 @@ function Hero() {
 function StatutoryFrameworkCard() {
   return (
     <GlassCard>
-      <SectionEyebrow>BECOME A WA CURRICULUM SCHOOL</SectionEyebrow>
+      <SectionEyebrow>Become a WA Curriculum School</SectionEyebrow>
       <SectionTitle main="Bring Western Australian Curriculum to" accent="Your Institution." />
 
       <div className="flex flex-col gap-2.5 mt-1">
@@ -279,15 +279,15 @@ function StatutoryFrameworkCard() {
         {/* Strategic pillars */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-2 pt-2.5 border-t border-[rgba(223,190,122,0.2)]">
           <div className="p-3 rounded-lg bg-[rgba(110,48,143,0.2)] border border-[rgba(223,190,122,0.25)] flex flex-col gap-1">
-            <span className="text-[0.58rem] tracking-[0.2em] uppercase text-[var(--gold)] font-bold">AUTHORITY</span>
+            <span className="text-[0.58rem] tracking-[0.2em] capitalize text-[var(--gold)] font-bold">Authority</span>
             <span className="text-white text-[0.82rem] font-medium leading-snug">Statutory SCSA Australian Curriculum</span>
           </div>
           <div className="p-3 rounded-lg bg-[rgba(110,48,143,0.2)] border border-[rgba(223,190,122,0.25)] flex flex-col gap-1">
-            <span className="text-[0.58rem] tracking-[0.2em] uppercase text-[var(--gold)] font-bold">RECOGNITION</span>
+            <span className="text-[0.58rem] tracking-[0.2em] capitalize text-[var(--gold)] font-bold">Recognition</span>
             <span className="text-white text-[0.82rem] font-medium leading-snug">Global WACE &amp; ATAR Portability</span>
           </div>
           <div className="p-3 rounded-lg bg-[rgba(110,48,143,0.2)] border border-[rgba(223,190,122,0.25)] flex flex-col gap-1">
-            <span className="text-[0.58rem] tracking-[0.2em] uppercase text-[var(--gold)] font-bold">GOVERNANCE</span>
+            <span className="text-[0.58rem] tracking-[0.2em] capitalize text-[var(--gold)] font-bold">Governance</span>
             <span className="text-white text-[0.82rem] font-medium leading-snug">Continuous Teacher Certification</span>
           </div>
         </div>
@@ -316,7 +316,7 @@ function AffiliationOpportunitiesCard() {
       level: "Years 11 – 12 (WACE)",
       title: "Senior Secondary & ATAR",
       desc: "Courses leading to the Western Australian Certificate of Education (WACE), recognized globally by top universities worldwide.",
-      badge: "WACE CERTIFIED",
+      badge: "WACE Certified",
     },
   ];
 
@@ -354,7 +354,7 @@ function AffiliationOpportunitiesCard() {
               <h3 className="text-white text-[1rem] font-semibold mb-0.5" style={{ fontFamily: "var(--font-serif)" }}>
                 {p.level}
               </h3>
-              <p className="text-[var(--gold)] text-[0.72rem] tracking-wider uppercase font-semibold mb-2">
+              <p className="text-[var(--gold)] text-[0.72rem] tracking-wider capitalize font-semibold mb-2">
                 {p.title}
               </p>
               <p className="text-[#D8CEE3] text-[0.8rem] leading-relaxed">{p.desc}</p>
@@ -453,7 +453,7 @@ function AffiliationProcessCard() {
 function AcademicSupportCard() {
   return (
     <GlassCard>
-      <SectionEyebrow>IMPLEMENTATION AND ACADEMIC SUPPORT</SectionEyebrow>
+      <SectionEyebrow>Implementation and Academic Support</SectionEyebrow>
       <SectionTitle main="Institutional Coordination. Professional Learning." accent="Academic Standards." />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-1">
@@ -571,14 +571,14 @@ function SchoolNetworkCard() {
             }}
           >
             <div>
-              <span className="text-[0.58rem] font-bold tracking-[0.18em] text-[var(--gold)] uppercase block mb-1">
+              <span className="text-[0.58rem] font-bold tracking-[0.18em] text-[var(--gold)] capitalize block mb-1">
                 {sch.program}
               </span>
               <h3 className="text-white text-[1rem] font-semibold mb-2" style={{ fontFamily: "var(--font-serif)" }}>
                 {sch.name}
               </h3>
               <div className="mb-2">
-                <span className="text-[0.66rem] uppercase tracking-wider text-[#A78BFA] font-semibold block mb-0.5">
+                <span className="text-[0.66rem] capitalize tracking-wider text-[#A78BFA] font-semibold block mb-0.5">
                   Campuses
                 </span>
                 <ul className="text-[#D8CEE3] text-[0.76rem] space-y-0.5">
@@ -611,7 +611,7 @@ function EOITeaserCard() {
       }}
     >
       <div className="flex flex-col items-center">
-        <SectionEyebrow>BEGIN YOUR SCHOOL'S AFFILIATION JOURNEY</SectionEyebrow>
+        <SectionEyebrow>Begin Your School's Affiliation Journey</SectionEyebrow>
         <h2
           style={{
             fontFamily: "var(--font-serif)",

@@ -1,28 +1,13 @@
 ﻿import { useRef } from "react";
 import { gsap, useGSAP } from "../../../controllers/motion";
+import { BadgeDefs, CertificationBadge, CurriculumBadge, DevelopmentBadge, ExaminationBadge } from "./ScsaBadges";
 import "./SCSARedesignSection.css";
 
 const duties = [
-  {
-    title: "Curriculum",
-    text: "Develops and accredits school curriculum.",
-    icon: "M16 7c-5-3-9-3-12-2v20c3-1 7-1 12 2 5-3 9-3 12-2V5c-3-1-7-1-12 2ZM16 7v20",
-  },
-  {
-    title: "Assessment",
-    text: "Oversees assessment and examinations.",
-    icon: "M12 5h-4v22h19V5h-4M12 3h8v5h-8zM12 15l2 2 4-4M12 22h11",
-  },
-  {
-    title: "Moderation",
-    text: "Checks that marking and grades are fair and consistent across schools.",
-    icon: "M16 3 27 8v8c0 7-5 11-11 13C10 27 5 23 5 16V8l11-5Zm-5 13 3 3 7-7",
-  },
-  {
-    title: "Certification",
-    text: "Certifies senior secondary achievement, including the WACE.",
-    icon: "M5 5h22v17H5zM11 11h10M11 15h7M16 22l-5 7 5-2 5 2-5-7Z",
-  },
+  { title: "Curriculum", Badge: CurriculumBadge },
+  { title: "Examination", Badge: ExaminationBadge },
+  { title: "Certification", Badge: CertificationBadge },
+  { title: "Development", Badge: DevelopmentBadge },
 ];
 
 export default function SCSARedesignSection() {
@@ -39,6 +24,7 @@ export default function SCSARedesignSection() {
           scrollTrigger: { trigger: scope.current, start: "top 70%", end: "bottom bottom", scrub: 0.6 },
         });
         timeline
+          .fromTo(".sx-title", { y: -40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7 }, 0)
           .fromTo(".sx-plate", { scale: 1.7, rotationX: 48, autoAlpha: 0, transformPerspective: 1200 }, { scale: 1.18, rotationX: 0, autoAlpha: 1, duration: 1.2 }, 0)
           .fromTo(".sx-logo", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "none" }, 0.35)
           .fromTo(".sx-ring", { scale: 0.3, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1, stagger: 0.18 }, 0.6)
@@ -48,10 +34,14 @@ export default function SCSARedesignSection() {
           const at = 2 + i * 0.65;
           timeline
             .fromTo(card, { x: left ? -260 : 260, rotationY: left ? 55 : -55, autoAlpha: 0, transformPerspective: 1000 }, { x: 0, rotationY: 0, autoAlpha: 1, duration: 0.8 }, at)
+            .fromTo(card.querySelector(".sx-badge"), { scale: 0.35, rotation: left ? -120 : 120 }, { scale: 1, rotation: 0, duration: 0.9, ease: "back.out(1.8)" }, at + 0.1)
+            .fromTo(card.querySelector("h3"), { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45 }, at + 0.5)
             .fromTo(card.querySelector(".sx-link"), { scaleX: 0 }, { scaleX: 1, duration: 0.35 }, at + 0.55);
         });
         timeline
           .fromTo(".sx-foot", { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8 }, 4.5)
+          .fromTo(".sx-note p", { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.35 }, 4.75)
+          .fromTo(".sx-foot a", { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(2)" }, 5.2)
           .to({}, { duration: 0.6 });
       });
 
@@ -67,6 +57,7 @@ export default function SCSARedesignSection() {
   return (
     <section className="sx" id="scsa" aria-labelledby="scsa-title" ref={scope}>
       <div className="sx-stage">
+        <BadgeDefs />
         <h2 id="scsa-title" className="sx-title">
           School Curriculum <span>&amp; Standards Authority</span>
         </h2>
@@ -80,26 +71,27 @@ export default function SCSARedesignSection() {
               <small>Government of Western Australia · Statutory Authority</small>
             </div>
           </div>
-          {duties.map((d, i) => (
-            <article className={`sx-card sx-card--${i + 1}`} key={d.title}>
-              <i aria-hidden="true">
-                <svg viewBox="0 0 32 32"><path d={d.icon} /></svg>
-              </i>
-              <div>
-                <h3>{d.title}</h3>
-                <p>{d.text}</p>
-              </div>
+          {duties.map(({ title, Badge }, i) => (
+            <article className={`sx-card sx-card--${i + 1}`} key={title}>
+              <span className="sx-badge">
+                <Badge />
+              </span>
+              <h3>{title}</h3>
               <span className="sx-link" aria-hidden="true" />
             </article>
           ))}
         </div>
 
         <div className="sx-foot">
-          <p>
-            The School Curriculum and Standards Authority (SCSA) is an independent statutory authority of the Government of Western
-            Australia, responsible for curriculum, assessment, achievement standards and certification from Kindergarten
-            to Year 12. SCSA licenses eligible international schools to deliver Western Australian curriculum programs.
-          </p>
+          <div className="sx-note">
+            <p>
+              The School Curriculum and Standards Authority (SCSA) is an independent statutory authority that is responsible to
+              the Western Australian Minister for Education, Government of Western Australia. It is administered by a board of
+              educators with experience in curriculum and assessment from early childhood to postgraduate university level. The
+              SCSA has been licensing international schools to deliver its curriculum programs overseas for around 40 years.
+            </p>
+            <p>Successfully delivering the Western Australian Curriculum to thousands of schools internationally, including Pakistan.</p>
+          </div>
           <a href="https://www.scsa.wa.edu.au/" target="_blank" rel="noopener noreferrer">
             Discover SCSA <span aria-hidden="true">↗</span>
           </a>

@@ -26,3 +26,7 @@ extract_docx.ps1
 .env*
 
 WhatsApp Video*.mp4
+
+# Playwright smoke test output
+test-results/
+playwright-report/

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import "./IBCCScrollBridge.css";
 
@@ -14,8 +14,6 @@ export default function IBCCScrollBridge({
   const bridgeRef = useRef<SVGSVGElement>(null);
   const runnerRef = useRef<SVGCircleElement>(null);
   const haloRef = useRef<SVGCircleElement>(null);
-  const cardSscRef = useRef<HTMLElement>(null);
-  const cardHsscRef = useRef<HTMLElement>(null);
   const bottomRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -69,12 +67,6 @@ export default function IBCCScrollBridge({
       stage.style.setProperty("--flagOpacity", "1");
       stage.style.setProperty("--flagY", "0px");
       stage.style.setProperty("--flagScale", "1");
-      stage.style.setProperty("--card1Opacity", "1");
-      stage.style.setProperty("--card2Opacity", "1");
-      stage.style.setProperty("--card1Y", "0px");
-      stage.style.setProperty("--card2Y", "0px");
-      stage.style.setProperty("--card1Scale", "1");
-      stage.style.setProperty("--card2Scale", "1");
       stage.style.setProperty("--bottomOpacity", "1");
       stage.style.setProperty("--bottomY", "0px");
       stage.style.setProperty("--cueOpacity", "0");
@@ -134,15 +126,7 @@ export default function IBCCScrollBridge({
           halo.setAttribute("opacity", String(visible * 0.55));
         }
 
-        const c1 = cardSscRef.current;
-        const c2 = cardHsscRef.current;
         const foot = bottomRef.current;
-        if (c1 && p > 0.52 && c1.getBoundingClientRect().top < window.innerHeight * 0.82) {
-          c1.classList.add("mobile-visible");
-        }
-        if (c2 && p > 0.72 && c2.getBoundingClientRect().top < window.innerHeight * 0.78) {
-          c2.classList.add("mobile-visible");
-        }
         if (foot && foot.getBoundingClientRect().top < window.innerHeight * 0.84) {
           foot.classList.add("mobile-visible");
         }
@@ -156,17 +140,14 @@ export default function IBCCScrollBridge({
       // Phase 1 (0.00 -> 0.16): Header & Intro Card are prominently showcased front and center
       // Phase 2 (0.16 -> 0.40): Header gently docks; Bridge showcase & floating flags glide into view
       // Phase 3 (0.30 -> 0.66): Bridge arch draws from Australia to Pakistan; Runner beacon sweeps
-      // Phase 4 (0.60 -> 0.86): Pathway cards (SSC & HSSC) reveal into position
-      // Phase 5 (0.82 -> 0.98): Bottom official verification note & CTA button appear
+      // Phase 4 (0.66 -> 0.84): Bottom verification note & "Discover IBCC" button appear
 
       const headerShift = range(progress, 0.14, 0.36);
       const bridgeReveal = range(progress, 0.16, 0.40);
       const flags = range(progress, 0.22, 0.46);
       const arch = range(progress, 0.30, 0.66);
       const spindlesProgress = range(progress, 0.42, 0.68);
-      const card1 = range(progress, 0.62, 0.78);
-      const card2 = range(progress, 0.70, 0.86);
-      const bottom = range(progress, 0.82, 0.98);
+      const bottom = range(progress, 0.66, 0.84);
 
       stage.style.setProperty("--headerY", `${-12 * headerShift}px`);
       stage.style.setProperty("--bridgeOpacity", String(bridgeReveal));
@@ -174,12 +155,6 @@ export default function IBCCScrollBridge({
       stage.style.setProperty("--flagOpacity", String(flags));
       stage.style.setProperty("--flagY", `${38 * (1 - flags)}px`);
       stage.style.setProperty("--flagScale", String(0.84 + 0.16 * flags));
-      stage.style.setProperty("--card1Opacity", String(card1));
-      stage.style.setProperty("--card1Y", `${50 * (1 - card1)}px`);
-      stage.style.setProperty("--card1Scale", String(0.95 + 0.05 * card1));
-      stage.style.setProperty("--card2Opacity", String(card2));
-      stage.style.setProperty("--card2Y", `${50 * (1 - card2)}px`);
-      stage.style.setProperty("--card2Scale", String(0.95 + 0.05 * card2));
       stage.style.setProperty("--bottomOpacity", String(bottom));
       stage.style.setProperty("--bottomY", `${14 * (1 - bottom)}px`);
       stage.style.setProperty("--cueOpacity", String(1 - range(progress, 0.02, 0.26)));
@@ -251,19 +226,6 @@ export default function IBCCScrollBridge({
     };
   }, []);
 
-  const handleCtaClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const isMobile = window.matchMedia("(max-width: 620px)").matches;
-    const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!isMobile && !isReduced && sectionRef.current) {
-      e.preventDefault();
-      const dest =
-        sectionRef.current.getBoundingClientRect().top +
-        window.scrollY +
-        Math.max(0, sectionRef.current.offsetHeight - window.innerHeight) * 0.96;
-      window.scrollTo({ top: dest, behavior: "smooth" });
-    }
-  };
-
   return (
     <section
       ref={sectionRef}
@@ -285,10 +247,10 @@ export default function IBCCScrollBridge({
           <header className="ibcc-heading">
             <h2 id="ibcc-title" className="waen-shine-title-wrap ibcc-title-custom">
               <span className="waen-shine-blk ibcc-title-dark mr-2 sm:mr-3">
-                International Education.
+                Australian Qualification
               </span>
               <span className="waen-shine-pur ibcc-title-purple">
-                Recognised in Pakistan.
+                Now Recognised in Pakistan.
               </span>
             </h2>
 
@@ -310,8 +272,11 @@ export default function IBCCScrollBridge({
                 }}
               >
                 <p className="text-[12px] sm:text-[13px] lg:text-[13.5px] font-semibold leading-[1.55] text-[#24133f] text-center tracking-[-0.01em] m-0">
-                  The Western Australian Curriculum offers pathways to SSC and HSSC
-                  equivalence through IBCC, subject to prescribed requirements.
+                  The Western Australian Curriculum (WAC) is recognised by{" "}
+                  <strong className="font-extrabold">
+                    Pakistan’s Inter Boards Coordination Commission
+                  </strong>{" "}
+                  (IBCC) as follows:
                 </p>
               </div>
             </div>
@@ -609,38 +574,6 @@ export default function IBCCScrollBridge({
             </div>
           </div>
 
-          {/* ── Two Equivalence Pathway Cards ── */}
-          <div className="ibcc-cards" id="ibcc-pathways">
-            <article
-              ref={cardSscRef}
-              className="ibcc-card card-ssc"
-              id="card-ssc"
-              tabIndex={-1}
-            >
-              <p className="card-eyebrow">YEAR 10</p>
-              <strong className="card-big">SSC</strong>
-              <p className="card-subtitle">Science Group</p>
-              <p className="card-body">
-                For eligible students completing the prescribed SCSA Year 10
-                programme.
-              </p>
-            </article>
-
-            <article
-              ref={cardHsscRef}
-              className="ibcc-card card-hssc"
-              id="card-hssc"
-              tabIndex={-1}
-            >
-              <p className="card-eyebrow">YEARS 11–12 · WACE</p>
-              <strong className="card-big">HSSC</strong>
-              <p className="card-subtitle">Relevant Academic Group</p>
-              <p className="card-body">
-                Based on prescribed WACE subjects and assessment requirements.
-              </p>
-            </article>
-          </div>
-
           {/* ── Footer Disclaimer & Action CTA ── */}
           <footer ref={bottomRef} className="ibcc-bottom" id="ibcc-bottom">
             <p className="ibcc-disclaimer">
@@ -651,9 +584,8 @@ export default function IBCCScrollBridge({
               className="ibcc-cta"
               to={ctaUrl}
               id="ibcc-cta"
-              onClick={handleCtaClick}
             >
-              EXPLORE IBCC EQUIVALENCE <span aria-hidden="true">↗</span>
+              Discover IBCC <span aria-hidden="true">↗</span>
             </Link>
           </footer>
         </div>

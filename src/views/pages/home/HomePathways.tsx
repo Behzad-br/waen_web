@@ -15,7 +15,7 @@ const pathways = [
     id: "y910",
     photo: "y910-hall",
     years: "Years 9 – 10",
-    title: "Exploring & Preparing",
+    title: "Senior Secondary Preparation",
     text: "Strengthening academic understanding, practical skills and readiness for senior secondary education.",
   },
   {

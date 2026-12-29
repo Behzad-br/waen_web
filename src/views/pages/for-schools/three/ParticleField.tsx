@@ -6,6 +6,7 @@ import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { scrollState } from "../../../../controllers/for-schools/scrollStore";
+import { mulberry32 } from "../../../../controllers/random";
 
 const particleVS = `
   precision mediump float;
@@ -47,54 +48,55 @@ const particleFS = `
   }
 `;
 
+// Particle layout along the camera path. Seeded RNG keeps render pure and the cloud
+// identical on every load.
+function createParticleData(count: number) {
+  const rnd = mulberry32(4242);
+  const positions = new Float32Array(count * 3);
+  const sizes = new Float32Array(count);
+  const speeds = new Float32Array(count);
+  const offsets = new Float32Array(count * 3);
+
+  for (let i = 0; i < count; i++) {
+    const t = i / count;
+    // Spread along z-axis journey
+    const z = -4 - t * 68 + (rnd() - 0.5) * 8;
+    const spread = 4 + t * 3;
+    positions[i * 3] = (rnd() - 0.5) * spread * 2;
+    positions[i * 3 + 1] = 1 + rnd() * (4 + t * 10);
+    positions[i * 3 + 2] = z;
+
+    sizes[i] = 1.2 + rnd() * 2.4;
+    speeds[i] = 0.3 + rnd() * 0.5;
+    offsets[i * 3] = rnd() * Math.PI * 2;
+    offsets[i * 3 + 1] = rnd() * Math.PI * 2;
+    offsets[i * 3 + 2] = rnd() * Math.PI * 2;
+  }
+
+  return { positions, sizes, speeds, offsets };
+}
+
 export default function ParticleField({ mobile = false }: { mobile?: boolean }) {
   const PARTICLE_COUNT = mobile ? 55 : 180;
   const CONNECTION_DISTANCE = mobile ? 0 : 3.5;  // disable connections on mobile
   const MAX_CONNECTIONS = mobile ? 0 : 260;
 
-  const pointsRef = useRef<THREE.Points>(null!);
-  const linesRef = useRef<THREE.LineSegments>(null!);
-  const uniformsRef = useRef({
+  const pointsRef = useRef<THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial>>(null!);
+  const linesRef = useRef<THREE.LineSegments<THREE.BufferGeometry, THREE.LineBasicMaterial>>(null!);
+  const uniforms = useMemo(() => ({
     uTime: { value: 0 },
     uProgress: { value: 0 },
     uColor: { value: new THREE.Color("#6d3cf0") },  // brand purple (bright for emissive visibility)
-  });
+  }), []);
 
-  const particleData = useMemo(() => {
-    const positions = new Float32Array(PARTICLE_COUNT * 3);
-    const sizes = new Float32Array(PARTICLE_COUNT);
-    const speeds = new Float32Array(PARTICLE_COUNT);
-    const offsets = new Float32Array(PARTICLE_COUNT * 3);
-
-    // Distribute particles along the camera path through the scene
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const t = i / PARTICLE_COUNT;
-      // Spread along z-axis journey
-      const z = -4 - t * 68 + (Math.random() - 0.5) * 8;
-      const spread = 4 + t * 3;
-      positions[i * 3] = (Math.random() - 0.5) * spread * 2;
-      positions[i * 3 + 1] = 1 + Math.random() * (4 + t * 10);
-      positions[i * 3 + 2] = z;
-
-      sizes[i] = 1.2 + Math.random() * 2.4;
-      speeds[i] = 0.3 + Math.random() * 0.5;
-      offsets[i * 3] = Math.random() * Math.PI * 2;
-      offsets[i * 3 + 1] = Math.random() * Math.PI * 2;
-      offsets[i * 3 + 2] = Math.random() * Math.PI * 2;
-    }
-
-    return { positions, sizes, speeds, offsets };
-  }, []);
+  const particleData = useMemo(() => createParticleData(PARTICLE_COUNT), [PARTICLE_COUNT]);
 
   // Connection lines buffer (zero-size on mobile — lines disabled)
   const linePositions = useMemo(() => new Float32Array(Math.max(1, MAX_CONNECTIONS) * 6), [MAX_CONNECTIONS]);
 
   // Reused vector pool for animated positions — avoids allocating PARTICLE_COUNT
   // Vector3s every frame (GC churn was causing periodic hitches).
-  const animPos = useMemo(
-    () => Array.from({ length: PARTICLE_COUNT }, () => new THREE.Vector3()),
-    [PARTICLE_COUNT]
-  );
+  const animPosRef = useRef<THREE.Vector3[]>([]);
   const frameRef = useRef(0);
 
   const lineGeometry = useMemo(() => {
@@ -112,31 +114,43 @@ export default function ParticleField({ mobile = false }: { mobile?: boolean }) 
 
   useFrame(({ clock }, delta) => {
     const t = clock.getElapsedTime();
-    uniformsRef.current.uTime.value = t;
+    const points = pointsRef.current;
+    if (!points) return;
+    const u = points.material.uniforms;
+    u.uTime.value = t;
 
     // Fade in particles based on scroll progress — frame-rate-independent easing so it
     // feels identical at 60Hz and 120Hz (clamped delta guards against tab-refocus jumps).
     const targetProgress = Math.min(scrollState.progress * 4, 1);
     const k = 1 - Math.exp(-3 * Math.min(delta, 0.1));
-    uniformsRef.current.uProgress.value += (targetProgress - uniformsRef.current.uProgress.value) * k;
+    u.uProgress.value += (targetProgress - u.uProgress.value) * k;
 
     // Connection lines: desktop only, and rebuilt every other frame — the O(n²) search
     // is the heaviest CPU cost here, so halving its rate keeps frame times stable
     // (lines are a subtle background, the lower cadence is imperceptible).
-    if (MAX_CONNECTIONS === 0 || !pointsRef.current || !linesRef.current) return;
+    const lines = linesRef.current;
+    if (MAX_CONNECTIONS === 0 || !lines) return;
     frameRef.current++;
     if (frameRef.current % 2 !== 0) return;
 
-    const speeds = pointsRef.current.geometry.attributes.aSpeed.array as Float32Array;
+    const speeds = points.geometry.attributes.aSpeed.array as Float32Array;
+    const basePos = points.geometry.attributes.position.array as Float32Array;
+    const offsets = points.geometry.attributes.aOffset.array as Float32Array;
+    const posAttr = lines.geometry.attributes.position as THREE.BufferAttribute;
+    const linePositions = posAttr.array as Float32Array;
+    let animPos = animPosRef.current;
+    if (animPos.length !== PARTICLE_COUNT) {
+      animPos = animPosRef.current = Array.from({ length: PARTICLE_COUNT }, () => new THREE.Vector3());
+    }
 
     // Animated positions (mirror shader logic approximately) — reuse pooled vectors.
     for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const bx = particleData.positions[i * 3];
-      const by = particleData.positions[i * 3 + 1];
-      const bz = particleData.positions[i * 3 + 2];
+      const bx = basePos[i * 3];
+      const by = basePos[i * 3 + 1];
+      const bz = basePos[i * 3 + 2];
       const speed = speeds[i];
-      const ox = particleData.offsets[i * 3];
-      const oz = particleData.offsets[i * 3 + 2];
+      const ox = offsets[i * 3];
+      const oz = offsets[i * 3 + 2];
       animPos[i].set(
         bx + Math.cos(t * speed * 0.7 + oz * 1.8) * 0.12,
         by + Math.sin(t * speed + ox * 2.1 + oz) * 0.18,
@@ -166,9 +180,9 @@ export default function ParticleField({ mobile = false }: { mobile?: boolean }) 
     // Clear unused line segments
     for (let c = lineIdx; c < MAX_CONNECTIONS; c++) linePositions.fill(0, c * 6, c * 6 + 6);
 
-    lineGeometry.attributes.position.needsUpdate = true;
-    lineGeometry.setDrawRange(0, lineIdx * 2);
-    lineMaterial.opacity = 0.18 * Math.max(0, connectionProgress);
+    posAttr.needsUpdate = true;
+    lines.geometry.setDrawRange(0, lineIdx * 2);
+    lines.material.opacity = 0.18 * Math.max(0, connectionProgress);
   });
 
   return (
@@ -195,7 +209,7 @@ export default function ParticleField({ mobile = false }: { mobile?: boolean }) 
         <shaderMaterial
           vertexShader={particleVS}
           fragmentShader={particleFS}
-          uniforms={uniformsRef.current}
+          uniforms={uniforms}
           transparent
           depthWrite={false}
           blending={THREE.AdditiveBlending}

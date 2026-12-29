@@ -6,27 +6,23 @@ export default function WacePage() {
   const location = useLocation();
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  const getHash = () => {
-    if (location.pathname.includes("/ausmat") || location.pathname.includes("/wam")) {
-      return "#ausmat";
-    }
-    if (location.hash) return location.hash;
-    return "";
-  };
+  const hash =
+    location.pathname.includes("/ausmat") || location.pathname.includes("/wam")
+      ? "#ausmat"
+      : location.hash || "";
 
-  const iframeSrc = `/wace/index.html${getHash()}`;
+  const iframeSrc = `/wace/index.html${hash}`;
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const hash = getHash();
     if (hash && iframeRef.current?.contentWindow) {
       try {
         iframeRef.current.contentWindow.location.hash = hash;
-      } catch (e) {
+      } catch {
         // Cross-origin fallback
       }
     }
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.hash, hash]);
 
   return (
     <div className="w-full min-h-screen bg-white flex flex-col pt-[86px] overflow-x-hidden">

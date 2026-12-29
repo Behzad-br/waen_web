@@ -549,7 +549,10 @@ function Faqs() {
     window.setTimeout(() => ScrollTrigger.refresh(), 520);
   };
 
-  let counter = 0;
+  // Questions are numbered Q1…Qn straight through all groups.
+  const firstIndex = faqGroups.map((_, gi) =>
+    faqGroups.slice(0, gi).reduce((n, g) => n + g.items.length, 0),
+  );
 
   return (
     <div id="opx-faqs" className="opx-audience">
@@ -568,7 +571,7 @@ function Faqs() {
         </div>
       </div>
 
-      {faqGroups.map((group) => {
+      {faqGroups.map((group, gi) => {
         const [dark, purple] = splitTitle(group.title);
         return (
           <section className="opx-faq-group" key={group.num}>
@@ -581,9 +584,8 @@ function Faqs() {
                 <Title className="opx-title--faq" dark={dark} purple={purple} />
               </div>
               <div>
-                {group.items.map((item) => {
-                  counter += 1;
-                  const key = `Q${counter}`;
+                {group.items.map((item, ii) => {
+                  const key = `Q${firstIndex[gi] + ii + 1}`;
                   const isOpen = open.has(key);
                   return (
                     <div className={`opx-faq ${isOpen ? "is-open" : ""}`} data-reveal key={key}>

@@ -42,7 +42,7 @@ const mission = [
 
 const values = ["Academic Excellence", "Integrity", "Innovation", "Collaboration", "Student-Centred Learning", "Continuous Improvement", "Global Perspective"];
 
-function Title({ as: Tag = "h2", dark, purple, className = "opx-title--chapter" }: { as?: "h1" | "h2"; dark: string; purple: string; className?: string }) {
+function Title({ as: Tag = "h2", dark, purple, className = "opx-title--chapter", oneLine = false }: { as?: "h1" | "h2"; dark: string; purple: string; className?: string; oneLine?: boolean }) {
   const words = (text: string, tone: "dark" | "purple") =>
     text.split(" ").map((word, i) => (
       <Fragment key={tone + i}>
@@ -54,7 +54,7 @@ function Title({ as: Tag = "h2", dark, purple, className = "opx-title--chapter" 
   return (
     <Tag className={`opx-title ${className}`} data-words>
       {words(dark, "dark")}
-      <br />
+      {oneLine ? null : <br />}
       {words(purple, "purple")}
     </Tag>
   );
@@ -135,12 +135,8 @@ export default function CeoMessagePage() {
       <header className="ceo-hero">
         <div className="opx-wrap ceo-hero-grid">
           <div className="ceo-intro">
-            <p className="opx-pill" data-reveal>Message from the CEO</p>
-            <Title as="h1" className="opx-title--hero" dark="Zahoor" purple="Elahi." />
+            <Title as="h1" className="opx-title--hero" dark="Zahoor" purple="Elahi" oneLine />
             <p className="ceo-role" data-reveal>Chief Executive Officer · WAEN</p>
-            <blockquote className="ceo-block" data-reveal>
-              Western Australian Curriculum, brought closer to every school and student in Pakistan.
-            </blockquote>
             <button type="button" className="opx-btn ceo-btn" onClick={() => jump("message")} data-reveal>
               Read the message <span aria-hidden="true">↓</span>
             </button>

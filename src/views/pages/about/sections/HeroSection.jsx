@@ -453,7 +453,7 @@ export default function HeroSection({ onExploreWAEN }) {
               WebkitTextFillColor: "transparent",
             }}
           >
-            World-Class Education
+            Australian Education
           </span>
         </motion.h1>
 

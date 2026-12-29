@@ -25,7 +25,6 @@ const AnimatedCounter = ({ end, prefix = "", suffix = "", text, duration = 2600 
 
   useEffect(() => {
     if (text || end === undefined) return;
-    let observer: IntersectionObserver;
     let startTime: number;
     let animationFrame: number;
 
@@ -44,7 +43,7 @@ const AnimatedCounter = ({ end, prefix = "", suffix = "", text, duration = 2600 
     };
 
     // counts up again each time the figures come back into view
-    observer = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
         cancelAnimationFrame(animationFrame);
         if (entries[0].isIntersecting) {
@@ -62,7 +61,7 @@ const AnimatedCounter = ({ end, prefix = "", suffix = "", text, duration = 2600 
     }
 
     return () => {
-      if (observer) observer.disconnect();
+      observer.disconnect();
       if (animationFrame) cancelAnimationFrame(animationFrame);
     };
   }, [end, duration, text]);
@@ -90,7 +89,7 @@ const AnimatedCounter = ({ end, prefix = "", suffix = "", text, duration = 2600 
 const StatsSection = () => {
   const stats = [
     { num: 500000, suffix: '+', line1: 'Students Enrolled in', line2: 'Western Australian Schools' },
-    { num: 18, suffix: '+', line1: 'Affiliated', line2: 'Countries' },
+    { num: 26, line1: 'Countries', line2: 'Globally' },
     { num: 12, prefix: 'K-Y', line1: 'Complete', line2: 'Pathway' },
     { num: 40, suffix: '+', line1: 'Years of', line2: 'International Delivery' }
   ];
@@ -105,7 +104,7 @@ const StatsSection = () => {
               fontFamily: '"Inter", system-ui, sans-serif',
               fontSize: '1rem',
               fontWeight: 600,
-              textTransform: 'uppercase',
+              textTransform: 'capitalize',
               letterSpacing: '0.05em',
               lineHeight: 1.4,
               color: '#6b7280'
@@ -277,7 +276,7 @@ export default function HomePage() {
             <span style={{
               fontSize: '0.85rem', fontWeight: 800, letterSpacing: '0.12em',
               color: '#222222',
-              textTransform: 'uppercase',
+              textTransform: 'capitalize',
               display: 'flex'
             }}>
               <span key={heroTextIndex} style={{ animation: 'fadeUp 0.8s ease-out forwards' }}>
@@ -435,7 +434,7 @@ export default function HomePage() {
       {/* ── WAEN Growing Tree & Institutional Partnership Section ── */}
       <IbccEquivalenceSection />
 
-      <WAENSection partnerHref="/eoi-form/" />
+      <WAENSection />
 
 
 
@@ -446,7 +445,7 @@ export default function HomePage() {
       {/* ── Modern SCSA Hero Showcase (Matching User Mockup) ── */}
       <SCSARedesignSection />
 
-      {/* Key numbers: 500,000+ students, 18+ countries, K-Y12, 40+ years (placed under the SCSA section) */}
+      {/* Key numbers: 500,000+ students, 26 countries, K-Y12, 40+ years (placed under the SCSA section) */}
       <StatsSection />
 
       {/* ── Final CTA Banner: Let's Create Brighter Futures Together ── */}
@@ -522,7 +521,7 @@ export default function HomePage() {
               className="mt-2 inline-flex items-center gap-3 bg-white text-[#582c83] font-extrabold text-base sm:text-lg px-11 py-4.5 rounded-full shadow-[0_14px_32px_rgba(0,0,0,0.25)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.35)] transition-all duration-200 no-underline"
               style={{ animation: "ctaBtnFloat 4.2s ease-in-out infinite" }}
             >
-              <span>Get in Touch</span>
+              <span>Enquiry</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>

@@ -1,15 +1,22 @@
 import React, { useRef, useLayoutEffect, useState, Suspense } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { Html, Float, Environment, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 
 // -----------------------------------------------------
 // 1. Scene Elements
 // -----------------------------------------------------
+// Logo images are colour artwork: sRGB, with anisotropic filtering for oblique views.
+// Runs once the texture has loaded, before it is first drawn.
+const prepareTexture = (tex: THREE.Texture | THREE.Texture[]) => {
+  for (const t of Array.isArray(tex) ? tex : [tex]) {
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+  }
+};
+
 const CentralGlobe = () => {
-  const crest = useTexture('/assets/waen-crest.png');
-  crest.colorSpace = THREE.SRGBColorSpace;
-  crest.anisotropy = 8;
+  const crest = useTexture('/assets/waen-crest.png', prepareTexture);
   const disc = useRef<THREE.Group>(null);
 
   useFrame((state) => {
@@ -41,9 +48,7 @@ const CentralGlobe = () => {
 
 // WAEN crest icon on a glowing purple medallion
 const IconMedallion = ({ src }: { src: string }) => {
-  const texture = useTexture(src);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
+  const texture = useTexture(src, prepareTexture);
   const group = useRef<THREE.Group>(null);
 
   useFrame((state) => {
@@ -165,12 +170,11 @@ const WAYPOINTS: { t: number; pos: THREE.Vector3; look: THREE.Vector3 }[] = [
 ];
 
 const CameraRig = ({ progress }: { progress: React.MutableRefObject<number> }) => {
-  const { camera } = useThree();
   const currentLook = useRef(new THREE.Vector3(0, 0, -3));
   const targetPos = useRef(new THREE.Vector3());
   const targetLook = useRef(new THREE.Vector3());
 
-  useFrame(() => {
+  useFrame(({ camera }) => {
     const offset = progress.current;
 
     // Find the surrounding waypoints and ease between them
@@ -300,14 +304,14 @@ export default function ThreeDSection() {
       <div ref={titleRef} style={{ position: 'absolute', top: 0, left: 0, width: '100%', zIndex: 10, textAlign: 'center', padding: '92px 20px 20px', pointerEvents: 'none', willChange: 'opacity, transform, filter' }}>
         <div className="waen-title-wrap">
           <h2 className="waen-title">
-            <span className="blk"><span className="cap">T</span>he <span className="cap">W</span>estern</span>{' '}
-            <span className="pur"><span className="cap">A</span>ustralian <span className="cap">D</span>ifference</span>
+            <span className="blk">WACE</span>{' '}
+            <span className="pur">Differences</span>
           </h2>
         </div>
       </div>
 
       <p style={{ position: 'absolute', left: '50%', bottom: '22px', transform: 'translateX(-50%)', zIndex: 10, width: 'min(760px, calc(100% - 190px))', margin: 0, padding: '13px 22px', borderRadius: '999px', border: '1px solid #e6d8f8', background: 'rgba(255,255,255,0.95)', boxShadow: '0 18px 34px -24px rgba(76,29,149,0.7)', textAlign: 'center', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900, fontSize: 'clamp(0.64rem, 1.15vw, 0.92rem)', letterSpacing: '0.08em', lineHeight: 1.45, color: '#4c1d95', pointerEvents: 'none' }}>
-        DISTINCTIVE FEATURES OF THE WESTERN AUSTRALIAN CURRICULUM
+        Western Australian Curriculum Distinctive Features
       </p>
 
       {/* Progress Indicator UI */}

@@ -68,10 +68,10 @@
 .cu-row:nth-of-type(even) .cu-card { grid-column: 3; }
 .cu-row:nth-of-type(even) .cu-art { grid-column: 1; }
 .cu-node { position: relative; grid-row: 1; grid-column: 2; display: grid; place-items: center; width: 64px; height: 64px; border: 5px solid #fff; border-radius: 50%; background: linear-gradient(135deg, #7d52b8, #4c1d95); box-shadow: 0 0 0 7px rgba(91, 52, 144, 0.13); color: #fff; font-family: var(--opx-head); font-weight: 900; }
-.cu-tag { margin: 0 0 14px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.17em; text-transform: uppercase; color: var(--opx-gold); }
+.cu-tag { margin: 0 0 14px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.17em; text-transform: capitalize; color: var(--opx-gold); }
 .opx-root .cu-card .cu-card-title { margin: 0 0 16px; font-size: clamp(1.45rem, 2.2vw, 2.05rem); }
 .cu-card > p:not(.cu-tag) { margin: 0 0 12px; line-height: 1.65; color: var(--opx-ink-soft); }
-.cu-card small, .cu-extra small, .cu-steps small { display: block; margin: 20px 0 10px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--opx-violet); }
+.cu-card small, .cu-extra small, .cu-steps small { display: block; margin: 20px 0 10px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; text-transform: capitalize; color: var(--opx-violet); }
 .cu-card ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .cu-card li { padding: 8px 14px; border-radius: 999px; background: #f2ebfc; font-size: 0.84rem; font-weight: 800; color: var(--opx-violet); }
 
@@ -241,7 +241,7 @@
 /* room for the fixed tab bar under the main navigation */
 .opx-hero.cu-hero { padding-top: 172px; }
 @media (max-width: 900px) { .opx-hero.cu-hero { padding-top: 168px; } }
-.cu-kicker { margin: 0 0 10px; font-family: var(--opx-head); font-size: clamp(0.9rem, 1.2vw, 1.05rem); font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: var(--opx-gold); }
+.cu-kicker { margin: 0 0 10px; font-family: var(--opx-head); font-size: clamp(0.9rem, 1.2vw, 1.05rem); font-weight: 900; letter-spacing: 0.16em; text-transform: capitalize; color: var(--opx-gold); }
 .cu-kicker--sub { margin: 0 0 clamp(14px, 2.6vh, 24px); letter-spacing: 0.02em; text-transform: none; font-size: clamp(1rem, 1.5vw, 1.25rem); color: var(--opx-violet); }
 @media (max-width: 1000px) { .cu-quick::before { display: none; } }
 
@@ -257,7 +257,7 @@
 .cu-learn .is-extra i { background: linear-gradient(135deg, #c9a468, #8d6a35); box-shadow: 0 16px 24px -14px rgba(141, 106, 53, 0.95); }
 
 /* overview · scholarship amount */
-.cu-award strong small { display: block; margin-bottom: 2px; font-size: 0.4em; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); }
+.cu-award strong small { display: block; margin-bottom: 2px; font-size: 0.4em; font-weight: 800; letter-spacing: 0.12em; text-transform: capitalize; color: rgba(255, 255, 255, 0.75); }
 .cu-award p b { color: #f1d9aa; font-weight: 900; }
 .cu-global-copy strong { color: #6d28d9; font-weight: 900; }
 .cu-global-copy .cu-award > strong { color: #f1d9aa; }
@@ -322,7 +322,7 @@
 
 /* assessment · 3 grade table */
 .cu-grades { width: min(760px, 100%); margin: 36px auto 0; border-collapse: separate; border-spacing: 0 12px; }
-.cu-grades thead th { padding: 0 24px 4px; font-family: var(--opx-head); font-size: 0.78rem; font-weight: 900; letter-spacing: 0.18em; text-align: left; text-transform: uppercase; color: var(--opx-violet); }
+.cu-grades thead th { padding: 0 24px 4px; font-family: var(--opx-head); font-size: 0.78rem; font-weight: 900; letter-spacing: 0.18em; text-align: left; text-transform: capitalize; color: var(--opx-violet); }
 .cu-grades thead th:first-child { width: 120px; text-align: center; }
 .cu-grades tbody th, .cu-grades tbody td { padding: 14px 24px; background: #fff; border-top: 1px solid var(--opx-line); border-bottom: 1px solid var(--opx-line); box-shadow: 0 24px 36px -32px rgba(46, 27, 77, 0.8); }
 .cu-grades tbody th { border-left: 1px solid var(--opx-line); border-radius: 22px 0 0 22px; text-align: center; }

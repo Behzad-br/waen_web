@@ -88,7 +88,7 @@ html.lenis { height: auto; }
   font-family: var(--font-sans);
   font-weight: 300;
   letter-spacing: 0.15em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   font-size: 0.7rem;
 }
 
@@ -132,7 +132,7 @@ html.lenis { height: auto; }
   font-weight: 300;
   font-size: 0.66rem;
   letter-spacing: 0.18em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   transition: background-color 0.4s var(--ease-out-expo),
               color 0.4s var(--ease-out-expo),
               border-color 0.4s var(--ease-out-expo),

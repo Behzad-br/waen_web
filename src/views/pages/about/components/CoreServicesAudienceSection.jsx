@@ -398,8 +398,8 @@ export default function CoreServicesAudienceSection() {
                 </motion.div>
 
                 {/* Official Network Badge */}
-                <span className="mt-2.5 px-3 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase bg-[#6E308F] text-white shadow-xs font-mono">
-                  WAEN NETWORK
+                <span className="mt-2.5 px-3 py-0.5 rounded-full text-[9px] font-black tracking-wider capitalize bg-[#6E308F] text-white shadow-xs font-mono">
+                  WAEN Network
                 </span>
               </div>
             </div>
@@ -481,7 +481,7 @@ export default function CoreServicesAudienceSection() {
 
           {/* Bottom Badge */}
           <div className="flex justify-center mt-3 sm:mt-4">
-            <span className="px-4 py-1 rounded-full text-[10px] sm:text-[11px] font-black text-[#6E308F] border border-[#D8BCE8] bg-white tracking-widest uppercase shadow-2xs">
+            <span className="px-4 py-1 rounded-full text-[10px] sm:text-[11px] font-black text-[#6E308F] border border-[#D8BCE8] bg-white tracking-widest capitalize shadow-2xs">
               8 Comprehensive Pillars
             </span>
           </div>
@@ -692,10 +692,10 @@ export default function CoreServicesAudienceSection() {
                 </motion.div>
 
                 {/* Label Underneath */}
-                <span className="block text-[10px] font-black text-[#2E113C] tracking-widest text-center mt-2 uppercase leading-tight font-mono">
-                  GLOBAL
+                <span className="block text-[10px] font-black text-[#2E113C] tracking-widest text-center mt-2 capitalize leading-tight font-mono">
+                  Global
                   <br />
-                  MOBILITY
+                  Mobility
                 </span>
               </div>
             </div>
@@ -724,7 +724,7 @@ export default function CoreServicesAudienceSection() {
 
           {/* Bottom Badge */}
           <div className="flex justify-center mt-3 sm:mt-4">
-            <span className="px-4 py-1 rounded-full text-[10px] sm:text-[11px] font-bold text-[#6E308F] border border-[#D8BCE8] bg-white tracking-widest uppercase shadow-2xs">
+            <span className="px-4 py-1 rounded-full text-[10px] sm:text-[11px] font-bold text-[#6E308F] border border-[#D8BCE8] bg-white tracking-widest capitalize shadow-2xs">
               7 Empowered Groups
             </span>
           </div>

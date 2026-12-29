@@ -923,11 +923,11 @@ export default function VisionMission3DSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-xl sm:text-2xl lg:text-3xl font-black text-[#2E113C] tracking-tight flex items-center justify-center flex-wrap gap-2 sm:gap-2.5 leading-tight uppercase"
+            className="text-xl sm:text-2xl lg:text-3xl font-black text-[#2E113C] tracking-tight flex items-center justify-center flex-wrap gap-2 sm:gap-2.5 leading-tight capitalize"
           >
             <span>OUR</span>
             <span className="px-3.5 sm:px-4 py-0.5 sm:py-1 rounded-xl bg-[#6E308F] text-white shadow-[0_6px_16px_rgba(110,48,143,0.3)] border border-[#8A57A6]/40 text-lg sm:text-xl lg:text-2xl inline-block tracking-tight">
-              VISION & MISSION
+              Vision & Mission
             </span>
           </motion.h2>
         </div>
@@ -1056,7 +1056,7 @@ export default function VisionMission3DSection() {
                 </div>
               </div>
               <div>
-                <span className="text-[10px] font-black tracking-wider text-[#7E22CE] uppercase block leading-none mb-0.5">
+                <span className="text-[10px] font-black tracking-wider text-[#7E22CE] capitalize block leading-none mb-0.5">
                   GOAL
                 </span>
                 <h4 className="text-xs sm:text-[13px] font-black text-[#1E092B] leading-tight">

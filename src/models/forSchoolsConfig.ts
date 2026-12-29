@@ -93,7 +93,7 @@ export const brand = {
   name: "Western Australia Education Network (WAEN)",
   wordmark: "WAEN",
   tagline: "Become a WA Curriculum School",
-  locationCode: "PAKISTAN",
+  locationCode: "Pakistan",
 } as const;
 
 export const nav = {
@@ -104,7 +104,7 @@ export const nav = {
     { label: "Support", target: 0.68, from: 0.61, to: 0.75 },
     { label: "Network", target: 0.82, from: 0.75, to: 0.89 },
   ],
-  cta: { label: "EOI FORM", target: 0.95, from: 0.89, to: 1.0 },
+  cta: { label: "EOI Form", target: 0.95, from: 0.89, to: 1.0 },
 } as const;
 
 export const journey = { pages: 10 } as const;
@@ -113,7 +113,7 @@ export function navTargetFor(target: number): number {
 }
 
 export const hero = {
-  eyebrow: "FOR SCHOOLS",
+  eyebrow: "For Schools",
   wordmark: "Become a Partner School",
   tagline: "",
 } as const;
@@ -153,9 +153,9 @@ const contactRows: ContactRow[] = [
 ];
 export const contact = {
   start: 0.91, end: 1.0,
-  eyebrow: "BEGIN YOUR SCHOOL'S AFFILIATION JOURNEY",
+  eyebrow: "Begin Your School's Affiliation Journey",
   title: "Expression of Interest",
   socials,
   rows: contactRows,
 };
-export const ui = { scrollHint: "SCROLL TO EXPLORE", closeLabel: "CLOSE" } as const;
+export const ui = { scrollHint: "Scroll to Explore", closeLabel: "Close" } as const;

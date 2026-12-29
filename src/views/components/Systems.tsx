@@ -10,7 +10,7 @@ import {
   useState,
 } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { nav } from "../../models/content";
+import { nav, type NavGroup } from "../../models/content";
 import { gsap, ScrollTrigger, useGSAP } from "../../controllers/motion";
 import { prefetchRoute } from "../../controllers/pageLoaders";
 import "./Navigation.css";
@@ -64,9 +64,11 @@ export function Navigation() {
   const location = useLocation();
   const { playUi } = useSound();
 
-  useEffect(() => {
+  const [menuPath, setMenuPath] = useState(location.pathname);
+  if (menuPath !== location.pathname) {
+    setMenuPath(location.pathname);
     setMenuOpen(false);
-  }, [location.pathname]);
+  }
 
   // Close menu on Escape key
   useEffect(() => {
@@ -77,13 +79,13 @@ export function Navigation() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const isActive = (item: any) => {
+  const isActive = (item: NavGroup) => {
     if (item.href) {
       if (item.href === "/") {
         return location.pathname === "/";
       }
       if (
-        (item.label === "ABOUT" || item.href === "/what-is-waen/") &&
+        (item.label.toUpperCase() === "ABOUT" || item.href === "/what-is-waen/") &&
         (location.pathname.startsWith("/what-is-scsa") || location.pathname.startsWith("/scsa"))
       ) {
         return true;
@@ -93,10 +95,10 @@ export function Navigation() {
     return false;
   };
 
-  const handleLinkClick = (item: any) => {
+  const handleLinkClick = (item: NavGroup) => {
     playUi("open");
     setMenuOpen(false);
-    if (item.label === "ABOUT" || item.href === "/what-is-waen/") {
+    if (item.label.toUpperCase() === "ABOUT" || item.href === "/what-is-waen/") {
       window.dispatchEvent(new CustomEvent("resetAboutHome"));
       if (window.location.hash) {
         window.history.replaceState(null, "", "/what-is-waen/");

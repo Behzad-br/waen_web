@@ -171,7 +171,7 @@
     font-weight: 700;
     letter-spacing: 0.2em;
     line-height: 1.4;
-    text-transform: uppercase;
+    text-transform: capitalize;
   }
 
   h1 em,
@@ -273,7 +273,7 @@
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.08em;
-    text-transform: uppercase;
+    text-transform: capitalize;
   }
 
   .page-cta {
@@ -520,7 +520,7 @@
     font-size: 0.53rem;
     font-weight: 700;
     letter-spacing: 0.12em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     backdrop-filter: blur(8px);
   }
 
@@ -536,7 +536,7 @@
     font-size: 0.58rem;
     font-weight: 700;
     letter-spacing: 0.13em;
-    text-transform: uppercase;
+    text-transform: capitalize;
   }
 
   .source-note p {
@@ -580,7 +580,7 @@
     font-size: 0.6rem;
     font-weight: 700;
     letter-spacing: 0.1em;
-    text-transform: uppercase;
+    text-transform: capitalize;
   }
 
   .editorial-form input,
@@ -631,7 +631,7 @@
     font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.12em;
-    text-transform: uppercase;
+    text-transform: capitalize;
   }
 
   .prepared-message {
@@ -688,7 +688,7 @@
     font-size: 0.6rem;
     font-weight: 700;
     letter-spacing: 0.1em;
-    text-transform: uppercase;
+    text-transform: capitalize;
   }
 
   .related-pages {
@@ -733,7 +733,7 @@
     font-size: 0.58rem;
     font-weight: 700;
     letter-spacing: 0.12em;
-    text-transform: uppercase;
+    text-transform: capitalize;
   }
 
   .related-card h3 {
@@ -836,7 +836,7 @@
     font-size: 0.6rem;
     font-weight: 700;
     letter-spacing: 0.1em;
-    text-transform: uppercase;
+    text-transform: capitalize;
   }
 
   .eoi-progress button span {
@@ -907,7 +907,7 @@
     font-size: 0.55rem;
     font-weight: 700;
     letter-spacing: 0.1em;
-    text-transform: uppercase;
+    text-transform: capitalize;
   }
 
   .eoi-review dd {
@@ -933,7 +933,7 @@
     font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.1em;
-    text-transform: uppercase;
+    text-transform: capitalize;
   }
 
   .eoi-controls button:disabled {
@@ -984,7 +984,7 @@
     font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.12em;
-    text-transform: uppercase;
+    text-transform: capitalize;
   }
 }
 

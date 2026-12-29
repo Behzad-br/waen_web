@@ -11,6 +11,7 @@ import { IS_MOBILE } from "../../../../controllers/for-schools/device";
 import { woodTextures, marbleTextures, plasterBump, fabricBump, rugTexture,
   wallTextures, slatTextures, stoneTextures, groundTextures, cityFacadeTextures,
   asphaltTextures, pavementTextures } from "../../../../controllers/for-schools/textures";
+import { mulberry32 } from "../../../../controllers/random";
 
 // On mobile, MeshPhysicalMaterial's clearcoat adds shader uniforms/varyings that
 // — combined with many lights — overflow the mobile fragment-uniform limit and
@@ -665,7 +666,7 @@ function CityExterior({ mobile = false }: { mobile?: boolean }) {
   // Fill the blocks between streets with towers — set back from every curb so each one
   // lines a road. Deterministic RNG → identical every load.
   const clusters = useMemo(() => {
-    const rng = mulberry32Local(20260625);
+    const rng = mulberry32(20260625);
     const buckets: CityInstance[][] = CITY_TEMPLATES.map(() => []);
     let placed = 0, tries = 0;
     while (placed < COUNT && tries < COUNT * 40) {
@@ -690,12 +691,15 @@ function CityExterior({ mobile = false }: { mobile?: boolean }) {
     return buckets;
   }, [COUNT]);
 
-  // Day → night: lit windows glow. Eased so the toggle fades smoothly.
+  // Day → night: lit windows glow. Eased so the toggle fades smoothly. The materials
+  // are created once (no deps), so the ref always holds the same array; per-frame
+  // writes go through the ref, not the memoised render value.
   const nightRef = useRef(themeState.night);
+  const materialsRef = useRef(materials);
   useFrame((_state, delta) => {
     nightRef.current += (themeState.night - nightRef.current) * (1 - Math.exp(-3 * Math.min(delta, 0.1)));
     const ei = 0.1 + nightRef.current * 1.5;
-    for (const m of materials) m.emissiveIntensity = ei;
+    for (const m of materialsRef.current) m.emissiveIntensity = ei;
   });
 
   return (
@@ -707,17 +711,6 @@ function CityExterior({ mobile = false }: { mobile?: boolean }) {
       )}
     </group>
   );
-}
-
-// Local deterministic RNG (same algorithm as lib/textures) so the skyline layout is
-// stable across reloads without importing the texture module's private helper.
-function mulberry32Local(seed: number) {
-  return () => {
-    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 // ── STREETSCAPE (road grid, plaza, markings, streetlights, trees, cars) ────────
@@ -840,7 +833,7 @@ function Streetscape({ mobile = false }: { mobile?: boolean }) {
   // (just past the kerb); cars park in the kerbside lane (just inside the road). Nothing
   // is placed where a perpendicular street crosses, so junctions stay clear.
   const layout = useMemo(() => {
-    const rng = mulberry32Local(7777);
+    const rng = mulberry32(7777);
     const inPlot = (x: number, z: number) => Math.abs(x) < 12 && z < 6 && z > -30;
     const lightOff = STREET_HALF + 0.8;   // 4.8 → on the sidewalk near the kerb
     const treeOff = STREET_HALF + 1.9;    // 5.9 → further onto the sidewalk
@@ -905,6 +898,8 @@ function Streetscape({ mobile = false }: { mobile?: boolean }) {
 
   const nightRef = useRef(themeState.night);
   const realLightRefs = useRef<(THREE.PointLight | null)[]>([]);
+  // Road materials are created once (no deps); the night sheen writes to them via this ref.
+  const roadsRef = useRef(surfaces.roads);
 
   const poleH = 5.0;
   const poles = layout.lights.map((l) => [l.pos[0], poleH / 2, l.pos[2]] as [number, number, number]);
@@ -920,7 +915,7 @@ function Streetscape({ mobile = false }: { mobile?: boolean }) {
     const n = nightRef.current;
     MAT_LAMP.emissiveIntensity = 0.3 + n * 3.4;
     MAT_STREAK.opacity = n * 0.55;
-    for (const r of surfaces.roads) { r.mat.roughness = 0.9 - n * 0.5; r.mat.metalness = n * 0.18; }
+    for (const r of roadsRef.current) { r.mat.roughness = 0.9 - n * 0.5; r.mat.metalness = n * 0.18; }
     for (const lt of realLightRefs.current) if (lt) lt.intensity = n * 5.5;
   });
 
@@ -1178,7 +1173,7 @@ function ClassroomSmartboard({ pos, rot = 0 }: { pos: [number, number, number]; 
       // Header title
       ctx.fillStyle = "#F5EDFA";
       ctx.font = "bold 36px 'Inter', sans-serif";
-      ctx.fillText("WESTERN AUSTRALIAN CURRICULUM", 45, 75);
+      ctx.fillText("Western Australian Curriculum", 45, 75);
 
       ctx.fillStyle = "#DFBE7A";
       ctx.font = "600 22px 'Inter', sans-serif";
@@ -1272,7 +1267,7 @@ function SchoolBanner({ pos, rot = 0 }: { pos: [number, number, number]; rot?: n
       ctx.fillText("WAEN · ACADEMIC EXCELLENCE", 0, -10);
       ctx.fillStyle = "#DFBE7A";
       ctx.font = "600 19px 'Inter', sans-serif";
-      ctx.fillText("SCSA AUTHORISED CURRICULUM", 0, 28);
+      ctx.fillText("SCSA Authorised Curriculum", 0, 28);
       ctx.restore();
     }
     const tx = new THREE.CanvasTexture(canvas);

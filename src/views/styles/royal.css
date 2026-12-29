@@ -52,7 +52,7 @@ body.royal-on .page-breadcrumb {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .royal-page-film {
@@ -208,7 +208,7 @@ body.royal-on .eoi-form label {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 body.royal-on .editorial-form input,
@@ -651,13 +651,13 @@ body.royal-on .story-path {
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .story-path-copy strong {
   font-size: 0.78rem;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--royal-muted);
 }
 
@@ -683,7 +683,7 @@ body.royal-on .story-path {
   font-style: normal;
   font-weight: 700;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 @media (min-width: 900px) {

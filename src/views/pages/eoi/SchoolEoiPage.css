@@ -2,7 +2,7 @@
 .eoi-wrap { width: min(920px, 100% - 28px); margin-inline: auto; }
 .eoi-head { text-align: center; }
 .opx-root .eoi-back { display: inline-block; margin-bottom: 20px; padding: 9px 18px; border: 1px solid var(--opx-line); border-radius: 999px; background: #fff; font-size: 0.82rem; font-weight: 800; color: var(--opx-violet); text-decoration: none; }
-.eoi-kicker { margin: 0 0 8px; font-size: 0.76rem; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: var(--opx-gold); }
+.eoi-kicker { margin: 0 0 8px; font-size: 0.76rem; font-weight: 900; letter-spacing: 0.2em; text-transform: capitalize; color: var(--opx-gold); }
 .eoi-block { margin: 18px 0 34px; padding: 18px 26px; border: 1px solid #e6d8f8; border-left: 6px solid #7c3aed; border-radius: 20px; background: linear-gradient(135deg, #fff 25%, #f6effe); box-shadow: 0 26px 46px -34px rgba(76, 29, 149, 0.55); text-align: left; font-weight: 700; line-height: 1.65; color: #3b2260; }
 .eoi-block strong { display: block; margin-top: 4px; font-family: var(--opx-head); font-size: 1.12rem; font-weight: 900; color: #2e1b4d; }
 
