@@ -40,9 +40,8 @@ const mission = [
   "Create pathways for students to access higher education opportunities worldwide.",
 ];
 
-const values = ["Academic Excellence", "Integrity", "Innovation", "Collaboration", "Student-Centred Learning", "Continuous Improvement", "Global Perspective"];
 
-function Title({ as: Tag = "h2", dark, purple, className = "opx-title--chapter" }: { as?: "h1" | "h2"; dark: string; purple: string; className?: string }) {
+function Title({ as: Tag = "h2", dark, purple, className = "opx-title--chapter", oneLine = false }: { as?: "h1" | "h2"; dark: string; purple: string; className?: string; oneLine?: boolean }) {
   const words = (text: string, tone: "dark" | "purple") =>
     text.split(" ").map((word, i) => (
       <Fragment key={tone + i}>
@@ -54,7 +53,7 @@ function Title({ as: Tag = "h2", dark, purple, className = "opx-title--chapter" 
   return (
     <Tag className={`opx-title ${className}`} data-words>
       {words(dark, "dark")}
-      <br />
+      {oneLine ? null : <br />}
       {words(purple, "purple")}
     </Tag>
   );
@@ -112,7 +111,6 @@ export default function CeoMessagePage() {
         });
 
         gsap.from(".ceo-mission li", { rotationX: -80, y: 90, autoAlpha: 0, transformPerspective: 900, transformOrigin: "50% 100%", duration: 0.9, stagger: 0.12, ease: "back.out(1.5)", scrollTrigger: { trigger: ".ceo-mission", start: "top 90%", once: true } });
-        gsap.from(".ceo-values li", { rotationX: -90, y: 40, autoAlpha: 0, transformPerspective: 600, duration: 0.7, stagger: 0.09, ease: "back.out(1.7)", scrollTrigger: { trigger: ".ceo-values", start: "top 92%", once: true } });
 
         return () => {
           area.removeEventListener("pointermove", move);
@@ -135,12 +133,8 @@ export default function CeoMessagePage() {
       <header className="ceo-hero">
         <div className="opx-wrap ceo-hero-grid">
           <div className="ceo-intro">
-            <p className="opx-pill" data-reveal>Message from the CEO</p>
-            <Title as="h1" className="opx-title--hero" dark="Zahoor" purple="Elahi." />
+            <Title as="h1" className="opx-title--hero" dark="Zahoor" purple="Elahi" oneLine />
             <p className="ceo-role" data-reveal>Chief Executive Officer · WAEN</p>
-            <blockquote className="ceo-block" data-reveal>
-              Western Australian Curriculum, brought closer to every school and student in Pakistan.
-            </blockquote>
             <button type="button" className="opx-btn ceo-btn" onClick={() => jump("message")} data-reveal>
               Read the message <span aria-hidden="true">↓</span>
             </button>
@@ -203,7 +197,7 @@ export default function CeoMessagePage() {
             ))}
             <footer data-reveal>
               <span className="ceo-sign">Zahoor Elahi</span>
-              <small>Chief Executive Officer, Western Australian Education Network</small>
+              <small>CEO</small>
             </footer>
           </article>
         </div>
@@ -212,7 +206,7 @@ export default function CeoMessagePage() {
         <div className="opx-wrap">
           <div className="opx-center">
             <p className="opx-pill" data-reveal>What guides us</p>
-            <Title dark="Our Vision" purple="& Mission." />
+            <Title dark="Vision" purple="& Mission" />
           </div>
           <blockquote className="ceo-vision" data-reveal>
             <small>Vision</small>
@@ -226,11 +220,6 @@ export default function CeoMessagePage() {
               </li>
             ))}
           </ol>
-          <ul className="ceo-values" aria-label="Our values">
-            {values.map((v) => (
-              <li key={v}>{v}</li>
-            ))}
-          </ul>
         </div>
       </section>
 

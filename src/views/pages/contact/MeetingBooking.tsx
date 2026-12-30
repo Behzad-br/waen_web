@@ -100,7 +100,7 @@ function Calendar({ selected, onSelect, now }: { selected: Date | null; onSelect
 type Status = "idle" | "sending" | "sent" | "failed";
 
 export default function MeetingBooking() {
-  const now = useMemo(officeNow, []);
+  const [now] = useState(officeNow);
   const [day, setDay] = useState<Date | null>(null);
   const [slot, setSlot] = useState<number | null>(null);
   const [email, setEmail] = useState("");

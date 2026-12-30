@@ -180,9 +180,9 @@ export default function CinematicTeamPage() {
             <div className="hero-inner">
               <div className="hero-copy">
                 <h1 id="heroTitle">
-                  <span>THE PEOPLE</span>
+                  <span>The People</span>
                   <span>
-                    BEHIND <span className="gradient-word">WAEN</span>
+                    Behind <span className="gradient-word">WAEN</span>
                   </span>
                 </h1>
                 <p className="hero-tagline">
@@ -245,7 +245,7 @@ export default function CinematicTeamPage() {
               </div>
             </div>
 
-            <span className="hero-scroll-label">SCROLL TO MEET THE TEAM</span>
+            <span className="hero-scroll-label">Scroll to Meet the Team</span>
             <span className="hero-hairline" aria-hidden="true"></span>
             <span className="hero-indicator" aria-hidden="true">
               <i></i>

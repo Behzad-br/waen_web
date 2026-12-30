@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { BookOpen, ClipboardCheck, LayoutGrid, Route } from "lucide-react";
 
 /* Tabs for the four WA Curriculum pages, styled like the About tabs (AboutHeader). */
-export const CURRICULUM_TABS = [
+const CURRICULUM_TABS = [
   { id: "overview", label: "Curriculum Overview", path: "/curriculum/", icon: BookOpen },
   { id: "pathways", label: "Education Pathways", path: "/curriculum/education-pathways/", icon: Route },
   { id: "areas", label: "Learning Areas", path: "/curriculum/learning-areas/", icon: LayoutGrid },

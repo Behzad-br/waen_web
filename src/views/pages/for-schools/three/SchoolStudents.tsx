@@ -312,7 +312,7 @@ function WAENEntrySign() {
       ctx.font = "800 128px 'Inter', Arial, sans-serif";
       ctx.fillText("WAEN", 512, 150);
       ctx.font = "bold 28px 'Inter', Arial, sans-serif";
-      ctx.fillText("WESTERN AUSTRALIA EDUCATION NETWORK", 512, 198);
+      ctx.fillText("Western Australia Education Network", 512, 198);
       ctx.fillStyle = "#DFBE7A";
       ctx.fillRect(240, 222, 544, 8);
     }

@@ -62,7 +62,11 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", handle);
   }, [menuOpen]);
 
-  useEffect(() => { if (menuOpen) setHidden(false); }, [menuOpen]);
+  // Opening the menu always reveals the bar (done in the click handler, not an effect).
+  const toggleMenu = useCallback(() => {
+    if (!menuOpen) setHidden(false);
+    setMenuOpen(!menuOpen);
+  }, [menuOpen]);
 
   const scrollTo = useCallback((link: string) => {
     const frac = NAV_TARGETS[link] ?? 0;
@@ -120,7 +124,7 @@ export default function Navigation() {
                       fontWeight: 500,
                       fontSize: "0.64rem",
                       letterSpacing: "0.1em",
-                      textTransform: "uppercase",
+                      textTransform: "capitalize",
                       color: isActive ? "#ffffff" : "rgba(255,255,255,0.6)",
                       transition: "color 0.3s ease",
                     }}
@@ -189,7 +193,7 @@ export default function Navigation() {
               fontWeight: 600,
               fontSize: "0.62rem",
               letterSpacing: "0.2em",
-              textTransform: "uppercase",
+              textTransform: "capitalize",
               padding: "7px 18px",
               marginRight: "2px",
               border: "1px solid rgba(223,190,122,0.35)",
@@ -213,7 +217,7 @@ export default function Navigation() {
           {/* Menu toggle for mobile */}
           <button
             className="md:hidden flex-none inline-flex items-center justify-center cursor-pointer"
-            onClick={() => setMenuOpen((o) => !o)}
+            onClick={toggleMenu}
             aria-label="Toggle menu"
             style={{
               width: 32,
@@ -289,7 +293,7 @@ export default function Navigation() {
                 fontWeight: 400,
                 fontSize: "0.6rem",
                 letterSpacing: "0.35em",
-                textTransform: "uppercase",
+                textTransform: "capitalize",
                 color: "#DFBE7A",
               }}
             >

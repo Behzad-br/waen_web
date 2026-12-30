@@ -165,7 +165,7 @@ export default function CoreServicesAudienceSection() {
           <div className="text-center max-w-3xl mx-auto mb-4 sm:mb-5 relative">
             {/* Title styled in user's royal purple color (#6E308F) */}
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight flex items-center justify-center flex-wrap gap-2 sm:gap-2.5 leading-tight">
-              <span className="text-[#2E113C] drop-shadow-sm">Our Core</span>
+              <span className="text-[#2E113C] drop-shadow-sm">Our</span>
               <span className="px-3.5 sm:px-4 py-0.5 sm:py-1 rounded-xl bg-[#6E308F] text-white shadow-[0_6px_16px_rgba(110,48,143,0.3)] border border-[#8A57A6]/40 text-lg sm:text-xl lg:text-2xl inline-block tracking-tight hover:scale-[1.02] transition-transform duration-300">
                 Services
               </span>
@@ -202,9 +202,6 @@ export default function CoreServicesAudienceSection() {
                       >
                         <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </div>
-                      <span className="text-[9px] font-black font-mono tracking-wider text-[#6E308F] bg-[#F3E8FF] px-2 py-0.5 rounded-full border border-[#D8BCE8]/60">
-                        PILLAR {service.pillar}
-                      </span>
                     </div>
 
                     <h4 className="text-[12px] sm:text-[12.5px] font-black text-[#2E113C] leading-snug group-hover:text-[#6E308F] transition-colors">
@@ -398,8 +395,8 @@ export default function CoreServicesAudienceSection() {
                 </motion.div>
 
                 {/* Official Network Badge */}
-                <span className="mt-2.5 px-3 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase bg-[#6E308F] text-white shadow-xs font-mono">
-                  WAEN NETWORK
+                <span className="mt-2.5 px-3 py-0.5 rounded-full text-[9px] font-black tracking-wider capitalize bg-[#6E308F] text-white shadow-xs font-mono">
+                  WAEN Network
                 </span>
               </div>
             </div>
@@ -432,9 +429,6 @@ export default function CoreServicesAudienceSection() {
                       >
                         <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </div>
-                      <span className="text-[9px] font-black font-mono tracking-wider text-[#6E308F] bg-[#F3E8FF] px-2 py-0.5 rounded-full border border-[#D8BCE8]/60">
-                        PILLAR {service.pillar}
-                      </span>
                     </div>
 
                     <h4 className="text-[12px] sm:text-[12.5px] font-black text-[#2E113C] leading-snug group-hover:text-[#6E308F] transition-colors">
@@ -464,9 +458,6 @@ export default function CoreServicesAudienceSection() {
                     >
                       <Icon className="w-4 h-4" />
                     </div>
-                    <span className="text-[9px] font-black font-mono tracking-wider text-[#6E308F] bg-[#F3E8FF] px-2 py-0.5 rounded-full border border-[#D8BCE8]/60">
-                      PILLAR {service.pillar}
-                    </span>
                   </div>
                   <h4 className="text-xs font-black text-[#2E113C] leading-snug mb-1">
                     {service.title}
@@ -477,13 +468,6 @@ export default function CoreServicesAudienceSection() {
                 </div>
               );
             })}
-          </div>
-
-          {/* Bottom Badge */}
-          <div className="flex justify-center mt-3 sm:mt-4">
-            <span className="px-4 py-1 rounded-full text-[10px] sm:text-[11px] font-black text-[#6E308F] border border-[#D8BCE8] bg-white tracking-widest uppercase shadow-2xs">
-              8 Comprehensive Pillars
-            </span>
           </div>
         </div>
       </section>
@@ -692,10 +676,10 @@ export default function CoreServicesAudienceSection() {
                 </motion.div>
 
                 {/* Label Underneath */}
-                <span className="block text-[10px] font-black text-[#2E113C] tracking-widest text-center mt-2 uppercase leading-tight font-mono">
-                  GLOBAL
+                <span className="block text-[10px] font-black text-[#2E113C] tracking-widest text-center mt-2 capitalize leading-tight font-mono">
+                  Global
                   <br />
-                  MOBILITY
+                  Mobility
                 </span>
               </div>
             </div>
@@ -724,7 +708,7 @@ export default function CoreServicesAudienceSection() {
 
           {/* Bottom Badge */}
           <div className="flex justify-center mt-3 sm:mt-4">
-            <span className="px-4 py-1 rounded-full text-[10px] sm:text-[11px] font-bold text-[#6E308F] border border-[#D8BCE8] bg-white tracking-widest uppercase shadow-2xs">
+            <span className="px-4 py-1 rounded-full text-[10px] sm:text-[11px] font-bold text-[#6E308F] border border-[#D8BCE8] bg-white tracking-widest capitalize shadow-2xs">
               7 Empowered Groups
             </span>
           </div>

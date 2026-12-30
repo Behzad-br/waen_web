@@ -69,8 +69,8 @@
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding-top: clamp(124px, 15vh, 142px);
+  justify-content: flex-start;
+  padding-top: clamp(134px, 15vh, 146px);
   padding-bottom: clamp(12px, 2vh, 20px);
   padding-inline: 0;
   box-sizing: border-box;
@@ -160,6 +160,7 @@
   width: 100%;
   max-width: 1040px;
   margin-inline: auto;
+  margin-top: auto;
   min-height: 155px;
   max-height: 220px;
   height: clamp(155px, 22vh, 215px);
@@ -460,95 +461,14 @@
   }
 }
 
-.ibcc-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  max-width: 1030px;
-  margin: 0 auto;
-  width: 100%;
-  position: relative;
-  z-index: 4;
-}
-
-.ibcc-card {
-  position: relative;
-  min-height: auto;
-  padding: clamp(10px, 1.3vh, 14px) clamp(16px, 1.8vw, 22px);
-  text-align: center;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  justify-content: center;
-  background: linear-gradient(150deg, rgba(255, 255, 255, .97), rgba(252, 249, 255, .94));
-  border: 1.5px solid rgba(192, 132, 252, .32);
-  border-radius: 18px;
-  box-shadow: 0 14px 28px rgba(91, 52, 144, .08), 0 2px 8px rgba(0, 0, 0, .03);
-  backdrop-filter: blur(12px);
-  transform: none;
-  opacity: 1;
-  will-change: transform, opacity;
-  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-}
-
-.ibcc-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(91, 52, 144, .55);
-  box-shadow: 0 18px 36px rgba(91, 52, 144, .14), 0 4px 12px rgba(192, 132, 252, .2);
-}
-
-.ibcc-card::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 20%;
-  right: 20%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(91, 52, 144, 0.45), transparent);
-  opacity: .7;
-}
-
-.card-eyebrow {
-  font-size: 11px;
-  font-weight: 850;
-  letter-spacing: .14em;
-  color: #5B3490;
-  margin: 0;
-}
-
-.card-big {
-  font-size: clamp(28px, 2.7vw, 40px);
-  letter-spacing: -.05em;
-  line-height: 1.05;
-  font-weight: 900;
-  color: #5B3490;
-  margin-top: 2px;
-}
-
-.card-subtitle {
-  font-size: clamp(12px, 1vw, 14px);
-  color: #181B2B;
-  font-weight: 750;
-  line-height: 1.2;
-  margin: 2px 0 0;
-}
-
-.card-body {
-  color: #4B5563;
-  margin-top: 4px;
-  margin-bottom: 0;
-  line-height: 1.38;
-  font-size: clamp(11px, .82vw, 12.5px);
-  max-width: 355px;
-}
-
 .ibcc-bottom {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
   gap: 5px;
-  margin-top: clamp(4px, 0.8vh, 8px);
+  margin-top: clamp(18px, 4vh, 40px);
+  margin-bottom: auto;
   opacity: 1;
   transform: none;
   will-change: transform, opacity;
@@ -674,16 +594,6 @@
   transform: translateY(var(--flagY, 38px)) rotateY(9deg) scale(var(--flagScale, .84));
 }
 
-.js-ibcc .ibcc-card.card-ssc {
-  opacity: var(--card1Opacity, 0);
-  transform: translateY(var(--card1Y, 50px)) scale(var(--card1Scale, .95));
-}
-
-.js-ibcc .ibcc-card.card-hssc {
-  opacity: var(--card2Opacity, 0);
-  transform: translateY(var(--card2Y, 50px)) scale(var(--card2Scale, .95));
-}
-
 .js-ibcc .ibcc-bottom {
   opacity: var(--bottomOpacity, 0);
   transform: translateY(var(--bottomY, 14px));
@@ -701,7 +611,7 @@
     margin-top: 0;
   }
   .ibcc-inner {
-    padding-top: clamp(118px, 14.5vh, 132px);
+    padding-top: 134px;
     padding-bottom: 8px;
   }
   .bridge-showcase {
@@ -721,32 +631,22 @@
     left: calc(85.65% + 8px);
     right: auto;
   }
-  .ibcc-card {
-    min-height: auto;
-    padding: 8px 16px;
-    border-radius: 16px;
-  }
-  .card-big {
-    font-size: clamp(24px, 2.2vw, 32px);
-    margin-top: 1px;
-  }
-  .card-subtitle {
-    font-size: 11.5px;
-    margin-top: 1px;
-  }
-  .card-body {
-    font-size: 10.5px;
-    margin-top: 2px;
-    line-height: 1.32;
-  }
   .ibcc-bottom {
     gap: 4px;
-    margin-top: 4px;
+    margin-top: 14px;
   }
   .ibcc-cta {
     min-height: 35px;
     padding: 7px 20px;
     font-size: 10px;
+  }
+}
+
+@media(max-height: 560px) and (min-width: 801px) {
+  .bridge-showcase {
+    min-height: 110px;
+    max-height: 150px;
+    height: clamp(110px, 22vh, 150px);
   }
 }
 
@@ -766,16 +666,6 @@
   }
   .flag-station.australia { right: calc(85.65% + 6px); left: auto; }
   .flag-station.pakistan { left: calc(85.65% + 6px); right: auto; }
-  .ibcc-cards {
-    gap: 14px;
-  }
-  .ibcc-card {
-    padding: 15px 15px;
-    min-height: 170px;
-  }
-  .card-body {
-    font-size: 12px;
-  }
 }
 
 @media(max-width: 620px) {
@@ -830,23 +720,6 @@
   .flag-frame svg {
     border-radius: 3px;
   }
-  .ibcc-cards {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    max-width: 440px;
-    margin-top: 5px;
-  }
-  .ibcc-card {
-    min-height: 154px;
-    padding: 20px 17px;
-  }
-  .card-big {
-    font-size: 48px;
-  }
-  .card-body {
-    max-width: 305px;
-    font-size: 12.5px;
-  }
   .ibcc-bottom {
     gap: 17px;
     margin-top: 28px;
@@ -873,17 +746,6 @@
   }
   .js-ibcc .flag-station.pakistan {
     transform: translateY(var(--flagY, 25px)) scale(var(--flagScale, .88));
-  }
-  .js-ibcc .ibcc-card.card-ssc,
-  .js-ibcc .ibcc-card.card-hssc {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity .65s ease, transform .65s ease;
-  }
-  .js-ibcc .ibcc-card.card-ssc.mobile-visible,
-  .js-ibcc .ibcc-card.card-hssc.mobile-visible {
-    opacity: 1;
-    transform: none;
   }
   .js-ibcc .ibcc-bottom {
     opacity: 0;
@@ -927,11 +789,6 @@
   .flag-cloth-ripple,
   .flag-plinth {
     animation: none !important;
-    transform: none !important;
-  }
-  .js-ibcc .ibcc-card.card-ssc,
-  .js-ibcc .ibcc-card.card-hssc {
-    opacity: 1 !important;
     transform: none !important;
   }
   .js-ibcc .ibcc-bottom {

@@ -10,6 +10,12 @@ interface TabItem {
 
 const TABS: TabItem[] = [
   {
+    id: "team",
+    label: "CEO Message",
+    path: "/ceo-message/",
+    icon: Users,
+  },
+  {
     id: "waen",
     label: "Explore WAEN",
     path: "/what-is-waen/#/explore-waen",
@@ -20,12 +26,6 @@ const TABS: TabItem[] = [
     label: "Explore SCSA",
     path: "/what-is-scsa/",
     icon: ShieldCheck,
-  },
-  {
-    id: "team",
-    label: "CEO Message",
-    path: "/ceo-message/",
-    icon: Users,
   },
 ];
 
@@ -55,7 +55,7 @@ export default function AboutHeader() {
 
   const handleTabClick = (path: string) => {
     if (path.includes("explore-waen")) {
-      window.location.hash = "#/explore-waen";
+      window.location.assign("#/explore-waen");
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };

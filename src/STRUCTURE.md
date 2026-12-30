@@ -17,4 +17,4 @@
 - Looping CSS animations pause while their section is off screen (`[data-offscreen]`, set by `animationGate.ts`).
 - Animate `transform` and `opacity` only. Animating `left`, `top`, `box-shadow` or `background-position`, or anything under a `backdrop-filter`, repaints on every frame.
 
-Commands: `npm run dev` to work locally, `npm run build` to create the live version.
+Commands: `npm run dev` to work locally, `npm run build` to create the live version, `npm run lint` to check the code, `npm test` to run the browser smoke tests on the build (desktop, tablet and phone; run `npm run test:install` once first to download the test browser).

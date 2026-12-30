@@ -539,8 +539,8 @@ export default function CoreValuesTreeSection() {
             </motion.div>
 
             {/* Nexus Core Label */}
-            <span className="mt-1 px-2.5 py-0.5 rounded-full text-[8px] font-black tracking-widest uppercase bg-[#2E113C] text-[#DFBE7A] border border-[#DFBE7A]/40 shadow-xs font-mono">
-              WAEN CONVERGENCE
+            <span className="mt-1 px-2.5 py-0.5 rounded-full text-[8px] font-black tracking-widest capitalize bg-[#2E113C] text-[#DFBE7A] border border-[#DFBE7A]/40 shadow-xs font-mono">
+              WAEN Convergence
             </span>
           </div>
 
@@ -633,7 +633,7 @@ export default function CoreValuesTreeSection() {
                       <div className="w-7 h-7 rounded-lg bg-[#2D0D3D] border border-[#DFBE7A]/60 text-[#FDE68A] flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
                         <Icon className="w-3.5 h-3.5 text-[#FDE68A]" />
                       </div>
-                      <span className="text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#2A0A3A] text-[#FDE68A] border border-[#DFBE7A]/50">
+                      <span className="text-[9.5px] font-black capitalize tracking-wider px-2 py-0.5 rounded-full bg-[#2A0A3A] text-[#FDE68A] border border-[#DFBE7A]/50">
                         {val.badge}
                       </span>
                     </div>
@@ -690,7 +690,7 @@ export default function CoreValuesTreeSection() {
               <div className="w-8 h-8 rounded-full border-2 border-[#DFBE7A] p-0.5 bg-white">
                 <img src={waenEmblem} alt="WAEN Emblem" className="w-full h-full object-contain rounded-full" />
               </div>
-              <span className="text-sm font-black text-white uppercase tracking-wider">
+              <span className="text-sm font-black text-white capitalize tracking-wider">
                 WAEN Convergence Tree
               </span>
             </div>
@@ -730,7 +730,7 @@ export default function CoreValuesTreeSection() {
                       <div className="w-9 h-9 rounded-xl bg-[#2D0D3D] border border-[#DFBE7A]/50 flex items-center justify-center text-[#FDE68A]">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2A0A3A] text-[#FDE68A] border border-[#DFBE7A]/50">
+                      <span className="text-[10px] font-black capitalize tracking-wider px-2.5 py-0.5 rounded-full bg-[#2A0A3A] text-[#FDE68A] border border-[#DFBE7A]/50">
                         {val.badge}
                       </span>
                     </div>
@@ -790,7 +790,7 @@ export default function CoreValuesTreeSection() {
                   <activeValue.icon className="w-6 h-6 text-[#DFBE7A]" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#FAF7FD] text-[#6E308F] border border-[rgba(181,151,197,0.3)]">
+                  <span className="text-[10px] font-black capitalize tracking-widest px-2.5 py-0.5 rounded-full bg-[#FAF7FD] text-[#6E308F] border border-[rgba(181,151,197,0.3)]">
                     {activeValue.badge}
                   </span>
                   <h3 className="text-xl font-black text-[#2E113C] mt-1">
@@ -807,7 +807,7 @@ export default function CoreValuesTreeSection() {
               {/* Pillars List */}
               {activeValue.details && (
                 <div className="mb-6 space-y-2.5">
-                  <h4 className="text-xs font-black uppercase tracking-wider text-[#6E308F]">
+                  <h4 className="text-xs font-black capitalize tracking-wider text-[#6E308F]">
                     Key Quality Assurance Markers:
                   </h4>
                   {activeValue.details.map((point, idx) => (

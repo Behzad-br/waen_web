@@ -453,7 +453,7 @@ export default function HeroSection({ onExploreWAEN }) {
               WebkitTextFillColor: "transparent",
             }}
           >
-            World-Class Education
+            Australian Education
           </span>
         </motion.h1>
 
@@ -465,6 +465,7 @@ export default function HeroSection({ onExploreWAEN }) {
           className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-5 mt-6 sm:mt-8 lg:mt-9 mb-4"
         >
           {[
+            { label: "CEO Message", href: "/ceo-message/" },
             {
               label: "Explore WAEN",
               href: "#/explore-waen",
@@ -476,7 +477,6 @@ export default function HeroSection({ onExploreWAEN }) {
               },
             },
             { label: "Explore SCSA", href: "/what-is-scsa/" },
-            { label: "CEO Message", href: "/ceo-message/" },
           ].map((btn, i) => (
             <motion.div
               key={btn.label}

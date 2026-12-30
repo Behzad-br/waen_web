@@ -27,7 +27,7 @@ export const FAQS_CONTENT = {
     {
       id: "qualifications-recognition",
       number: "01",
-      title: "QUALIFICATIONS & RECOGNITION",
+      title: "Qualifications & Recognition",
       questions: [
         {
           id: "q1",
@@ -52,7 +52,7 @@ export const FAQS_CONTENT = {
     {
       id: "opportunities-pakistan",
       number: "02",
-      title: "OPPORTUNITIES IN PAKISTAN",
+      title: "Opportunities in Pakistan",
       questions: [
         {
           id: "q4",
@@ -102,7 +102,7 @@ export const FAQS_CONTENT = {
     {
       id: "universities-scholarships",
       number: "04",
-      title: "UNIVERSITIES & SCHOLARSHIPS",
+      title: "Universities & Scholarships",
       questions: [
         {
           id: "q10",
@@ -133,7 +133,7 @@ export const FAQS_CONTENT = {
     {
       id: "subject-selection-future",
       number: "05",
-      title: "SUBJECT SELECTION & FUTURE PLANNING",
+      title: "Subject Selection & Future Planning",
       questions: [
         {
           id: "q14",

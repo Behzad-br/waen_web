@@ -309,6 +309,7 @@ export default function SkySystem() {
     const { skyTop, skyHorizon, ground, ambColor, ambInt, fogColor } = sampleTheme(p, night);
 
     if (matRef.current) {
+      const uniforms = matRef.current.uniforms;
       uniforms.uProgress.value   = p;
       uniforms.uTime.value       = clock.getElapsedTime();
       uniforms.uNight.value      = night;

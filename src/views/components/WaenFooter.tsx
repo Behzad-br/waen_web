@@ -1,9 +1,14 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { Globe, Landmark, Mail, Phone } from "lucide-react";
+import { contact } from "../../models/content";
 import "./WaenFooter.css";
 
 // Link opened when someone clicks the designer's name in the footer.
 const DESIGNER_URL = "https://www.instagram.com/behzad_rehan/";
+
+// General contact line (the information number on the Contact page).
+const phoneLine = contact.offices.find((o) => o.label === "Information") ?? contact.offices[0];
 
 export default function WaenFooter() {
   const [imgError, setImgError] = useState(false);
@@ -39,13 +44,41 @@ export default function WaenFooter() {
                 <strong className="text-[19px] font-black tracking-[-0.5px] text-[#1f0b3d] block leading-none">
                   WAEN
                 </strong>
-                <span className="text-[8px] font-extrabold tracking-[1.2px] text-[#6b5b82] uppercase block mt-0.5">
-                  WESTERN AUSTRALIA EDUCATION NETWORK
+                <span className="text-[8px] font-extrabold tracking-[1.2px] text-[#6b5b82] capitalize block mt-0.5">
+                  Western Australia Education Network
                 </span>
               </div>
             </div>
           )}
         </Link>
+
+        {/* Middle: contact number, e-mail, WAEN website and SCSA website */}
+        <ul className="waen-sitefooter__contact" aria-label="Contact details">
+          <li>
+            <a href={`tel:${phoneLine.tel}`}>
+              <Phone aria-hidden="true" />
+              {phoneLine.phone}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${contact.email}`}>
+              <Mail aria-hidden="true" />
+              {contact.email}
+            </a>
+          </li>
+          <li>
+            <a href="https://waen.com.au/" target="_blank" rel="noopener noreferrer">
+              <Globe aria-hidden="true" />
+              waen.com.au
+            </a>
+          </li>
+          <li>
+            <a href="https://www.scsa.wa.edu.au/" target="_blank" rel="noopener noreferrer">
+              <Landmark aria-hidden="true" />
+              scsa.wa.edu.au
+            </a>
+          </li>
+        </ul>
 
         {/* Right: Social Media Icon Buttons */}
         <div className="waen-sitefooter__social" aria-label="Social media links">

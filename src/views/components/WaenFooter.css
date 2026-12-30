@@ -36,6 +36,10 @@
 }
 .waen-sitefooter__logo:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6); }
 .waen-sitefooter__logo img { display: block; height: 44px; width: auto; max-width: 200px; object-fit: contain; }
+.waen-sitefooter__contact { flex: 1 1 auto; display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 14px 40px; margin: 0; padding: 0; list-style: none; }
+.waen-sitefooter__contact a { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; line-height: 1.4; color: #d1d5db; text-decoration: none; transition: color 0.2s; }
+.waen-sitefooter__contact a:hover { color: #c4a5f5; }
+.waen-sitefooter__contact svg { flex: none; width: 17px; height: 17px; color: #a78bfa; }
 .waen-sitefooter__social { display: flex; align-items: center; gap: 14px; }
 .waen-sitefooter__social a {
   width: 44px;
@@ -74,6 +78,7 @@
 }
 @media (max-width: 639px) {
   .waen-sitefooter__top { padding: 40px 24px; justify-content: center; }
+  .waen-sitefooter__contact { grid-template-columns: auto; justify-items: start; gap: 12px; }
   .waen-sitefooter__bottom { padding: 18px 24px; }
 }
 

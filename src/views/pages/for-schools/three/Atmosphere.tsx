@@ -5,6 +5,7 @@
 import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { mulberry32 } from "../../../../controllers/random";
 
 const dustVS = `
   precision mediump float;
@@ -37,29 +38,34 @@ const dustFS = `
   }
 `;
 
+// Dust layout through the room. Seeded RNG keeps render pure and the motes identical
+// on every load.
+function createDustData(count: number) {
+  const rnd = mulberry32(1717);
+  const positions = new Float32Array(count * 3);
+  const sizes = new Float32Array(count);
+  const phases = new Float32Array(count);
+
+  for (let i = 0; i < count; i++) {
+    const t = i / count;
+    positions[i * 3] = (rnd() - 0.5) * 20;
+    positions[i * 3 + 1] = rnd() * 16;
+    positions[i * 3 + 2] = -4 - t * 72;
+    sizes[i] = 0.8 + rnd() * 1.6;
+    phases[i] = rnd() * Math.PI * 2;
+  }
+  return { positions, sizes, phases };
+}
+
 export default function Atmosphere({ mobile = false }: { mobile?: boolean }) {
   const DUST_COUNT = mobile ? 80 : 300;
-  const dustRef = useRef<THREE.Points>(null!);
-  const uniforms = useRef({ uTime: { value: 0 } });
+  const dustRef = useRef<THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial>>(null!);
+  const uniforms = useMemo(() => ({ uTime: { value: 0 } }), []);
 
-  const dustData = useMemo(() => {
-    const positions = new Float32Array(DUST_COUNT * 3);
-    const sizes = new Float32Array(DUST_COUNT);
-    const phases = new Float32Array(DUST_COUNT);
-
-    for (let i = 0; i < DUST_COUNT; i++) {
-      const t = i / DUST_COUNT;
-      positions[i * 3] = (Math.random() - 0.5) * 20;
-      positions[i * 3 + 1] = Math.random() * 16;
-      positions[i * 3 + 2] = -4 - t * 72;
-      sizes[i] = 0.8 + Math.random() * 1.6;
-      phases[i] = Math.random() * Math.PI * 2;
-    }
-    return { positions, sizes, phases };
-  }, []);
+  const dustData = useMemo(() => createDustData(DUST_COUNT), [DUST_COUNT]);
 
   useFrame(({ clock }) => {
-    uniforms.current.uTime.value = clock.getElapsedTime();
+    if (dustRef.current) dustRef.current.material.uniforms.uTime.value = clock.getElapsedTime();
   });
 
   return (
@@ -74,7 +80,7 @@ export default function Atmosphere({ mobile = false }: { mobile?: boolean }) {
         <shaderMaterial
           vertexShader={dustVS}
           fragmentShader={dustFS}
-          uniforms={uniforms.current}
+          uniforms={uniforms}
           transparent
           depthWrite={false}
           blending={THREE.AdditiveBlending}

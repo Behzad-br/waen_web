@@ -176,7 +176,7 @@ const galleryMoments = [
     image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
     description:
       "High-level strategic meetings and direct institutional alignment with the School Curriculum and Standards Authority (SCSA) in Perth, establishing accredited examination standards for schools across Pakistan.",
-    tag: "GOVERNANCE",
+    tag: "Governance",
     featured: true,
   },
   {
@@ -189,7 +189,7 @@ const galleryMoments = [
     image: "https://waen.com.au/wp-content/uploads/2024/07/school-child-1.webp",
     description:
       "Nurturing curiosity, creativity, and foundational literacy through the internationally recognized Western Australian Curriculum frameworks.",
-    tag: "INQUIRY PEDAGOGY",
+    tag: "Inquiry Pedagogy",
     featured: false,
   },
   {
@@ -202,7 +202,7 @@ const galleryMoments = [
     image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80",
     description:
       "Over 1,000 educators participating in rigorous annual continuous professional development (CPD) sessions mastering modern inquiry-based teaching and rubric assessment.",
-    tag: "CPD WORKSHOPS",
+    tag: "CPD Workshops",
     featured: false,
   },
   {
@@ -215,7 +215,7 @@ const galleryMoments = [
     image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80",
     description:
       "Hands-on scientific inquiry, analytical problem solving, and evidence-based learning spaces benchmarked against Australian STEM education standards.",
-    tag: "STEM LABS",
+    tag: "STEM Labs",
     featured: false,
   },
   {
@@ -228,7 +228,7 @@ const galleryMoments = [
     image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80",
     description:
       "Students graduating with the globally accredited Western Australian Certificate of Education (WACE), securing direct admissions to premier universities worldwide with recognized ATAR scores.",
-    tag: "GRADUATION",
+    tag: "Graduation",
     featured: true,
   },
   {
@@ -241,7 +241,7 @@ const galleryMoments = [
     image: "https://waen.com.au/wp-content/uploads/2024/07/school-iAG.webp",
     description:
       "Fostering collaboration, critical communication, and mutual respect among students in a modern, inclusive learning atmosphere.",
-    tag: "COLLABORATION",
+    tag: "Collaboration",
     featured: false,
   },
   {
@@ -254,7 +254,7 @@ const galleryMoments = [
     image: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
     description:
       "Connecting school trustees, principals, and Australian curriculum experts to foster cross-border academic excellence and school implementation readiness.",
-    tag: "LEADERSHIP",
+    tag: "Leadership",
     featured: false,
   },
   {
@@ -267,7 +267,7 @@ const galleryMoments = [
     image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80",
     description:
       "State-of-the-art libraries, digital learning hubs, and architectural spaces designed to stimulate academic focus and student well-being.",
-    tag: "CAMPUS DESIGN",
+    tag: "Campus Design",
     featured: false,
   },
 ];
@@ -373,9 +373,9 @@ export default function ExploreWAENPage({ onNavigateHome }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-[10px] sm:text-[11px] font-black text-[#6E308F] tracking-[0.2em] uppercase font-mono"
+            className="text-[10px] sm:text-[11px] font-black text-[#6E308F] tracking-[0.2em] font-mono"
           >
-            WESTERN AUSTRALIAN EDUCATION NETWORK
+            Western Australia Education Network
           </motion.p>
         </div>
 
