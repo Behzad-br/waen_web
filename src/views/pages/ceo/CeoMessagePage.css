@@ -58,10 +58,10 @@
 .ceo-card p { margin: 0; font-family: var(--opx-head); font-size: clamp(1.05rem, 1.7vw, 1.35rem); font-weight: 700; line-height: 1.65; color: #2e1b4d; }
 .ceo-letter footer { margin-top: 10px; padding: 24px 10px 0; border-top: 2px dashed #e4d8f6; text-align: center; }
 .ceo-sign { display: block; font-family: "Segoe Script", "Brush Script MT", cursive; font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--opx-violet); }
-.ceo-letter small { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: capitalize; color: var(--opx-gold); }
+.ceo-letter small { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: capitalize; color: #000; }
 
 /* ───── vision, mission, values ───── */
-.ceo-vision { width: min(1040px, 100%); margin: 44px auto 22px; padding: clamp(26px, 4vw, 46px); border-radius: 34px; background: linear-gradient(145deg, #7a55ad, #35195c); box-shadow: 0 44px 60px -40px rgba(46, 27, 77, 0.85); text-align: center; font-family: var(--opx-head); font-size: clamp(1.15rem, 2.1vw, 1.7rem); font-weight: 800; line-height: 1.55; color: #fff; }
+.ceo-vision { width: min(1040px, 100%); margin: 44px auto 22px; padding: clamp(26px, 4vw, 46px); border-radius: 34px; background: linear-gradient(145deg, #7a55ad, #35195c); box-shadow: 0 44px 60px -40px rgba(46, 27, 77, 0.85); text-align: left; font-family: var(--opx-head); font-size: clamp(1.15rem, 2.1vw, 1.7rem); font-weight: 800; line-height: 1.55; color: #fff; }
 .ceo-vision small { display: block; margin-bottom: 12px; font-size: 0.74rem; letter-spacing: 0.22em; text-transform: capitalize; color: #f1d9aa; }
 .ceo-mission { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; width: min(1040px, 100%); margin: 0 auto; padding: 0; list-style: none; }
 .ceo-mission li { flex: 1 1 280px; max-width: 335px; padding: 26px 24px; border: 1px solid var(--opx-line); border-radius: 28px; background: linear-gradient(160deg, #fff 45%, #f4eefd); box-shadow: 0 34px 46px -36px rgba(46, 27, 77, 0.85); }

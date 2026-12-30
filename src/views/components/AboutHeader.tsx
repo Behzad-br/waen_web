@@ -10,6 +10,12 @@ interface TabItem {
 
 const TABS: TabItem[] = [
   {
+    id: "team",
+    label: "CEO Message",
+    path: "/ceo-message/",
+    icon: Users,
+  },
+  {
     id: "waen",
     label: "Explore WAEN",
     path: "/what-is-waen/#/explore-waen",
@@ -20,12 +26,6 @@ const TABS: TabItem[] = [
     label: "Explore SCSA",
     path: "/what-is-scsa/",
     icon: ShieldCheck,
-  },
-  {
-    id: "team",
-    label: "CEO Message",
-    path: "/ceo-message/",
-    icon: Users,
   },
 ];
 
