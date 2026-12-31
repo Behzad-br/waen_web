@@ -1,5 +1,4 @@
 ﻿import { Fragment, useRef } from "react";
-import { Link } from "react-router-dom";
 import { gsap, ScrollTrigger, useGSAP } from "../../../controllers/motion";
 import { Metadata } from "../../components/Pages";
 import "../opportunities/OpportunitiesScrollPage.css";
@@ -134,7 +133,7 @@ export default function CeoMessagePage() {
         <div className="opx-wrap ceo-hero-grid">
           <div className="ceo-intro">
             <Title as="h1" className="opx-title--hero" dark="Zahoor" purple="Elahi" oneLine />
-            <p className="ceo-role" data-reveal>Chief Executive Officer · WAEN</p>
+            <p className="ceo-role" data-reveal>Chief Executive Officer (CEO) · WAEN</p>
             <button type="button" className="opx-btn ceo-btn" onClick={() => jump("message")} data-reveal>
               Read the message <span aria-hidden="true">↓</span>
             </button>
@@ -205,7 +204,6 @@ export default function CeoMessagePage() {
       <section className="ceo-section">
         <div className="opx-wrap">
           <div className="opx-center">
-            <p className="opx-pill" data-reveal>What guides us</p>
             <Title dark="Vision" purple="& Mission" />
           </div>
           <blockquote className="ceo-vision" data-reveal>
@@ -220,19 +218,6 @@ export default function CeoMessagePage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="ceo-section">
-        <div className="opx-wrap">
-          <div className="ceo-cta opx-center">
-            <img src={CREST} alt="" data-reveal />
-            <Title dark="Let Us Build" purple="The Future Together." />
-            <div className="opx-cta-links" data-reveal>
-              <Link className="opx-btn ceo-btn" to="/contact-us/">Contact WAEN <span aria-hidden="true">→</span></Link>
-              <Link className="opx-btn opx-btn--soft" to="/for-schools/eoi/">Expression of Interest <span aria-hidden="true">→</span></Link>
-            </div>
-          </div>
         </div>
       </section>
     </div>

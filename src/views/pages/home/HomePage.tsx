@@ -120,21 +120,9 @@ const StatsSection = () => {
 };
 
 
-const HERO_STATEMENTS = [
-  "Western Australian Curriculum, Now in Pakistan",
-  "An IBCC-Recognized International Curriculum",
-  "Global Pathways & Scholarship Opportunities",
-];
-
 export default function HomePage() {
-  const [heroTextIndex, setHeroTextIndex] = useState(0);
-
   useEffect(() => {
     void loadThreeD();
-    const timer = setInterval(() => {
-      setHeroTextIndex((prev) => (prev + 1) % HERO_STATEMENTS.length);
-    }, 4000);
-    return () => clearInterval(timer);
   }, []);
 
   return (
@@ -250,41 +238,6 @@ export default function HomePage() {
 
         <div className="hero-content" style={{ position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', maxWidth: '1200px', marginTop: '110px' }}>
 
-          {/* Top Badge - Redesigned to be sleek, modern and unique without star */}
-          <div className="hero-pill" style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '12px',
-            marginBottom: '2.5rem',
-            background: '#f8f9fa',
-            border: '1px solid rgba(0, 0, 0, 0.03)',
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0,0,0,0.02)',
-            borderRadius: '50px',
-            padding: '12px 32px',
-            opacity: 0,
-            animation: 'slideInLeft 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards'
-          }}>
-            {/* Glowing Purple Dot */}
-            <div style={{
-              width: '10px',
-              height: '10px',
-              backgroundColor: '#8b5cf6',
-              borderRadius: '50%',
-              flexShrink: 0,
-              boxShadow: '0 0 12px 4px rgba(139, 92, 246, 0.4)'
-            }}></div>
-            <span style={{
-              fontSize: '0.85rem', fontWeight: 800, letterSpacing: '0.12em',
-              color: '#222222',
-              textTransform: 'capitalize',
-              display: 'flex'
-            }}>
-              <span key={heroTextIndex} style={{ animation: 'fadeUp 0.8s ease-out forwards' }}>
-                {HERO_STATEMENTS[heroTextIndex]}
-              </span>
-            </span>
-          </div>
-
           {/* Main Title and Aura */}
           <style>
             {`
@@ -298,8 +251,19 @@ export default function HomePage() {
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
                 animation: fadeUp 0.8s ease-out 0.4s forwards, titleShimmer 8s linear infinite;
-                filter: drop-shadow(0px 10px 20px rgba(107, 70, 193, 0.4));
+                filter: drop-shadow(0px 8px 16px rgba(107, 70, 193, 0.22));
               }
+              .hero-title-rule {
+                display: block;
+                width: 96px;
+                height: 4px;
+                margin: 0.4rem auto 0.6rem;
+                border-radius: 4px;
+                background: linear-gradient(90deg, rgba(201, 164, 104, 0), #c9a468 30%, #e3c58f 50%, #c9a468 70%, rgba(201, 164, 104, 0));
+                transform: scaleX(0);
+                animation: heroRule 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+              }
+              @keyframes heroRule { to { transform: scaleX(1); } }
               /* phones and tablets keep the still gradient: the moving shine repaints the whole title */
               @media (hover: none), (max-width: 900px) {
                 .premium-title { animation: fadeUp 0.8s ease-out 0.4s forwards; }
@@ -316,29 +280,30 @@ export default function HomePage() {
               pointerEvents: 'none'
             }}></div>
             <h1 id="hero-title" className="premium-title" style={{
-              fontSize: 'clamp(4rem, 12vw, 13rem)',
-              lineHeight: 0.9,
-              margin: '0 0 1rem 0',
-              padding: 0,
-              fontWeight: 900,
+              fontSize: 'clamp(2.25rem, 4.6vw, 4.4rem)',
+              lineHeight: 1.04,
+              margin: '0 0 0.4rem 0',
+              padding: '0 0 0.08em',
+              fontWeight: 800,
               fontFamily: '"Space Grotesk", sans-serif',
-              letterSpacing: '-0.05em',
+              letterSpacing: '-0.035em',
+              textAlign: 'center',
               position: 'relative',
               zIndex: 10,
               opacity: 0
             }}>
-              WAEN
+              Western Australian<br />Curriculum
             </h1>
           </div>
+          <span className="hero-title-rule" aria-hidden="true" />
 
           {/* Supporting Line */}
           <p style={{
             fontSize: 'clamp(1.1rem, 1.8vw, 1.45rem)',
             fontWeight: 600,
             color: '#5b4b75',
-            maxWidth: 'none',
-            width: 'fit-content',
-            whiteSpace: 'nowrap',
+            maxWidth: '760px',
+            textAlign: 'center',
             margin: '1rem auto 3rem',
             padding: '1.1rem 2.2rem',
             background: 'linear-gradient(135deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.28) 100%)',
@@ -353,18 +318,15 @@ export default function HomePage() {
             letterSpacing: '0.01em',
             animation: 'fadeUp 0.8s ease-out 0.6s forwards'
           }}>
-            Bringing a Government Backed Western Australian Curriculum,{' '}
-            <span style={{ fontWeight: 700, color: '#6b38fb', borderBottom: '3px solid rgba(139, 92, 246, 0.35)', paddingBottom: '2px' }}>to Pakistan.</span>
+            A comprehensive Australian education framework from <strong style={{ color: '#5b3490' }}>Kindergarten</strong> to{' '}
+            <strong style={{ color: '#5b3490' }}>Year&nbsp;12</strong>, supporting progression towards{' '}
+            <strong style={{ color: '#5b3490' }}>IBCC</strong> equivalence and global opportunities.
           </p>
 
           {/* Buttons */}
           <div style={{ display: 'flex', justifyContent: 'center', opacity: 0, animation: 'fadeUp 0.8s ease-out 0.8s forwards' }}>
             <style>
               {`
-                @keyframes slideInLeft {
-                  0% { transform: translateX(-100px); opacity: 0; }
-                  100% { transform: translateX(0); opacity: 1; }
-                }
                 @keyframes floatGlow {
                   0%, 100% { transform: translateY(0px); }
                   50% { transform: translateY(-6px); }
